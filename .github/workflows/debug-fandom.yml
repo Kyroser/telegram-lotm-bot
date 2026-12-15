@@ -9,40 +9,28 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      - name: Probe fandom API
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Fetch fandom source
         run: |
           python - <<'PY'
-          import json, urllib.parse, urllib.request
+          import logging
+          logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+          from bot.config import load_config
+          from bot.state import StateStore
+          from bot.sources.fandom import FandomSource
 
-          BASE = "https://lordofthemysteries.fandom.com"
-          UA = {"User-Agent": "lotm-bot-debug/1.0 (contact: bot@example.com)", "Accept": "application/json"}
-
-          def api(params):
-              params = dict(params, format="json", formatversion=2)
-              url = BASE + "/api.php?" + urllib.parse.urlencode(params)
-              req = urllib.request.Request(url, headers=UA)
-              with urllib.request.urlopen(req, timeout=25) as r:
-                  return json.loads(r.read().decode())
-
-          info = api({"action": "query", "meta": "siteinfo"})
-          print("siteinfo general:", json.dumps(info.get("query", {}).get("general", {}), ensure_ascii=False)[:300])
-
-          rc = api({"action":"query","list":"recentchanges","rcprop":"title|timestamp|ids|sizes|comment",
-                    "rclimit":50,"rcnamespace":0,"rctype":"edit|new","rcdir":"older"})
-          changes = rc.get("query", {}).get("recentchanges", [])
-          print("recentchanges:", len(changes))
-          for c in changes[:5]:
-              print("  rc:", c.get("title"), c.get("newlen"), c.get("oldlen"))
-
-          rnd = api({"action":"query","generator":"random","grnnamespace":0,"grnlimit":10,
-                     "prop":"extracts|info","exintro":1,"explaintext":1,"exchars":1000,
-                     "exlimit":"max","inprop":"url"})
-          pages = rnd.get("query", {}).get("pages", [])
-          print("random pages:", len(pages))
-          for p in pages[:5]:
-              print("  page:", p.get("title"), "extract_len:", len(str(p.get("extract") or "")), "url:", bool(p.get("fullurl")))
-          if rnd.get("warnings"):
-              print("warnings:", json.dumps(rnd["warnings"], ensure_ascii=False)[:500])
+          cfg = load_config()
+          state = StateStore.load(cfg.path("state"))
+          items = FandomSource(cfg).fetch(state)
+          print("fandom items:", len(items))
+          for item in items:
+              print("-", item.source_id, "| chars:", len(item.summary), "|", item.title[:70])
+              print("   ", item.summary[:220].replace("\n", " "))
           PY

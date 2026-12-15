@@ -5,12 +5,15 @@ Two modes:
   * random pages   -> backfill "did you know" style wiki posts
 The working wiki base URL is cached in state because several Fandom domains
 exist for the same franchise.
+
+Fandom wikis usually run without the TextExtracts extension, so `prop=extracts`
+returns nothing. This module fetches raw wikitext instead and cleans it locally.
 """
 
 from __future__ import annotations
 
 import logging
-from datetime import datetime, timezone
+import re
 from typing import Any
 from urllib.parse import quote
 
@@ -18,7 +21,7 @@ from bot.errors import SourceError
 from bot.models import RawItem
 from bot.sources.base import BaseSource
 from bot.state import StateStore
-from bot.utils import http_get, parse_iso, to_iso, truncate, utcnow
+from bot.utils import http_get, parse_iso, truncate, utcnow
 
 log = logging.getLogger(__name__)
 
@@ -30,6 +33,53 @@ SKIP_PREFIXES = (
     "chapter ", "volume ", "category:", "file:", "template:", "user:",
     "talk:", "blog:", "special:", "mediawiki:", "help:",
 )
+
+REF_RE = re.compile(r"<ref[^>]*?/>|<ref[^>]*?>.*?</ref>", re.IGNORECASE | re.DOTALL)
+COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
+COMMENT_TEMPLATE_RE = re.compile(r"\{\{[^{}]*\}\}")
+TABLE_RE = re.compile(r"\{\|.*?\|\}", re.DOTALL)
+LINK_RE = re.compile(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]")
+EXTERNAL_LINK_RE = re.compile(r"\[https?://\S+\s+([^\]]*)\]")
+HEADING_RE = re.compile(r"^=+\s*(.*?)\s*=+\s*$", re.MULTILINE)
+TAG_RE = re.compile(r"<[^>]+>")
+
+
+def wikitext_to_text(raw: str) -> str:
+    """Turn MediaWiki markup into readable plain text (best effort)."""
+    text = str(raw or "")
+    text = COMMENT_RE.sub(" ", text)
+    text = REF_RE.sub(" ", text)
+    # Templates may nest, so strip repeatedly until the text stabilises.
+    for _ in range(4):
+        cleaned = COMMENT_TEMPLATE_RE.sub(" ", text)
+        if cleaned == text:
+            break
+        text = cleaned
+    text = TABLE_RE.sub(" ", text)
+    text = LINK_RE.sub(r"\1", text)
+    text = EXTERNAL_LINK_RE.sub(r"\1", text)
+    text = re.sub(r"'{2,}", "", text)
+    text = HEADING_RE.sub(r"\1", text)
+    text = TAG_RE.sub(" ", text)
+    text = text.replace("&nbsp;", " ").replace("&amp;", "&").replace("__TOC__", " ")
+    text = re.sub(r"[ \t]{2,}", " ", text)
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    return text.strip()
+
+
+def page_content(page: dict[str, Any]) -> str:
+    """Read the main-slot wikitext from a MediaWiki page object."""
+    revisions = page.get("revisions") or []
+    if isinstance(revisions, dict):
+        revisions = [revisions]
+    for revision in revisions:
+        slots = revision.get("slots") or {}
+        main = slots.get("main") or {}
+        if main.get("content"):
+            return str(main["content"])
+        if revision.get("content"):
+            return str(revision["content"])
+    return ""
 
 
 class FandomSource(BaseSource):
@@ -105,18 +155,18 @@ class FandomSource(BaseSource):
             },
         )
         changes = payload.get("query", {}).get("recentchanges", []) or []
+        max_age = self._max_age_hours(168)
+        now = utcnow()
         titles: list[str] = []
         meta: dict[str, dict[str, Any]] = {}
         for change in changes:
             title = str(change.get("title") or "")
             if not self._acceptable(title):
                 continue
-            try:
-                diff = abs(int(change.get("newlen", 0)) - int(change.get("oldlen", 0)))
-            except (TypeError, ValueError):
-                diff = 0
-            if diff < 60:
-                continue
+            published = parse_iso(change.get("timestamp"))
+            if published and (now - published).total_seconds() / 3600 > max_age:
+                # recentchanges is newest-first, so everything after is older.
+                break
             if title in meta:
                 continue
             meta[title] = change
@@ -127,23 +177,25 @@ class FandomSource(BaseSource):
         if not titles:
             return []
 
-        pages = self._extracts(base, titles[: max(limit * 2, 4)])
+        pages = self._contents(base, titles[: max(limit * 2, 4)])
         items: list[RawItem] = []
         for title, page in pages.items():
-            extract = str(page.get("extract") or "").strip()
-            if len(extract) < 200:
+            text = wikitext_to_text(page_content(page))
+            if len(text) < 200:
                 continue
-            change = meta.get(title, {})
-            diff = abs(int(change.get("newlen", 0) or 0) - int(change.get("oldlen", 0) or 0))
-            published = parse_iso(change.get("timestamp")) or utcnow()
+            change = meta.get(title) or meta.get(title.replace("_", " ")) or {}
+            try:
+                diff = abs(int(change.get("newlen", 0) or 0) - int(change.get("oldlen", 0) or 0))
+            except (TypeError, ValueError):
+                diff = 0
             items.append(
                 RawItem(
                     source=self.name,
                     source_id=f"fandom:{title}",
                     title=title,
                     url=self._page_url(base, page, title),
-                    published_at=published,
-                    summary=truncate(extract, 1000),
+                    published_at=parse_iso(change.get("timestamp")) or utcnow(),
+                    summary=truncate(text, 1000),
                     author="Lord of the Mysteries Wiki",
                     score=float(min(120, diff)),
                     comments=0,
@@ -164,14 +216,11 @@ class FandomSource(BaseSource):
                 "action": "query",
                 "generator": "random",
                 "grnnamespace": 0,
-                "grnlimit": max(2, limit * 3),
-                "prop": "extracts|info",
-                "exintro": 1,
-                "explaintext": 1,
-                "exchars": 1000,
-                # MediaWiki returns extracts for only one page unless exlimit
-                # is raised; without this the whole batch comes back empty.
-                "exlimit": "max",
+                "grnlimit": max(4, limit * 4),
+                "prop": "revisions|info",
+                "rvprop": "content",
+                "rvslots": "main",
+                "rvlimit": 1,
                 "inprop": "url",
             },
         )
@@ -181,8 +230,8 @@ class FandomSource(BaseSource):
         items: list[RawItem] = []
         for page in pages:
             title = str(page.get("title") or "")
-            extract = str(page.get("extract") or "").strip()
-            if not self._acceptable(title) or len(extract) < 200:
+            text = wikitext_to_text(page_content(page))
+            if not self._acceptable(title) or len(text) < 300:
                 continue
             items.append(
                 RawItem(
@@ -191,7 +240,7 @@ class FandomSource(BaseSource):
                     title=title,
                     url=self._page_url(base, page, title),
                     published_at=utcnow(),
-                    summary=truncate(extract, 1000),
+                    summary=truncate(text, 1000),
                     author="Lord of the Mysteries Wiki",
                     score=20.0,
                     comments=0,
@@ -205,7 +254,7 @@ class FandomSource(BaseSource):
         return items
 
     # ------------------------------------------------------------------
-    def _extracts(self, base: str, titles: list[str]) -> dict[str, dict[str, Any]]:
+    def _contents(self, base: str, titles: list[str]) -> dict[str, dict[str, Any]]:
         result: dict[str, dict[str, Any]] = {}
         for start in range(0, len(titles), 5):
             batch = titles[start : start + 5]
@@ -213,11 +262,10 @@ class FandomSource(BaseSource):
                 base,
                 {
                     "action": "query",
-                    "prop": "extracts|info",
-                    "exintro": 1,
-                    "explaintext": 1,
-                    "exchars": 1000,
-                    "exlimit": "max",
+                    "prop": "revisions|info",
+                    "rvprop": "content",
+                    "rvslots": "main",
+                    "rvlimit": 1,
                     "inprop": "url",
                     "redirects": 1,
                     "titles": "|".join(batch),

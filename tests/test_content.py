@@ -21,6 +21,7 @@ from bot.llm.base import (
 )
 from bot.models import QueuePost
 from bot.publish import send_post
+from bot.sources.fandom import page_content, wikitext_to_text
 from bot.state import QueueStore, StateStore
 from bot.telegram.formatting import render_post, split_html
 
@@ -250,6 +251,28 @@ class StateQueueTest(unittest.TestCase):
         self.assertEqual(store.posts, [])
         store.save()
         self.assertEqual(QueueStore.load(path).posts, [])
+
+
+class FandomWikitextTest(unittest.TestCase):
+    def test_markup_is_cleaned(self) -> None:
+        raw = (
+            "{{Infobox|name=Klein}}{{Quote|text=hello}}\n"
+            "'''Klein Moretti''' is the [[Fool Pathway|Fool]].<ref name=\"a\">cite</ref>\n"
+            "== History ==\n[[File:icon.png|thumb|Caption]] more."
+        )
+        text = wikitext_to_text(raw)
+        self.assertNotIn("{{", text)
+        self.assertNotIn("<ref", text)
+        self.assertIn("Klein Moretti is the Fool", text)
+        self.assertIn("History", text)
+        self.assertNotIn("[[", text)
+        self.assertNotIn("File:", text)
+
+    def test_page_content_reads_main_slot(self) -> None:
+        page = {"revisions": [{"slots": {"main": {"content": "hello"}}}]}
+        self.assertEqual(page_content(page), "hello")
+        self.assertEqual(page_content({"revisions": [{"content": "old"}]}), "old")
+        self.assertEqual(page_content({}), "")
 
 
 if __name__ == "__main__":
