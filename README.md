@@ -23,7 +23,7 @@ GitHub Actions (cron)
         │     ├── spoiler cap + daily mix + slot planning
         │     └── write data/queue.json + data/state.json  → commit
         │
-        └── publish  (hourly)
+        └── publish  (every 15 minutes)
               ├── pick due posts from queue.json (max 2 per run)
               ├── render Telegram HTML, escape, ≤4096 chars, tag-safe split
               ├── send message / photo / native quiz poll
@@ -135,11 +135,11 @@ This is what prevents double posting when a workflow is retried.
 5. **Actions → Publish from queue → Run workflow** with `dry_run = true` first, then for real.
 6. That's it. Scheduled runs take over:
    - collect: `20 0 * * *` UTC = **03:50 Asia/Tehran**
-   - publish: `5 * * * *` UTC = every hour at minute 5
+   - publish: `*/15 * * * *` UTC = every 15 minutes
 
 GitHub's scheduler can be delayed by 5–30 minutes under load. The design tolerates this:
-collection happens long before the active window, and publishing catches up on the next
-hourly run.
+collection happens long before the active window, and publishing sends late posts on the
+next run (within `schedule.max_delay_hours`).
 
 ### Why state is committed
 
@@ -250,7 +250,7 @@ sent as native Telegram quiz polls, not as text.
 bot/
   cli.py            command line entry point
   collect.py        daily pipeline: fetch → score → generate → plan → queue
-  publish.py        hourly sender
+  publish.py        scheduled publisher
   config.py         config loading + env expansion + validation
   state.py          state.json and queue.json persistence
   scoring.py        ranking + title-similarity de-duplication
@@ -269,7 +269,7 @@ data/
   queue.json        prepared posts
 .github/workflows/
   collect.yml       daily queue build
-  publish.yml       hourly publisher
+  publish.yml       15-minute publisher
   tests.yml         unit tests on push
 tests/              offline unit tests
 ```
@@ -327,5 +327,5 @@ The Persian setup guide is kept locally in `docs/SETUP_FA.md` (the folder is git
   fan theories as unconfirmed.
 - GitHub Actions schedules are best-effort; expect occasional delays.
 - Keep the repository's Actions usage reasonable. Public repositories get free minutes;
-  private repositories have a monthly free quota (the hourly job is lightweight, but it
-  still counts).
+  private repositories have a monthly free quota (the 15-minute job is lightweight, but
+  it still counts).
