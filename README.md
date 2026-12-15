@@ -312,7 +312,7 @@ local post builders, and state/queue persistence.
 | Gemini 429 | Free-tier limit reached; the bot falls back to Groq and then to local posts. |
 | A source is always empty | Reddit/YouTube may block datacenter IPs; check the log and keep other sources on. |
 | Posts duplicate | `data/state.json` wasn't committed; restore write permissions and re-run. |
-| Scheduled workflow doesn't run | GitHub disables schedules after 60 days of repository inactivity; re-enable it. |
+| Scheduled workflow doesn't run | GitHub's scheduler is best-effort and can be delayed or silent; 60 days of inactivity also disables schedules. | Check the run list for `schedule` events; trigger manually (`gh workflow run "Publish from queue"`) or keep a bridge trigger while investigating. |
 
 The Persian setup guide is kept locally in `docs/SETUP_FA.md` (the folder is git-ignored).
 
