@@ -308,6 +308,15 @@ def run_collect(cfg: Config, dry_run: bool = False, limit: int | None = None, fo
                 target,
             )
         posts += fill
+    # A forced rebuild must not queue the same topic twice.
+    seen_posts: set[str] = set()
+    unique_posts: list[QueuePost] = []
+    for post in posts:
+        if post.id in seen_posts:
+            continue
+        seen_posts.add(post.id)
+        unique_posts.append(post)
+    posts = unique_posts
     posts = apply_spoiler_cap(cfg, posts)
     posts = trim_posts(posts, target)
 

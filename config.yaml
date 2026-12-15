@@ -160,8 +160,9 @@ keywords:
 llm:
   provider: "gemini"          # gemini | groq | none
   fallback: ["groq"]
-  gemini_model: "gemini-2.5-flash"
-  gemini_model_fallbacks: ["gemini-2.0-flash"]
+  # 2.5/2.0 Flash are retired for new API keys; these are the current models.
+  gemini_model: "gemini-3.5-flash-lite"
+  gemini_model_fallbacks: ["gemini-3.1-flash-lite", "gemini-3.8-flash"]
   groq_model: "llama-3.3-70b-versatile"
   temperature: 0.85
   max_output_tokens: 1400

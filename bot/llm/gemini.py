@@ -87,7 +87,7 @@ class GeminiProvider(LLMProvider):
         )
 
         if response.status_code == 404:
-            raise _ModelUnavailable(f"HTTP 404 for {model}")
+            raise _ModelUnavailable(f"HTTP 404 for {model}: {self._error_message(response)}")
         if response.status_code == 429:
             self._raise_quota_or_retry(response)
         if response.status_code in (400, 401, 403):
