@@ -149,8 +149,36 @@ class Scorer:
         return sorted((i for i in items if i.final_score > 0), key=lambda i: i.final_score, reverse=True)
 
 
+DEFAULT_CLICKBAIT = (
+    "you won't believe", "you wont believe", "shocking", "click here", "must see",
+    "insane", "unbelievable", "this one trick", "top 10 secrets", "باورت نمی‌شه",
+    "باورت نمی‌شود", "شوکه", "حتماً ببین", "حتما ببین", "کلیک کنید", "فوری!",
+)
+
+_SEMANTIC_STOP = {
+    "the", "a", "an", "and", "or", "of", "to", "in", "on", "for", "with", "is",
+    "are", "was", "were", "be", "at", "by", "from", "as", "this", "that", "new",
+    "video", "official", "watch", "news", "lord", "mysteries", "mystery", "lotm",
+}
+
+
+def semantic_tokens(text: str) -> set[str]:
+    import re
+    cleaned = re.sub(r"[^\w\s\u0600-\u06FF]+", " ", (text or "").lower())
+    tokens = {t for t in cleaned.split() if len(t) >= 3 and t not in _SEMANTIC_STOP}
+    return tokens
+
+
+def _semantic_duplicate(a: str, b: str, threshold: float = 0.72) -> bool:
+    ta, tb = semantic_tokens(a), semantic_tokens(b)
+    if len(ta) < 3 or len(tb) < 3:
+        return False
+    overlap = len(ta & tb) / max(1, len(ta | tb))
+    return overlap >= threshold
+
+
 def dedupe_items(items: list[RawItem], threshold: float = 0.86) -> list[RawItem]:
-    """Drop near-duplicate titles and identical canonical URLs, keeping the best."""
+    """Drop near-duplicate titles, semantic keyword overlaps and identical URLs."""
     from bot.utils import title_similarity
 
     ordered = sorted(items, key=lambda i: i.final_score, reverse=True)
@@ -165,9 +193,62 @@ def dedupe_items(items: list[RawItem], threshold: float = 0.86) -> list[RawItem]
             if title_similarity(item.title, other.title) >= threshold:
                 duplicate = True
                 break
+            if _semantic_duplicate(
+                f"{item.title} {item.summary[:240]}",
+                f"{other.title} {other.summary[:240]}",
+            ):
+                duplicate = True
+                break
         if duplicate:
             continue
         kept.append(item)
         if url_key:
             kept_urls.add(url_key)
+    return kept
+
+
+def _compile_phrases(phrases: list[str]) -> list[str]:
+    return [str(p).strip().lower() for p in phrases if str(p).strip()]
+
+
+def filter_candidates(cfg: Config, items: list[RawItem], now: datetime | None = None) -> list[RawItem]:
+    """Quality / link-safety / relevance filter applied after scoring.
+
+    Drops clickbait, explicit negative keywords, non-LOTM lookalikes from
+    generic feeds, low-score known Reddit posts and non-http URLs. Trusted
+    franchise sources (subreddits, Fandom wiki) are kept without a keyword hit.
+    """
+    now = ensure_aware(now or utcnow())
+    negative = _compile_phrases(cfg.get_list("keywords.negative"))
+    strong = _compile_phrases(cfg.get_list("keywords.strong"))
+    weak = _compile_phrases(cfg.get_list("keywords.weak"))
+    clickbait = _compile_phrases(cfg.get_list("keywords.clickbait"))
+    if not clickbait:
+        clickbait = list(DEFAULT_CLICKBAIT)
+    min_reddit = cfg.get_float("sources.reddit.min_score", 3)
+    trusted = {"reddit", "fandom", "local"}
+
+    kept: list[RawItem] = []
+    for item in items:
+        url = (item.url or "").lower()
+        if not (url.startswith("http://") or url.startswith("https://")):
+            continue
+        title_lower = (item.title or "").lower()
+        if any(word in title_lower for word in clickbait):
+            log.info("[filter] clickbait dropped: %s", item.title[:80])
+            continue
+        if any(word in title_lower for word in negative):
+            log.info("[filter] negative keyword dropped: %s", item.title[:80])
+            continue
+        haystack = f"{item.title} {item.summary}".lower()
+        if item.source not in trusted:
+            if not any(word in haystack for word in strong + weak):
+                log.info("[filter] non-LOTM lookalike dropped: %s", item.title[:80])
+                continue
+        if item.source == "reddit" and item.extra.get("score_known") and item.score < min_reddit:
+            log.info("[filter] low-score Reddit dropped: %s (score=%.1f)", item.title[:60], item.score)
+            continue
+        if item.final_score <= 0:
+            continue
+        kept.append(item)
     return kept

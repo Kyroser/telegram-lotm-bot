@@ -329,3 +329,31 @@ The Persian setup guide is kept locally in `docs/SETUP_FA.md` (the folder is git
 - Keep the repository's Actions usage reasonable. Public repositories get free minutes;
   private repositories have a monthly free quota (the 15-minute job is lightweight, but
   it still counts).
+
+
+---
+
+## Upgrade features (v3 schema)
+
+- New modules: `bot/images.py` (source image -> `data/images/images.json` -> optional
+  Pollinations AI -> `needs_image`), `bot/admin.py` (`getUpdates` commands, photo replies,
+  approval mode, reaction/poll feedback), `bot/content/editorial.py` (daily plan +
+  feedback-aware mix), `bot/trending.py` (Reddit/news/YouTube velocity + breaking posts),
+  `bot/report.py` (daily Persian admin report, rolling `data/reports/`), `bot/llm/facts.py`
+  (facts blacklist checks).
+- Persona lives in `data/persona.md` and is included in every LLM prompt; recent post
+  openings are passed from `data/state.json`. Local lore posts are longer (~800-1400
+  chars) and there are new formats (`if_liked`, `top5`, `this_day`, `mini_theory`,
+  `versus`, `sequence_ladder`, weekly `poll`).
+- LLM quota manager prioritizes writing > QC > planning > report; QC pass and editorial
+  plan/report suggestions are optional and skip cleanly when quota is low.
+- Admin chat commands: `/status`, `/queue`, `/skip ID`, `/now ID`, `/pause`, `/resume`,
+  `/preview ID`, `/note text`, `/ok ID`. Photo replies use caption `#ID` or reply to the
+  image request message. Enable approval with `admin.approval_mode: true`.
+- New CLI: `python -m bot report [--dry-run]` builds/sends today's report (also sent
+  automatically after `report.time`, default 23:30 local, inside publish).
+- Workflows commit `data/reports` alongside state/queue; retry/rebase logic unchanged in
+  spirit (shared `lotm-state` concurrency). Old state/queue files auto-migrate
+  (`schema_version` added).
+- Tests cover the new features with the same offline command:
+  `python -m unittest discover -s tests -v` (63 tests).

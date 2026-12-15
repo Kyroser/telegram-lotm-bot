@@ -42,6 +42,7 @@ LINK_RE = re.compile(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]")
 EXTERNAL_LINK_RE = re.compile(r"\[https?://\S+\s+([^\]]*)\]")
 HEADING_RE = re.compile(r"^=+\s*(.*?)\s*=+\s*$", re.MULTILINE)
 TAG_RE = re.compile(r"<[^>]+>")
+INFOBOX_IMAGE_RE = re.compile(r"\|\s*image(?:1|2)?\s*=\s*([^\n|]+)", re.IGNORECASE)
 
 
 def wikitext_to_text(raw: str) -> str:
@@ -180,7 +181,8 @@ class FandomSource(BaseSource):
         pages = self._contents(base, titles[: max(limit * 2, 4)])
         items: list[RawItem] = []
         for title, page in pages.items():
-            text = wikitext_to_text(page_content(page))
+            raw = page_content(page)
+            text = wikitext_to_text(raw)
             if len(text) < 200:
                 continue
             change = meta.get(title) or meta.get(title.replace("_", " ")) or {}
@@ -199,7 +201,7 @@ class FandomSource(BaseSource):
                     author="Lord of the Mysteries Wiki",
                     score=float(min(120, diff)),
                     comments=0,
-                    image_url=None,
+                    image_url=self._page_image(base, page, raw),
                     kind_hint="wiki",
                     spoiler_hint="anime",
                     extra={"diff": diff, "change_comment": change.get("comment", "")},
@@ -217,10 +219,12 @@ class FandomSource(BaseSource):
                 "generator": "random",
                 "grnnamespace": 0,
                 "grnlimit": max(4, limit * 4),
-                "prop": "revisions|info",
+                "prop": "revisions|info|pageimages",
                 "rvprop": "content",
                 "rvslots": "main",
                 "inprop": "url",
+                "piprop": "original|thumbnail",
+                "pithumbsize": 900,
             },
         )
         pages = payload.get("query", {}).get("pages", []) or []
@@ -229,7 +233,8 @@ class FandomSource(BaseSource):
         items: list[RawItem] = []
         for page in pages:
             title = str(page.get("title") or "")
-            text = wikitext_to_text(page_content(page))
+            raw = page_content(page)
+            text = wikitext_to_text(raw)
             if not self._acceptable(title) or len(text) < 300:
                 continue
             items.append(
@@ -243,6 +248,7 @@ class FandomSource(BaseSource):
                     author="Lord of the Mysteries Wiki",
                     score=20.0,
                     comments=0,
+                    image_url=self._page_image(base, page, raw),
                     kind_hint="wiki",
                     spoiler_hint="anime",
                     extra={"random": True},
@@ -261,10 +267,12 @@ class FandomSource(BaseSource):
                 base,
                 {
                     "action": "query",
-                    "prop": "revisions|info",
+                    "prop": "revisions|info|pageimages",
                     "rvprop": "content",
                     "rvslots": "main",
                     "inprop": "url",
+                    "piprop": "original|thumbnail",
+                    "pithumbsize": 900,
                     "redirects": 1,
                     "titles": "|".join(batch),
                 },
@@ -277,6 +285,30 @@ class FandomSource(BaseSource):
                 if title:
                     result[title] = page
         return result
+
+    @classmethod
+    def _page_image(cls, base: str, page: dict[str, Any], raw_wikitext: str) -> str | None:
+        """Best-effort infobox/page image from pageimages or wikitext."""
+        for key in ("original", "thumbnail"):
+            node = page.get(key)
+            if isinstance(node, dict) and node.get("source"):
+                return str(node["source"])
+        match = INFOBOX_IMAGE_RE.search(raw_wikitext or "")
+        if not match:
+            return None
+        value = match.group(1).strip()
+        value = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", value)
+        value = value.replace("{{", "").replace("}}", "").strip()
+        if not value:
+            return None
+        if value.startswith("//"):
+            return "https:" + value
+        if value.startswith("http://") or value.startswith("https://"):
+            return value
+        filename = value.removeprefix("File:").removeprefix("Image:").replace(" ", "_").strip()
+        if not filename:
+            return None
+        return f"{base}/wiki/Special:FilePath/{quote(filename)}?width=900"
 
     @staticmethod
     def _page_url(base: str, page: dict[str, Any], title: str) -> str:

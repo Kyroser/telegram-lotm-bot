@@ -78,7 +78,7 @@ jobs:
         run: |
           git config user.name "lotm-bot"
           git config user.email "lotm-bot@users.noreply.github.com"
-          git add data/state.json data/queue.json
+          git add data/state.json data/queue.json data/reports
           if git diff --cached --quiet; then
             echo "No state changes to commit"
             exit 0
@@ -89,12 +89,13 @@ jobs:
               && git push origin "HEAD:${GITHUB_REF_NAME}"; then
               break
             fi
+            git rebase --abort 2>/dev/null || true
             if [ "$attempt" = "3" ]; then
               echo "::error::Could not push state after 3 attempts"
               exit 1
             fi
             echo "Push attempt ${attempt} failed, retrying..."
-            sleep 5
+            sleep 8
           done
 
       - name: Notify admin on failure

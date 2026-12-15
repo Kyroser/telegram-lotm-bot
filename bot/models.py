@@ -21,6 +21,13 @@ KIND_LABELS_FA = {
     "lore_character": "شخصیت روز",
     "trivia": "دانستنی",
     "quiz": "کوییز",
+    "if_liked": "اگر این را دوست داشتی",
+    "top5": "پنج‌تای برتر",
+    "this_day": "این روز در داستان",
+    "mini_theory": "نظریه‌ی کوچک روز",
+    "versus": "روبه‌رو",
+    "sequence_ladder": "نردبان سکانس",
+    "poll": "نظرسنجی هفته",
     "trend": "ترند",
 }
 
@@ -96,6 +103,19 @@ class QueuePost:
     llm_provider: str = ""
     source_score: float = 0.0
     last_error: str | None = None
+    # Image pipeline / admin workflow / approval fields (schema v3 additions;
+    # all defaults keep old queue.json files compatible).
+    image_path: str | None = None
+    image_file_id: str | None = None
+    image_source: str = ""
+    image_note: str = ""
+    needs_image_since: str | None = None
+    image_request_message_id: int | None = None
+    approval_state: str = ""
+    approval_sent_at: str | None = None
+    breaking: bool = False
+    format_label: str = ""
+    poll_id: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -122,6 +142,17 @@ class QueuePost:
             "llm_provider": self.llm_provider,
             "source_score": self.source_score,
             "last_error": self.last_error,
+            "image_path": self.image_path,
+            "image_file_id": self.image_file_id,
+            "image_source": self.image_source,
+            "image_note": self.image_note,
+            "needs_image_since": self.needs_image_since,
+            "image_request_message_id": self.image_request_message_id,
+            "approval_state": self.approval_state,
+            "approval_sent_at": self.approval_sent_at,
+            "breaking": bool(self.breaking),
+            "format_label": self.format_label,
+            "poll_id": self.poll_id,
         }
 
     @classmethod
@@ -148,7 +179,18 @@ class QueuePost:
             clean["hashtags"] = []
         if not isinstance(clean.get("poll"), (dict, type(None))):
             clean["poll"] = None
+        if clean.get("approval_state") not in ("", None, "pending", "approved", "skipped"):
+            clean["approval_state"] = ""
         return cls(**clean)
+
+    @property
+    def has_image(self) -> bool:
+        return bool(self.image_file_id or self.image_url or self.image_path)
+
+    @property
+    def topic_key(self) -> str:
+        """Stable topic key used for cooldowns and feedback stats."""
+        return f"{self.kind}:{self.source_id or self.source_title or self.id}"
 
 
 @dataclass(slots=True)

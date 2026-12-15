@@ -26,8 +26,13 @@ from bot.utils import (
 
 log = logging.getLogger(__name__)
 
+SCHEMA_VERSION = 3
+
 DEFAULT_STATE: dict[str, Any] = {
+    # `version` is kept at 2 for backward compatibility with old scripts/tests;
+    # `schema_version` tracks the upgrade migrations explicitly.
     "version": 2,
+    "schema_version": SCHEMA_VERSION,
     "seen": {},
     "used_topics": {},
     "quota": {},
@@ -37,8 +42,23 @@ DEFAULT_STATE: dict[str, Any] = {
     "trend": {"terms": [], "updated_at": None},
     "last_collect": None,
     "last_publish": None,
-    "stats": {"published": 0, "llm_calls": 0, "skipped": 0, "collected": 0},
+    "stats": {"published": 0, "llm_calls": 0, "skipped": 0, "collected": 0, "qc_passed": 0, "qc_rejected": 0},
     "failures": [],
+    "last_sources": [],
+    "admin_offset": 0,
+    "paused": False,
+    "notes": [],
+    "recent_openings": [],
+    "content_plan": {},
+    "feedback": {},
+    "image_requests": {},
+    "approvals": {},
+    "channel_username": "",
+    "last_report_date": None,
+    "last_report_summary": "",
+    "llm_events": [],
+    "wiki_cache": {},
+    "history": [],
 }
 
 
@@ -49,6 +69,18 @@ def _merge_defaults(data: dict[str, Any]) -> dict[str, Any]:
             merged[key].update(value)
         else:
             merged[key] = value
+    # Migrate old state files in place (non-destructive).
+    try:
+        merged["schema_version"] = max(int(merged.get("schema_version") or 0), SCHEMA_VERSION)
+    except (TypeError, ValueError):
+        merged["schema_version"] = SCHEMA_VERSION
+    for dict_key in ("seen", "used_topics", "quota", "llm_cache", "trend", "stats",
+                     "feedback", "image_requests", "approvals", "content_plan", "wiki_cache"):
+        if not isinstance(merged.get(dict_key), dict):
+            merged[dict_key] = copy.deepcopy(DEFAULT_STATE[dict_key])
+    for list_key in ("failures", "last_sources", "notes", "recent_openings", "llm_events", "history"):
+        if not isinstance(merged.get(list_key), list):
+            merged[list_key] = copy.deepcopy(DEFAULT_STATE[list_key])
     return merged
 
 
@@ -176,6 +208,92 @@ class StateStore:
         failures.append({"at": to_iso(utcnow()), "context": context, "message": message[:500]})
         self.data["failures"] = failures[-30:]
 
+    # -- v3 admin / planning / feedback helpers ---------------------------
+    def get_admin_offset(self) -> int:
+        try:
+            return max(0, int(self.data.get("admin_offset") or 0))
+        except (TypeError, ValueError):
+            return 0
+
+    def set_admin_offset(self, offset: int) -> None:
+        self.data["admin_offset"] = max(0, int(offset))
+
+    @property
+    def paused(self) -> bool:
+        return bool(self.data.get("paused", False))
+
+    def set_paused(self, value: bool) -> None:
+        self.data["paused"] = bool(value)
+
+    def add_note(self, text: str, limit: int = 10) -> None:
+        notes = self.data.setdefault("notes", [])
+        notes.append({"at": to_iso(utcnow()), "text": text.strip()[:500]})
+        self.data["notes"] = notes[-max(1, limit):]
+
+    def recent_notes(self, limit: int = 10) -> list[str]:
+        notes = self.data.get("notes") or []
+        return [str(n.get("text") if isinstance(n, dict) else n)[:500] for n in notes[-limit:]]
+
+    def record_opening(self, title: str, limit: int = 10) -> None:
+        title = (title or "").strip()[:120]
+        if not title:
+            return
+        openings = self.data.setdefault("recent_openings", [])
+        openings.append(title)
+        self.data["recent_openings"] = openings[-max(1, limit):]
+
+    def recent_openings(self, limit: int = 10) -> list[str]:
+        return [str(x) for x in (self.data.get("recent_openings") or [])[-limit:]]
+
+    def set_sources(self, results: list[dict[str, Any]]) -> None:
+        self.data["last_sources"] = results[-20:]
+
+    def last_sources(self) -> list[dict[str, Any]]:
+        value = self.data.get("last_sources") or []
+        return [r for r in value if isinstance(r, dict)] if isinstance(value, list) else []
+
+    def record_llm_event(self, kind: str, message: str, provider: str = "") -> None:
+        events = self.data.setdefault("llm_events", [])
+        events.append({
+            "at": to_iso(utcnow()),
+            "kind": kind,
+            "provider": provider,
+            "message": str(message)[:300],
+        })
+        self.data["llm_events"] = events[-50:]
+
+    def record_feedback(self, post_id: str, kind: str, topic: str, metric: str, value: float) -> None:
+        feedback = self.data.setdefault("feedback", {})
+        entry = feedback.get(post_id) if isinstance(feedback.get(post_id), dict) else {}
+        entry.setdefault("kind", kind)
+        entry.setdefault("topic", topic)
+        entry.setdefault("metrics", {})
+        entry["metrics"][metric] = value
+        entry["updated_at"] = to_iso(utcnow())
+        feedback[post_id] = entry
+
+    def feedback_weights(self) -> dict[str, dict[str, float]]:
+        """Aggregate average reactions/poll participation per kind (simple, robust)."""
+        totals: dict[str, dict[str, float]] = {}
+        for entry in (self.data.get("feedback") or {}).values():
+            if not isinstance(entry, dict):
+                continue
+            kind = str(entry.get("kind") or "")
+            if not kind:
+                continue
+            bucket = totals.setdefault(kind, {"sum": 0.0, "n": 0.0})
+            metrics = entry.get("metrics") or {}
+            value = 0.0
+            for key in ("reactions", "poll_votes"):
+                try:
+                    value += max(0.0, float(metrics.get(key, 0) or 0))
+                except (TypeError, ValueError):
+                    pass
+            if "reactions" in metrics or "poll_votes" in metrics:
+                bucket["sum"] += value
+                bucket["n"] += 1.0
+        return {kind: {"avg": (v["sum"] / v["n"]) if v["n"] else 0.0, "n": v["n"]} for kind, v in totals.items()}
+
     # -- housekeeping -----------------------------------------------------
     def prune(self, seen_days: int = 45, cache_days: int = 30, quota_days: int = 3) -> None:
         now = utcnow()
@@ -197,6 +315,17 @@ class StateStore:
         for day in list(quota):
             if str(day) < cutoff:
                 quota.pop(day, None)
+
+        wiki = self.data.get("wiki_cache", {})
+        if isinstance(wiki, dict):
+            for key in list(wiki):
+                entry = wiki[key]
+                created = parse_iso(entry.get("fetched_at")) if isinstance(entry, dict) else None
+                if not created or (now - created) > timedelta(days=cache_days):
+                    wiki.pop(key, None)
+
+
+QUEUE_SCHEMA_VERSION = 2
 
 
 class QueueStore:
@@ -224,31 +353,51 @@ class QueueStore:
         return cls(path, posts)
 
     def save(self) -> None:
-        ordered = sorted(self.posts, key=lambda p: (p.status != "pending", p.scheduled_at or "", p.id))
+        ordered = sorted(
+            self.posts,
+            key=lambda p: (p.status not in ("pending", "needs_image"), p.scheduled_at or "", p.id),
+        )
         atomic_write_json(
             self.path,
-            {"version": 1, "updated_at": to_iso(utcnow()), "posts": [p.to_dict() for p in ordered]},
+            {
+                "version": 1,
+                "schema_version": QUEUE_SCHEMA_VERSION,
+                "updated_at": to_iso(utcnow()),
+                "posts": [p.to_dict() for p in ordered],
+            },
         )
 
     # -- queries ----------------------------------------------------------
     def pending(self) -> list[QueuePost]:
         return [p for p in self.posts if p.status == "pending"]
 
+    def active(self) -> list[QueuePost]:
+        """Posts still eligible to publish: pending or waiting for an admin image."""
+        return [p for p in self.posts if p.status in ("pending", "needs_image")]
+
+    def needs_image(self) -> list[QueuePost]:
+        return [p for p in self.posts if p.status == "needs_image"]
+
     def due(self, now: datetime | None = None) -> list[QueuePost]:
         now = ensure_aware(now or utcnow())
         result = []
-        for post in self.pending():
+        for post in self.active():
             scheduled = parse_iso(post.scheduled_at)
             if scheduled and scheduled <= now:
                 result.append(post)
-        return sorted(result, key=lambda p: p.scheduled_at)
+        # Breaking posts jump the queue; otherwise oldest scheduled first.
+        return sorted(result, key=lambda p: (not p.breaking, p.scheduled_at))
 
     def find(self, post_id: str) -> QueuePost | None:
         return next((p for p in self.posts if p.id == post_id), None)
 
     # -- mutations --------------------------------------------------------
     def replace_pending(self, posts: list[QueuePost]) -> None:
-        history = [p for p in self.posts if p.status != "pending"]
+        new_ids = {p.id for p in posts}
+        history = [
+            p for p in self.posts
+            if p.status not in ("pending", "needs_image") and p.id not in new_ids
+        ]
         self.posts = history + posts
 
     def mark_published(self, post_id: str, message_id: int | None) -> None:
@@ -267,6 +416,29 @@ class QueueStore:
         post.status = "skipped"
         post.last_error = reason[:400]
 
+    def mark_needs_image(self, post_id: str, when: datetime | None = None) -> QueuePost | None:
+        post = self.find(post_id)
+        if not post:
+            return None
+        post.status = "needs_image"
+        post.needs_image_since = to_iso(when or utcnow())
+        return post
+
+    def attach_admin_photo(self, post_id: str, file_id: str) -> QueuePost | None:
+        post = self.find(post_id)
+        if not post:
+            return None
+        post.image_file_id = file_id
+        post.image_url = None
+        post.image_path = None
+        post.image_source = "admin"
+        post.image_note = ""
+        post.needs_image_since = None
+        if post.status == "needs_image":
+            post.status = "pending"
+        post.last_error = None
+        return post
+
     def record_failure(self, post_id: str, error: str) -> int:
         post = self.find(post_id)
         if not post:
@@ -279,7 +451,7 @@ class QueueStore:
         cutoff = utcnow() - timedelta(days=days)
         keep: list[QueuePost] = []
         for post in self.posts:
-            if post.status == "pending":
+            if post.status in ("pending", "needs_image"):
                 keep.append(post)
                 continue
             stamp = parse_iso(post.published_at) or parse_iso(post.created_at)

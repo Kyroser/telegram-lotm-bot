@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import html
 import logging
+import re
 from datetime import datetime, timezone
 from typing import Any
 from urllib.parse import quote_plus
@@ -108,10 +110,36 @@ class NewsSource(BaseSource):
             author=publisher,
             score=0.0,
             comments=0,
-            image_url=None,
+            image_url=self._entry_image(entry, ""),
             kind_hint="news",
             extra={"publisher": publisher or "خبر", "query": query, "provider": provider},
         )
+
+    @staticmethod
+    def _entry_image(entry: Any, summary_html: str) -> str | None:
+        """RSS media fields are often absent for news; og:image is fetched later."""
+        try:
+            media = entry.get("media_content") or []
+            if isinstance(media, list):
+                for item in media:
+                    if isinstance(item, dict) and item.get("url"):
+                        return html.unescape(str(item["url"]))
+            thumbs = entry.get("media_thumbnail") or []
+            if isinstance(thumbs, list):
+                for item in thumbs:
+                    if isinstance(item, dict) and item.get("url"):
+                        return html.unescape(str(item["url"]))
+            for key in ("enclosure", "media_content"):
+                pass
+            links = entry.get("links") or []
+            if isinstance(links, list):
+                for link in links:
+                    if isinstance(link, dict) and str(link.get("type") or "").startswith("image/"):
+                        if link.get("href"):
+                            return html.unescape(str(link["href"]))
+        except Exception:
+            pass
+        return None
 
     def _filter(self, items: list[RawItem]) -> list[RawItem]:
         max_age = self._max_age_hours(72)

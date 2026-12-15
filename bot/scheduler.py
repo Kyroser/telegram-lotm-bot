@@ -113,6 +113,25 @@ def plan_slots(
     return [slot.astimezone(ZoneInfo("UTC")) for slot in slots[:count]]
 
 
+def next_active_start(now: datetime, start_hour: int, end_hour: int, tz: ZoneInfo) -> datetime:
+    """Return the next UTC instant inside the active posting window."""
+    local = ensure_aware(now).astimezone(tz)
+    start = local.replace(hour=max(0, min(23, start_hour)), minute=0, second=0, microsecond=0)
+    end = local.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(hours=max(0, min(24, end_hour)))
+    if start == end:
+        return ensure_aware(now)
+    if start < end:
+        if local < start:
+            return start.astimezone(ZoneInfo("UTC"))
+        if local < end:
+            return ensure_aware(now)
+        return (start + timedelta(days=1)).astimezone(ZoneInfo("UTC"))
+    # Overnight window (e.g. 21 -> 03)
+    if local >= start or local < end:
+        return ensure_aware(now)
+    return start.astimezone(ZoneInfo("UTC"))
+
+
 def next_run_hint(now: datetime, start_hour: int, end_hour: int, tz: ZoneInfo) -> str:
     local = ensure_aware(now).astimezone(tz)
     return (

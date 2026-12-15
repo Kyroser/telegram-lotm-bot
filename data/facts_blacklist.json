@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "_comment": "Common mistakes the LLM tends to repeat. Each entry is flagged to the QC pass and checked as a simple pattern when possible.",
+  "facts": [
+    {
+      "id": "author_name",
+      "wrong": "Author is Lovecraft / an unknown Western author",
+      "correct": "The author is Cuttlefish That Loves Diving (Chinese web novelist).",
+      "pattern": "lovecraft"
+    },
+    {
+      "id": "klein_pathway",
+      "wrong": "Klein's starting pathway is the Sun/Error/Door pathway",
+      "correct": "Klein Moretti starts on the Fool pathway (Sequence 9 Seer).",
+      "pattern": "کلاین.{0,40}(مسیر (خورشید|خطا|در))"
+    },
+    {
+      "id": "sequence_order",
+      "wrong": "Sequence 1 is the weakest and Sequence 9 is the strongest",
+      "correct": "Sequence 9 is the beginning/lowest; higher sequences (towards 1/0) are higher.",
+      "pattern": "سکانس (۱|1).{0,25}(ضعیف|آغاز)|سکانس (۹|9).{0,25}(قوی‌ترین|بالاترین)"
+    },
+    {
+      "id": "donghua_episode_invention",
+      "wrong": "Specific episode/chapter numbers or release dates not present in the source",
+      "correct": "Only state concrete episode/chapter numbers or dates when they appear in the provided source.",
+      "pattern": null
+    },
+    {
+      "id": "klein_identity_early",
+      "wrong": "Revealing late-novel identities or twists in spoiler-free posts",
+      "correct": "Keep early/beginner posts free of late-novel identities and twists; hedge theories.",
+      "pattern": null
+    },
+    {
+      "id": "tarot_club_founder",
+      "wrong": "Audrey founded the Tarot Club as its leader and Klein joined later",
+      "correct": "Klein (the Fool) is the central figure behind the Tarot Club; Audrey is a key early member.",
+      "pattern": null
+    }
+  ]
+}

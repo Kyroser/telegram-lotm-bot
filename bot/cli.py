@@ -18,6 +18,7 @@ from bot.config import Config, load_config
 from bot.errors import ConfigError, TelegramFatalError
 from bot.logging_setup import setup_logging
 from bot.publish import run_publish
+from bot.report import run_daily_report
 from bot.state import QueueStore, StateStore
 from bot.telegram.client import TelegramClient
 from bot.telegram.notify import notify_admin
@@ -57,6 +58,9 @@ def build_parser() -> argparse.ArgumentParser:
     alert = sub.add_parser("alert", parents=[common], help="send a message to the admin chat")
     alert.add_argument("message")
 
+    report = sub.add_parser("report", parents=[common], help="build and send today's admin report now")
+    report.add_argument("--dry-run", action="store_true", help="save the markdown report only, do not send")
+
     return parser
 
 
@@ -74,11 +78,17 @@ def cmd_status(cfg: Config) -> int:
         "channel": cfg.channel_id or "(not set)",
         "queue": {
             "pending": len(pending),
+            "needs_image": len(queue.needs_image()),
             "due": len(due),
             "published_history": len(published),
             "skipped_history": len(skipped),
-            "next_scheduled": min((p.scheduled_at for p in pending), default=None),
+            "next_scheduled": min((p.scheduled_at for p in queue.active()), default=None),
         },
+        "paused": state.paused,
+        "schema_version": state.data.get("schema_version"),
+        "admin_offset": state.get_admin_offset(),
+        "notes": state.recent_notes(3),
+        "last_report_date": state.data.get("last_report_date"),
         "last_collect": state.data.get("last_collect"),
         "last_publish": state.data.get("last_publish"),
         "stats": state.data.get("stats"),
@@ -138,8 +148,43 @@ def cmd_validate(cfg: Config) -> int:
     cfg.validate_for_publish(dry_run=cfg.dry_run)
     client = TelegramClient(cfg, dry_run=cfg.dry_run)
     info = client.validate_channel()
-    print(json.dumps(info, ensure_ascii=False, indent=2))
+    summary = {
+        "settings": {
+            "approval_mode": cfg.get_bool("admin.approval_mode", False),
+            "needs_image_timeout_hours": cfg.get_float("images.needs_image_timeout_hours", 6),
+            "needs_image_timeout_action": cfg.get("images.needs_image_timeout_action", "publish_text"),
+            "ai_images_enabled": cfg.get_bool("images.ai_enabled", False),
+            "lore_depth": cfg.get_int("content.lore_depth", 2),
+            "local_expand_with_llm": cfg.get_bool("content.local_expand_with_llm", True),
+            "qc_enabled": cfg.get_bool("llm.qc_enabled", True),
+            "editorial_enabled": cfg.get_bool("editorial.enabled", True),
+            "trending_enabled": cfg.get_bool("trending.enabled", True),
+            "report_enabled": cfg.get_bool("report.enabled", True),
+            "report_time": cfg.get("report.time", "23:30"),
+            "weekly_poll_weekday": cfg.get_int("content.weekly_poll_weekday", 4),
+            "mix_sum": sum(int(v) for v in (cfg.get("content.mix", {}) or {}).values() if str(v).isdigit()),
+            "posts_per_day": cfg.get_int("schedule.posts_per_day", 20),
+            "persona_exists": cfg.path("persona").exists(),
+            "facts_blacklist_exists": cfg.path("facts_blacklist").exists(),
+            "local_images_dir_exists": (cfg.root / str(cfg.get("images.local_dir", "data/images"))).exists(),
+            "reports_dir": str(cfg.path("reports")),
+        },
+        "telegram": info,
+    }
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0
+
+
+def cmd_report(cfg: Config, dry_run: bool) -> int:
+    state = StateStore.load(cfg.path("state"))
+    queue = QueueStore.load(cfg.path("queue"))
+    dry = dry_run or cfg.dry_run
+    client = None if dry else TelegramClient(cfg, dry_run=False)
+    result = run_daily_report(cfg, state, queue, client, force=True)
+    if not dry:
+        state.save()
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0 if not result.get("error") else 1
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -174,6 +219,8 @@ def main(argv: list[str] | None = None) -> int:
                 return 2
             ok = client.send_admin_alert(args.message)
             return 0 if ok else 1
+        if args.command == "report":
+            return cmd_report(cfg, bool(args.dry_run))
         parser.error(f"unknown command {args.command}")
         return 2
     except ConfigError as exc:

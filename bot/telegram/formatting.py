@@ -50,6 +50,10 @@ def render_post(post: QueuePost, cfg: Config) -> str:
             body = f"<tg-spoiler>{body}</tg-spoiler>"
         parts.append(body)
 
+    image_note = str(getattr(post, "image_note", "") or "").strip()
+    if image_note and getattr(post, "image_source", "") == "ai":
+        parts.append(escape_html(image_note))
+
     if post.source_url:
         label = escape_html(post.credit or "منبع")
         parts.append(f'🔗 منبع: <a href="{escape_attr(post.source_url)}">{label}</a>')

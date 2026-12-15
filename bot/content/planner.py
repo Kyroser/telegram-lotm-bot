@@ -8,16 +8,27 @@ from typing import Any, Iterable
 from bot.models import QueuePost, RawItem
 
 LLM_KINDS = ("news", "discussion", "video", "meme_art", "wiki")
-LOCAL_KINDS = ("lore_pathway", "lore_character", "trivia", "quiz")
+LOCAL_KINDS = (
+    "lore_pathway", "lore_character", "trivia", "quiz",
+    "if_liked", "top5", "this_day", "mini_theory", "versus", "sequence_ladder", "poll",
+)
+ALL_KINDS = LLM_KINDS + LOCAL_KINDS
 KIND_ORDER = (
+    "poll",
     "lore_pathway",
     "news",
+    "if_liked",
     "discussion",
     "trivia",
+    "top5",
     "video",
+    "mini_theory",
     "meme_art",
     "lore_character",
+    "this_day",
     "wiki",
+    "versus",
+    "sequence_ladder",
     "quiz",
 )
 
@@ -107,9 +118,13 @@ def trim_posts(posts: list[QueuePost], target: int) -> list[QueuePost]:
     if len(posts) <= target:
         return posts
     result = list(posts)
+
+    def protected(post: QueuePost) -> bool:
+        return post.kind in ("quiz", "poll") or bool(getattr(post, "breaking", False))
+
     while len(result) > target:
         for index in range(len(result) - 1, -1, -1):
-            if result[index].kind != "quiz":
+            if not protected(result[index]):
                 result.pop(index)
                 break
         else:

@@ -42,6 +42,13 @@ class LoreBank:
             log.error("Could not load lore bank %s: %s", path, exc)
             return cls({})
 
+    def entries(self, kind: str) -> list[dict[str, Any]]:
+        key = KIND_KEYS.get(kind)
+        if not key:
+            return []
+        pool = self.data.get(key) or []
+        return [entry for entry in pool if isinstance(entry, dict) and entry.get("id")]
+
     def pick(self, kind: str, state: StateStore, today: date) -> dict[str, Any] | None:
         key = KIND_KEYS.get(kind)
         if not key:

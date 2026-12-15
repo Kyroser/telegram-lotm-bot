@@ -147,6 +147,27 @@ class RedditSource(BaseSource):
 
     @staticmethod
     def _praw_image(submission: Any) -> str | None:
+        # Galleries: use the first image according to gallery_data order.
+        try:
+            if getattr(submission, "is_gallery", False):
+                metadata = getattr(submission, "media_metadata", {}) or {}
+                gallery = getattr(submission, "gallery_data", {}) or {}
+                for entry in gallery.get("items", []) or []:
+                    media_id = str(entry.get("media_id") or "")
+                    node = metadata.get(media_id) if isinstance(metadata, dict) else None
+                    if not isinstance(node, dict):
+                        continue
+                    if node.get("status") == "failed":
+                        continue
+                    source = None
+                    if isinstance(node.get("s"), dict):
+                        source = node["s"].get("u") or node["s"].get("url")
+                    if not source and isinstance(node.get("source"), dict):
+                        source = node["source"].get("url")
+                    if source:
+                        return html.unescape(str(source))
+        except Exception:
+            pass
         try:
             preview = submission.preview
             images = preview.get("images") if isinstance(preview, dict) else None
