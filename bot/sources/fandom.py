@@ -220,7 +220,6 @@ class FandomSource(BaseSource):
                 "prop": "revisions|info",
                 "rvprop": "content",
                 "rvslots": "main",
-                "rvlimit": 1,
                 "inprop": "url",
             },
         )
@@ -265,7 +264,6 @@ class FandomSource(BaseSource):
                     "prop": "revisions|info",
                     "rvprop": "content",
                     "rvslots": "main",
-                    "rvlimit": 1,
                     "inprop": "url",
                     "redirects": 1,
                     "titles": "|".join(batch),
