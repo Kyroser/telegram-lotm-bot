@@ -8,9 +8,33 @@
     "lore_character:audrey": "2026-12-15",
     "trivia:acting_method": "2026-12-15",
     "trivia:potion": "2026-12-15",
-    "quiz:audrey_pathway": "2026-12-15"
+    "quiz:audrey_pathway": "2026-12-15",
+    "lore_pathway:hanged_man": "2026-12-15",
+    "lore_pathway:justiciar": "2026-12-15",
+    "lore_character:melissa": "2026-12-15",
+    "lore_character:cattleya": "2026-12-15",
+    "trivia:tarot_club": "2026-12-15",
+    "trivia:author": "2026-12-15",
+    "quiz:loen_capital": "2026-12-15",
+    "lore_pathway:sun": "2026-12-15",
+    "lore_character:emlyn": "2026-12-15",
+    "trivia:lose_control": "2026-12-15",
+    "quiz:coi_hero": "2026-12-15",
+    "lore_pathway:black_emperor": "2026-12-15",
+    "lore_character:alger": "2026-12-15",
+    "trivia:sefirah": "2026-12-15",
+    "quiz:emlyn_species": "2026-12-15",
+    "lore_pathway:paragon": "2026-12-15",
+    "lore_character:dunn": "2026-12-15",
+    "trivia:sequences": "2026-12-15",
+    "quiz:sun_sequence": "2026-12-15",
+    "lore_pathway:visionary": "2026-12-15"
   },
-  "quota": {},
+  "quota": {
+    "2026-12-15": {
+      "gemini": 12
+    }
+  },
   "llm_cache": {},
   "youtube_channels": [
     {
@@ -59,13 +83,74 @@
     "terms": [],
     "updated_at": null
   },
-  "last_collect": "2026-12-15T11:09:49+00:00",
+  "last_collect": "2026-12-15T11:11:53+00:00",
   "last_publish": null,
   "stats": {
     "published": 0,
-    "llm_calls": 0,
+    "llm_calls": 12,
     "skipped": 0,
-    "collected": 7
+    "collected": 27
   },
-  "failures": []
+  "failures": [
+    {
+      "at": "2026-12-15T11:11:57+00:00",
+      "context": "llm:gemini",
+      "message": "HTTP 404 for gemini-2.0-flash"
+    },
+    {
+      "at": "2026-12-15T11:12:04+00:00",
+      "context": "llm:gemini",
+      "message": "HTTP 404 for gemini-2.0-flash"
+    },
+    {
+      "at": "2026-12-15T11:12:11+00:00",
+      "context": "llm:gemini",
+      "message": "HTTP 404 for gemini-2.0-flash"
+    },
+    {
+      "at": "2026-12-15T11:12:18+00:00",
+      "context": "llm:gemini",
+      "message": "HTTP 404 for gemini-2.0-flash"
+    },
+    {
+      "at": "2026-12-15T11:12:25+00:00",
+      "context": "llm:gemini",
+      "message": "HTTP 404 for gemini-2.0-flash"
+    },
+    {
+      "at": "2026-12-15T11:12:32+00:00",
+      "context": "llm:gemini",
+      "message": "HTTP 404 for gemini-2.0-flash"
+    },
+    {
+      "at": "2026-12-15T11:12:39+00:00",
+      "context": "llm:gemini",
+      "message": "HTTP 404 for gemini-2.0-flash"
+    },
+    {
+      "at": "2026-12-15T11:12:46+00:00",
+      "context": "llm:gemini",
+      "message": "HTTP 404 for gemini-2.0-flash"
+    },
+    {
+      "at": "2026-12-15T11:12:53+00:00",
+      "context": "llm:gemini",
+      "message": "HTTP 404 for gemini-2.0-flash"
+    },
+    {
+      "at": "2026-12-15T11:13:00+00:00",
+      "context": "llm:gemini",
+      "message": "HTTP 404 for gemini-2.0-flash"
+    },
+    {
+      "at": "2026-12-15T11:13:07+00:00",
+      "context": "llm:gemini",
+      "message": "HTTP 404 for gemini-2.0-flash"
+    },
+    {
+      "at": "2026-12-15T11:13:14+00:00",
+      "context": "llm:gemini",
+      "message": "HTTP 404 for gemini-2.0-flash"
+    }
+  ]
 }
