@@ -184,3 +184,41 @@ def build_local_posts(
             if post:
                 posts.append(post)
     return posts
+
+
+def build_local_fill(
+    cfg: Config,
+    bank,
+    state,
+    day: date,
+    now: datetime,
+    wanted: int,
+    existing: list[QueuePost],
+) -> list[QueuePost]:
+    """Fill leftover queue slots with local lore posts.
+
+    External feeds and free LLM tiers are unreliable: on a quiet day they can
+    return nothing. This keeps the channel full by rotating through the local
+    lore bank without repeating a topic already queued today.
+    """
+    if wanted <= 0:
+        return []
+    seen = {post.source_id for post in existing}
+    posts: list[QueuePost] = []
+    while len(posts) < wanted:
+        progressed = False
+        for kind, builder in BUILDERS.items():
+            if len(posts) >= wanted:
+                break
+            topic = bank.pick(kind, state, day)
+            if not topic:
+                continue
+            post = builder(cfg, topic, day, now)
+            if not post or post.source_id in seen:
+                continue
+            seen.add(post.source_id)
+            posts.append(post)
+            progressed = True
+        if not progressed:
+            break
+    return posts

@@ -9,7 +9,7 @@ from datetime import date, datetime
 from html import escape as html_escape
 
 from bot.config import Config
-from bot.content.local import build_local_posts
+from bot.content.local import build_local_fill, build_local_posts
 from bot.content.lore_bank import LoreBank
 from bot.content.planner import (
     KIND_ORDER,
@@ -297,6 +297,17 @@ def run_collect(cfg: Config, dry_run: bool = False, limit: int | None = None, fo
         log.info("LLM budget is zero; using local posts only")
 
     posts = carry + local_posts + llm_posts
+    if len(posts) < target:
+        produced = len(posts)
+        fill = build_local_fill(cfg, lore, state, day, now, target - produced, posts)
+        if fill:
+            log.info(
+                "Backfilled %d local posts (sources/LLM produced %d of %d)",
+                len(fill),
+                produced,
+                target,
+            )
+        posts += fill
     posts = apply_spoiler_cap(cfg, posts)
     posts = trim_posts(posts, target)
 

@@ -89,7 +89,8 @@ sources:
       - "Lord of the Mysteries donghua"
     discover_limit: 8
     refresh_days: 14
-    max_age_hours: 72
+    # LOTM footage is sparse; keep a two-week window so quiet weeks still fill.
+    max_age_hours: 336
     weight: 0.8
 
   news:
@@ -102,7 +103,8 @@ sources:
       - '"Lord of the Mysteries" donghua'
       - '"Lord of the Mysteries" anime'
       - 'Lord of the Mysteries Klein Moretti'
-    max_age_hours: 72
+    # Franchise news is infrequent; a 72h window often returns zero items.
+    max_age_hours: 336
     weight: 1.15
     request_timeout: 25
 

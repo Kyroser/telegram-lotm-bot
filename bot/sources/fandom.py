@@ -169,6 +169,9 @@ class FandomSource(BaseSource):
                 "exintro": 1,
                 "explaintext": 1,
                 "exchars": 1000,
+                # MediaWiki returns extracts for only one page unless exlimit
+                # is raised; without this the whole batch comes back empty.
+                "exlimit": "max",
                 "inprop": "url",
             },
         )
@@ -179,7 +182,7 @@ class FandomSource(BaseSource):
         for page in pages:
             title = str(page.get("title") or "")
             extract = str(page.get("extract") or "").strip()
-            if not self._acceptable(title) or len(extract) < 350:
+            if not self._acceptable(title) or len(extract) < 200:
                 continue
             items.append(
                 RawItem(
@@ -214,6 +217,7 @@ class FandomSource(BaseSource):
                     "exintro": 1,
                     "explaintext": 1,
                     "exchars": 1000,
+                    "exlimit": "max",
                     "inprop": "url",
                     "redirects": 1,
                     "titles": "|".join(batch),
