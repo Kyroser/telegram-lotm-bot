@@ -1,5 +1,6 @@
 {
   "version": 2,
+  "schema_version": 3,
   "seen": {
     "news:google:c9a5b64ece": "2026-12-15T11:16:56+00:00",
     "url:c9a5b64ece": "2026-12-15T11:16:56+00:00",
@@ -237,7 +238,9 @@
     "published": 5,
     "llm_calls": 18,
     "skipped": 0,
-    "collected": 47
+    "collected": 47,
+    "qc_passed": 0,
+    "qc_rejected": 0
   },
   "failures": [
     {
@@ -300,5 +303,20 @@
       "context": "llm:gemini",
       "message": "HTTP 404 for gemini-2.0-flash"
     }
-  ]
+  ],
+  "last_sources": [],
+  "admin_offset": 917496206,
+  "paused": false,
+  "notes": [],
+  "recent_openings": [],
+  "content_plan": {},
+  "feedback": {},
+  "image_requests": {},
+  "approvals": {},
+  "channel_username": "LordOfMysteriesHub",
+  "last_report_date": null,
+  "last_report_summary": "",
+  "llm_events": [],
+  "wiki_cache": {},
+  "history": []
 }

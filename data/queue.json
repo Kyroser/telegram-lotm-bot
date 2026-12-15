@@ -1,6 +1,7 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T14:00:27+00:00",
+  "schema_version": 2,
+  "updated_at": "2026-12-15T14:30:20+00:00",
   "posts": [
     {
       "id": "2026-12-15-lore_character-klein-e99f",
@@ -29,7 +30,18 @@
       "message_id": null,
       "llm_provider": "",
       "source_score": 0.0,
-      "last_error": null
+      "last_error": null,
+      "image_path": null,
+      "image_file_id": null,
+      "image_source": "",
+      "image_note": "",
+      "needs_image_since": null,
+      "image_request_message_id": null,
+      "approval_state": "",
+      "approval_sent_at": null,
+      "breaking": false,
+      "format_label": "",
+      "poll_id": null
     },
     {
       "id": "2026-12-15-quiz-acting_method_quiz-7700",
@@ -67,7 +79,18 @@
       "message_id": null,
       "llm_provider": "",
       "source_score": 0.0,
-      "last_error": null
+      "last_error": null,
+      "image_path": null,
+      "image_file_id": null,
+      "image_source": "",
+      "image_note": "",
+      "needs_image_since": null,
+      "image_request_message_id": null,
+      "approval_state": "",
+      "approval_sent_at": null,
+      "breaking": false,
+      "format_label": "",
+      "poll_id": null
     },
     {
       "id": "2026-12-15-lore_pathway-fool-3227",
@@ -96,7 +119,18 @@
       "message_id": null,
       "llm_provider": "",
       "source_score": 0.0,
-      "last_error": null
+      "last_error": null,
+      "image_path": null,
+      "image_file_id": null,
+      "image_source": "",
+      "image_note": "",
+      "needs_image_since": null,
+      "image_request_message_id": null,
+      "approval_state": "",
+      "approval_sent_at": null,
+      "breaking": false,
+      "format_label": "",
+      "poll_id": null
     },
     {
       "id": "2026-12-15-news-de587b22",
@@ -125,7 +159,18 @@
       "message_id": null,
       "llm_provider": "gemini:gemini-3.5-flash-lite",
       "source_score": 44.9,
-      "last_error": null
+      "last_error": null,
+      "image_path": null,
+      "image_file_id": null,
+      "image_source": "",
+      "image_note": "",
+      "needs_image_since": null,
+      "image_request_message_id": null,
+      "approval_state": "",
+      "approval_sent_at": null,
+      "breaking": false,
+      "format_label": "",
+      "poll_id": null
     },
     {
       "id": "2026-12-15-trivia-tingen-7083",
@@ -154,7 +199,18 @@
       "message_id": null,
       "llm_provider": "",
       "source_score": 0.0,
-      "last_error": null
+      "last_error": null,
+      "image_path": null,
+      "image_file_id": null,
+      "image_source": "",
+      "image_note": "",
+      "needs_image_since": null,
+      "image_request_message_id": null,
+      "approval_state": "",
+      "approval_sent_at": null,
+      "breaking": false,
+      "format_label": "",
+      "poll_id": null
     },
     {
       "id": "2026-12-15-lore_character-amon-57db",
@@ -183,7 +239,18 @@
       "message_id": null,
       "llm_provider": "",
       "source_score": 0.0,
-      "last_error": null
+      "last_error": null,
+      "image_path": null,
+      "image_file_id": null,
+      "image_source": "",
+      "image_note": "",
+      "needs_image_since": null,
+      "image_request_message_id": null,
+      "approval_state": "",
+      "approval_sent_at": null,
+      "breaking": false,
+      "format_label": "",
+      "poll_id": null
     },
     {
       "id": "2026-12-15-lore_pathway-death-fd7f",
@@ -212,7 +279,18 @@
       "message_id": null,
       "llm_provider": "",
       "source_score": 0.0,
-      "last_error": null
+      "last_error": null,
+      "image_path": null,
+      "image_file_id": null,
+      "image_source": "",
+      "image_note": "",
+      "needs_image_since": null,
+      "image_request_message_id": null,
+      "approval_state": "",
+      "approval_sent_at": null,
+      "breaking": false,
+      "format_label": "",
+      "poll_id": null
     },
     {
       "id": "2026-12-15-news-f9a96cf0",
@@ -241,7 +319,18 @@
       "message_id": null,
       "llm_provider": "gemini:gemini-3.5-flash-lite",
       "source_score": 44.88,
-      "last_error": null
+      "last_error": null,
+      "image_path": null,
+      "image_file_id": null,
+      "image_source": "",
+      "image_note": "",
+      "needs_image_since": null,
+      "image_request_message_id": null,
+      "approval_state": "",
+      "approval_sent_at": null,
+      "breaking": false,
+      "format_label": "",
+      "poll_id": null
     },
     {
       "id": "2026-12-15-trivia-glossary-c89a",
@@ -270,7 +359,18 @@
       "message_id": null,
       "llm_provider": "",
       "source_score": 0.0,
-      "last_error": null
+      "last_error": null,
+      "image_path": null,
+      "image_file_id": null,
+      "image_source": "",
+      "image_note": "",
+      "needs_image_since": null,
+      "image_request_message_id": null,
+      "approval_state": "",
+      "approval_sent_at": null,
+      "breaking": false,
+      "format_label": "",
+      "poll_id": null
     },
     {
       "id": "2026-12-15-lore_character-lumian-55ba",
@@ -299,7 +399,18 @@
       "message_id": null,
       "llm_provider": "",
       "source_score": 0.0,
-      "last_error": null
+      "last_error": null,
+      "image_path": null,
+      "image_file_id": null,
+      "image_source": "",
+      "image_note": "",
+      "needs_image_since": null,
+      "image_request_message_id": null,
+      "approval_state": "",
+      "approval_sent_at": null,
+      "breaking": false,
+      "format_label": "",
+      "poll_id": null
     },
     {
       "id": "2026-12-15-lore_pathway-white_tower-d3b4",
@@ -328,7 +439,18 @@
       "message_id": null,
       "llm_provider": "",
       "source_score": 0.0,
-      "last_error": null
+      "last_error": null,
+      "image_path": null,
+      "image_file_id": null,
+      "image_source": "",
+      "image_note": "",
+      "needs_image_since": null,
+      "image_request_message_id": null,
+      "approval_state": "",
+      "approval_sent_at": null,
+      "breaking": false,
+      "format_label": "",
+      "poll_id": null
     },
     {
       "id": "2026-12-15-news-a459e485",
@@ -357,7 +479,18 @@
       "message_id": null,
       "llm_provider": "gemini:gemini-3.5-flash-lite",
       "source_score": 44.73,
-      "last_error": null
+      "last_error": null,
+      "image_path": null,
+      "image_file_id": null,
+      "image_source": "",
+      "image_note": "",
+      "needs_image_since": null,
+      "image_request_message_id": null,
+      "approval_state": "",
+      "approval_sent_at": null,
+      "breaking": false,
+      "format_label": "",
+      "poll_id": null
     },
     {
       "id": "2026-12-15-trivia-gray_fog-f30a",
@@ -386,7 +519,18 @@
       "message_id": null,
       "llm_provider": "",
       "source_score": 0.0,
-      "last_error": null
+      "last_error": null,
+      "image_path": null,
+      "image_file_id": null,
+      "image_source": "",
+      "image_note": "",
+      "needs_image_since": null,
+      "image_request_message_id": null,
+      "approval_state": "",
+      "approval_sent_at": null,
+      "breaking": false,
+      "format_label": "",
+      "poll_id": null
     },
     {
       "id": "2026-12-15-news-8c9b4af1",
@@ -415,7 +559,18 @@
       "message_id": null,
       "llm_provider": "gemini:gemini-3.5-flash-lite",
       "source_score": 44.6,
-      "last_error": null
+      "last_error": null,
+      "image_path": null,
+      "image_file_id": null,
+      "image_source": "",
+      "image_note": "",
+      "needs_image_since": null,
+      "image_request_message_id": null,
+      "approval_state": "",
+      "approval_sent_at": null,
+      "breaking": false,
+      "format_label": "",
+      "poll_id": null
     },
     {
       "id": "2026-12-15-news-ba8afe56",
@@ -444,7 +599,18 @@
       "message_id": null,
       "llm_provider": "gemini:gemini-3.5-flash-lite",
       "source_score": 44.59,
-      "last_error": null
+      "last_error": null,
+      "image_path": null,
+      "image_file_id": null,
+      "image_source": "",
+      "image_note": "",
+      "needs_image_since": null,
+      "image_request_message_id": null,
+      "approval_state": "",
+      "approval_sent_at": null,
+      "breaking": false,
+      "format_label": "",
+      "poll_id": null
     },
     {
       "id": "2026-12-15-lore_character-derrick-2a2c",
@@ -473,7 +639,18 @@
       "message_id": 8,
       "llm_provider": "",
       "source_score": 0.0,
-      "last_error": null
+      "last_error": null,
+      "image_path": null,
+      "image_file_id": null,
+      "image_source": "",
+      "image_note": "",
+      "needs_image_since": null,
+      "image_request_message_id": null,
+      "approval_state": "",
+      "approval_sent_at": null,
+      "breaking": false,
+      "format_label": "",
+      "poll_id": null
     },
     {
       "id": "2026-12-15-quiz-klein_city-d44c",
@@ -511,7 +688,18 @@
       "message_id": 9,
       "llm_provider": "",
       "source_score": 0.0,
-      "last_error": null
+      "last_error": null,
+      "image_path": null,
+      "image_file_id": null,
+      "image_source": "",
+      "image_note": "",
+      "needs_image_since": null,
+      "image_request_message_id": null,
+      "approval_state": "",
+      "approval_sent_at": null,
+      "breaking": false,
+      "format_label": "",
+      "poll_id": null
     },
     {
       "id": "2026-12-15-lore_pathway-hermit-b1fa",
@@ -540,7 +728,18 @@
       "message_id": 10,
       "llm_provider": "",
       "source_score": 0.0,
-      "last_error": null
+      "last_error": null,
+      "image_path": null,
+      "image_file_id": null,
+      "image_source": "",
+      "image_note": "",
+      "needs_image_since": null,
+      "image_request_message_id": null,
+      "approval_state": "",
+      "approval_sent_at": null,
+      "breaking": false,
+      "format_label": "",
+      "poll_id": null
     },
     {
       "id": "2026-12-15-news-19d8271d",
@@ -569,7 +768,18 @@
       "message_id": 11,
       "llm_provider": "gemini:gemini-3.5-flash-lite",
       "source_score": 45.01,
-      "last_error": null
+      "last_error": null,
+      "image_path": null,
+      "image_file_id": null,
+      "image_source": "",
+      "image_note": "",
+      "needs_image_since": null,
+      "image_request_message_id": null,
+      "approval_state": "",
+      "approval_sent_at": null,
+      "breaking": false,
+      "format_label": "",
+      "poll_id": null
     },
     {
       "id": "2026-12-15-trivia-circle_of_inevitability-8ad7",
@@ -598,7 +808,18 @@
       "message_id": 12,
       "llm_provider": "",
       "source_score": 0.0,
-      "last_error": null
+      "last_error": null,
+      "image_path": null,
+      "image_file_id": null,
+      "image_source": "",
+      "image_note": "",
+      "needs_image_since": null,
+      "image_request_message_id": null,
+      "approval_state": "",
+      "approval_sent_at": null,
+      "breaking": false,
+      "format_label": "",
+      "poll_id": null
     }
   ]
 }
