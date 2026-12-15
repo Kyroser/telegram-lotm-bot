@@ -19,6 +19,9 @@ data/*.tmp
 data/*.bak
 logs/
 
+# Local notes (kept on disk, never published)
+docs/
+
 # OS noise
 .DS_Store
 Thumbs.db

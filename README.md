@@ -272,8 +272,9 @@ data/
   publish.yml       hourly publisher
   tests.yml         unit tests on push
 tests/              offline unit tests
-docs/SETUP_FA.md    Persian beginner guide
 ```
+
+`docs/` is git-ignored: it holds local notes such as the Persian setup guide.
 
 ### Adding a source
 
@@ -313,7 +314,7 @@ local post builders, and state/queue persistence.
 | Posts duplicate | `data/state.json` wasn't committed; restore write permissions and re-run. |
 | Scheduled workflow doesn't run | GitHub disables schedules after 60 days of repository inactivity; re-enable it. |
 
-More detail (in Persian): [`docs/SETUP_FA.md`](docs/SETUP_FA.md).
+The Persian setup guide is kept locally in `docs/SETUP_FA.md` (the folder is git-ignored).
 
 ---
 

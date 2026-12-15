@@ -20,45 +20,17 @@ jobs:
       - name: Fetch fandom source
         run: |
           python - <<'PY'
-          import json, logging
+          import logging
           logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
           from bot.config import load_config
           from bot.state import StateStore
-          from bot.sources.fandom import FandomSource, page_content, wikitext_to_text
+          from bot.sources.fandom import FandomSource
 
           cfg = load_config()
           state = StateStore.load(cfg.path("state"))
-          src = FandomSource(cfg)
-          base = src._ensure_base(state)
-          print("base:", base)
-
-          rc = src._api(base, {
-              "action": "query", "list": "recentchanges",
-              "rcprop": "title|timestamp|ids|sizes|comment", "rclimit": 50,
-              "rcnamespace": 0, "rctype": "edit|new", "rcdir": "older",
-          })
-          changes = rc.get("query", {}).get("recentchanges", []) or []
-          print("recentchanges:", len(changes), "| first:", changes[0].get("title") if changes else None)
-
-          titles = [c.get("title") for c in changes if src._acceptable(str(c.get("title") or ""))][:6]
-          print("acceptable titles:", titles)
-          pages = src._contents(base, titles)
-          print("contents:", len(pages))
-          for title, page in pages.items():
-              raw = page_content(page)
-              text = wikitext_to_text(raw)
-              print("  page:", title, "| raw:", len(raw), "| clean:", len(text), "| keys:", list(page.keys()))
-              print("    sample:", text[:200].replace("\n", " "))
-
-          rnd = src._api(base, {
-              "action": "query", "generator": "random", "grnnamespace": 0, "grnlimit": 6,
-              "prop": "revisions|info", "rvprop": "content", "rvslots": "main",
-              "rvlimit": 1, "inprop": "url",
-          })
-          rpages = rnd.get("query", {}).get("pages", []) or []
-          print("random pages:", len(rpages))
-          for page in rpages:
-              raw = page_content(page)
-              text = wikitext_to_text(raw)
-              print("  rnd:", page.get("title"), "| raw:", len(raw), "| clean:", len(text))
+          items = FandomSource(cfg).fetch(state)
+          print("fandom items:", len(items))
+          for item in items:
+              print("-", item.source_id, "| chars:", len(item.summary), "|", item.title[:70])
+              print("   ", item.summary[:200].replace("\n", " "))
           PY
