@@ -1,57 +1,8 @@
 {
   "version": 1,
   "schema_version": 2,
-  "updated_at": "2026-12-15T14:45:17+00:00",
+  "updated_at": "2026-12-15T15:00:17+00:00",
   "posts": [
-    {
-      "id": "2026-12-15-quiz-acting_method_quiz-7700",
-      "day": "2026-12-15",
-      "kind": "quiz",
-      "source": "local",
-      "source_id": "local:quiz:acting_method_quiz",
-      "source_url": "",
-      "source_title": "«روش بازیگری» برای چه چیزی استفاده می‌شود؟",
-      "credit": "",
-      "hook_title": "🧠 کوییز لرد آو د میستریز",
-      "body": "",
-      "spoiler_level": "none",
-      "hashtags": [
-        "#کوییز",
-        "#لرد_آو_د_میستریز"
-      ],
-      "scheduled_at": "2026-12-15T15:00:05+00:00",
-      "created_at": "2026-12-15T11:16:56+00:00",
-      "image_url": null,
-      "poll": {
-        "question": "«روش بازیگری» برای چه چیزی استفاده می‌شود؟",
-        "options": [
-          "هضم پوتین",
-          "ساخت سلاح",
-          "احضار روح",
-          "سفر در زمان"
-        ],
-        "correct_option_id": 0,
-        "explanation": "بیدلیور با بازی کردن نقش سکانس، پوتین را بهتر هضم می‌کند."
-      },
-      "status": "pending",
-      "attempts": 0,
-      "published_at": null,
-      "message_id": null,
-      "llm_provider": "",
-      "source_score": 0.0,
-      "last_error": null,
-      "image_path": null,
-      "image_file_id": null,
-      "image_source": "",
-      "image_note": "",
-      "needs_image_since": null,
-      "image_request_message_id": null,
-      "approval_state": "",
-      "approval_sent_at": null,
-      "breaking": false,
-      "format_label": "",
-      "poll_id": null
-    },
     {
       "id": "2026-12-15-lore_pathway-fool-3227",
       "day": "2026-12-15",
@@ -820,6 +771,55 @@
       "breaking": false,
       "format_label": "",
       "poll_id": null
+    },
+    {
+      "id": "2026-12-15-quiz-acting_method_quiz-7700",
+      "day": "2026-12-15",
+      "kind": "quiz",
+      "source": "local",
+      "source_id": "local:quiz:acting_method_quiz",
+      "source_url": "",
+      "source_title": "«روش بازیگری» برای چه چیزی استفاده می‌شود؟",
+      "credit": "",
+      "hook_title": "🧠 کوییز لرد آو د میستریز",
+      "body": "",
+      "spoiler_level": "none",
+      "hashtags": [
+        "#کوییز",
+        "#لرد_آو_د_میستریز"
+      ],
+      "scheduled_at": "2026-12-15T15:00:05+00:00",
+      "created_at": "2026-12-15T11:16:56+00:00",
+      "image_url": null,
+      "poll": {
+        "question": "«روش بازیگری» برای چه چیزی استفاده می‌شود؟",
+        "options": [
+          "هضم پوتین",
+          "ساخت سلاح",
+          "احضار روح",
+          "سفر در زمان"
+        ],
+        "correct_option_id": 0,
+        "explanation": "بیدلیور با بازی کردن نقش سکانس، پوتین را بهتر هضم می‌کند."
+      },
+      "status": "published",
+      "attempts": 0,
+      "published_at": "2026-12-15T15:00:17+00:00",
+      "message_id": 14,
+      "llm_provider": "",
+      "source_score": 0.0,
+      "last_error": null,
+      "image_path": null,
+      "image_file_id": null,
+      "image_source": "",
+      "image_note": "",
+      "needs_image_since": null,
+      "image_request_message_id": null,
+      "approval_state": "",
+      "approval_sent_at": null,
+      "breaking": false,
+      "format_label": "",
+      "poll_id": "5841238527097964284"
     }
   ]
 }
