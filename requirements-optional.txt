@@ -1,0 +1,3 @@
+# Optional, not required for the pipeline to work.
+# pytrends pulls in pandas, which is heavy; Google Trends RSS works without it.
+pytrends>=4.9,<5

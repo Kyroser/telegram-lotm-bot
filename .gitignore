@@ -1,0 +1,24 @@
+# Secrets
+.env
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Local dry-run artefacts (never committed)
+data/preview_*.html
+data/preview_*.txt
+data/*.tmp
+data/*.bak
+logs/
+
+# OS noise
+.DS_Store
+Thumbs.db

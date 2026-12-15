@@ -1,0 +1,186 @@
+# ============================================================================
+#  Lord of the Mysteries — Telegram channel automation
+#  Every secret comes from environment variables / GitHub Secrets.
+#  String values support ${ENV_VAR} and ${ENV_VAR:-fallback} expansion.
+# ============================================================================
+
+channel:
+  # Numeric id (-100...) or @username. Numeric is more stable.
+  id: "${TELEGRAM_CHANNEL_ID:-}"
+  timezone: "Asia/Tehran"
+  language: "fa"
+  # Optional footer appended to every post (leave empty to disable).
+  signature: ""
+
+schedule:
+  posts_per_day: 20
+  # Hard cap per publish run. Protects against flooding when Actions was down.
+  max_per_run: 2
+  active_hours:
+    start: 9      # local hour, inclusive
+    end: 23       # local hour, exclusive
+  # Extra window after active_hours.end for the last hourly publish run.
+  grace_minutes: 60
+  min_gap_minutes: 30
+  jitter_minutes: 5
+  # Posts older than this are dropped instead of being published very late.
+  max_delay_hours: 8
+  strict_active_hours: true
+
+content:
+  allow_photos: true
+  link_preview: true
+  protect_content: false
+  max_text_chars: 900          # target body length given to the LLM
+  photo_caption_chars: 950     # Telegram caption limit is 1024
+  max_novel_spoilers_per_day: 5
+  wrap_anime_spoilers: true
+  default_hashtags:
+    - "#لرد_آو_د_میستریز"
+    - "#LordOfTheMysteries"
+  # Daily mix. Sum should equal schedule.posts_per_day.
+  mix:
+    news: 4
+    discussion: 3
+    meme_art: 2
+    video: 2
+    wiki: 2
+    lore_pathway: 2
+    lore_character: 2
+    trivia: 2
+    quiz: 1
+
+sources:
+  reddit:
+    enabled: true
+    subreddits:
+      - "LordofTheMysteries"
+      - "circleofinevitability"
+      - "LOTM"
+    listings: ["hot", "new", "top_day"]
+    limit_per_listing: 35
+    min_score: 3
+    max_age_hours: 36
+    weight: 1.0
+    request_timeout: 25
+    # Best-effort enrichment of RSS items via the public JSON endpoint.
+    enrich_rss: true
+    enrich_limit: 12
+
+  fandom:
+    enabled: true
+    base_url: "https://lordofthemysteries.fandom.com"
+    fallback_base_urls:
+      - "https://lord-of-the-mysteries.fandom.com"
+      - "https://lotm.fandom.com"
+    recent_changes: true
+    random_pages: true
+    limit: 5
+    max_age_hours: 168
+    weight: 0.65
+
+  youtube:
+    enabled: true
+    # "UC..." channel ids or "@handle" values. Empty = auto-discovery.
+    channels: []
+    discover_queries:
+      - "Lord of the Mysteries"
+      - "Circle of Inevitability"
+      - "Lord of the Mysteries donghua"
+    discover_limit: 8
+    refresh_days: 14
+    max_age_hours: 72
+    weight: 0.8
+
+  news:
+    enabled: true
+    google: true
+    bing: true
+    queries:
+      - '"Lord of the Mysteries"'
+      - '"Circle of Inevitability"'
+      - '"Lord of the Mysteries" donghua'
+      - '"Lord of the Mysteries" anime'
+      - 'Lord of the Mysteries Klein Moretti'
+    max_age_hours: 72
+    weight: 1.15
+    request_timeout: 25
+
+  # X/Twitter official API is not free -> disabled by default.
+  # Point rss_urls at any working free RSS bridge if you have one.
+  twitter:
+    enabled: false
+    rss_urls: []
+    weight: 0.5
+
+  trends:
+    enabled: true
+    geo: "US"
+    keywords:
+      - "Lord of the Mysteries"
+      - "Circle of Inevitability"
+      - "LOTM"
+    rss: true
+    pytrends: false          # needs requirements-optional.txt
+    boost: 8                 # percent score boost for trending matches
+
+keywords:
+  strong:
+    - "lord of the mysteries"
+    - "lord of mysteries"
+    - "lotm"
+    - "circle of inevitability"
+    - "klein moretti"
+    - "fool pathway"
+    - "gehrman sparrow"
+    - "tarot club"
+    - "sefirah castle"
+  weak:
+    - "beyonder"
+    - "pathway"
+    - "sequence"
+    - "potion"
+    - "beyonders"
+    - "donghua"
+    - "anime adaptation"
+    - "cuttlefish"
+    - "lumian"
+    - "amon"
+    - "audrey hall"
+  negative:
+    - "giveaway"
+    - "crypto"
+    - "casino"
+    - "nsfw"
+    - "onlyfans"
+    - "free robux"
+
+llm:
+  provider: "gemini"          # gemini | groq | none
+  fallback: ["groq"]
+  gemini_model: "gemini-2.5-flash"
+  gemini_model_fallbacks: ["gemini-2.0-flash"]
+  groq_model: "llama-3.3-70b-versatile"
+  temperature: 0.85
+  max_output_tokens: 1400
+  daily_limit: 80             # per provider, conservative free-tier budget
+  min_seconds_between_calls: 7
+  max_retries: 3
+  timeout: 60
+  cache: true
+
+telegram:
+  admin_notify: true
+  notify_on_success: false
+  min_seconds_between_posts: 15
+  validate_on_collect: true
+  disable_notification: false
+
+logging:
+  level: "INFO"
+
+paths:
+  state: "data/state.json"
+  queue: "data/queue.json"
+  glossary: "data/glossary.json"
+  lore: "data/lore.json"

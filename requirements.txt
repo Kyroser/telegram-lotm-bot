@@ -1,0 +1,9 @@
+# Core runtime dependencies (all free / open source).
+requests>=2.31,<3
+PyYAML>=6.0,<7
+feedparser>=6.0.11,<7
+python-dateutil>=2.9,<3
+praw>=7.7,<8
+
+# Optional extras (see requirements-optional.txt):
+#   pytrends  -> Google Trends keyword momentum (pip install -r requirements-optional.txt)

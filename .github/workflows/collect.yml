@@ -1,0 +1,105 @@
+# Builds tomorrow's queue once a day.
+# 00:20 UTC == 03:50 Asia/Tehran (Iran has no DST since 2022).
+name: Collect daily queue
+
+on:
+  schedule:
+    - cron: "20 0 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: print posts, do not write state or send"
+        type: boolean
+        default: false
+      posts:
+        description: "Override posts_per_day (empty = config.yaml)"
+        required: false
+        default: ""
+      force:
+        description: "Rebuild today's queue even if it already exists"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+# One shared lock for collect + publish so state commits never race.
+concurrency:
+  group: lotm-state
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PYTHONUNBUFFERED: "1"
+      PYTHONUTF8: "1"
+      DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+      INPUT_POSTS: ${{ github.event.inputs.posts }}
+      INPUT_FORCE: ${{ github.event.inputs.force || 'false' }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+      TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+      REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+      REDDIT_USER_AGENT: ${{ secrets.REDDIT_USER_AGENT }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Collect and prepare queue
+        run: |
+          ARGS=""
+          if [ -n "$INPUT_POSTS" ]; then
+            ARGS="--limit $INPUT_POSTS"
+          fi
+          if [ "$INPUT_FORCE" = "true" ]; then
+            ARGS="$ARGS --force"
+          fi
+          python -m bot collect $ARGS
+
+      - name: Commit state files
+        if: always() && github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "lotm-bot"
+          git config user.email "lotm-bot@users.noreply.github.com"
+          git add data/state.json data/queue.json
+          if git diff --cached --quiet; then
+            echo "No state changes to commit"
+            exit 0
+          fi
+          git commit -m "chore(state): collect $(date -u +%Y-%m-%dT%H:%MZ)"
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash origin "${GITHUB_REF_NAME}" \
+              && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              break
+            fi
+            if [ "$attempt" = "3" ]; then
+              echo "::error::Could not push state after 3 attempts"
+              exit 1
+            fi
+            echo "Push attempt ${attempt} failed, retrying..."
+            sleep 5
+          done
+
+      - name: Notify admin on failure
+        if: failure()
+        continue-on-error: true
+        run: |
+          python -m bot alert "❌ اجرای روزانه‌ی collect شکست خورد.
+          لاگ را در تب Actions ببینید: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

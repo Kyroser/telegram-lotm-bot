@@ -1,0 +1,97 @@
+# Publishes 1-2 due posts every hour, inside the configured active window.
+# Cron is UTC; 09:05 Asia/Tehran == 05:35 UTC, but minute :05 is identical
+# because Tehran is a fixed UTC+3:30 offset.
+name: Publish from queue
+
+on:
+  schedule:
+    - cron: "5 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: print posts instead of sending"
+        type: boolean
+        default: false
+      limit:
+        description: "Override max posts for this run (empty = config.yaml)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lotm-state
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONUNBUFFERED: "1"
+      PYTHONUTF8: "1"
+      DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+      INPUT_LIMIT: ${{ github.event.inputs.limit }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+      TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+      REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+      REDDIT_USER_AGENT: ${{ secrets.REDDIT_USER_AGENT }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Publish due posts
+        run: |
+          if [ -n "$INPUT_LIMIT" ]; then
+            python -m bot publish --limit "$INPUT_LIMIT"
+          else
+            python -m bot publish
+          fi
+
+      - name: Commit state files
+        if: always() && github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "lotm-bot"
+          git config user.email "lotm-bot@users.noreply.github.com"
+          git add data/state.json data/queue.json
+          if git diff --cached --quiet; then
+            echo "No state changes to commit"
+            exit 0
+          fi
+          git commit -m "chore(state): publish $(date -u +%Y-%m-%dT%H:%MZ)"
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash origin "${GITHUB_REF_NAME}" \
+              && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              break
+            fi
+            if [ "$attempt" = "3" ]; then
+              echo "::error::Could not push state after 3 attempts"
+              exit 1
+            fi
+            echo "Push attempt ${attempt} failed, retrying..."
+            sleep 5
+          done
+
+      - name: Notify admin on failure
+        if: failure()
+        continue-on-error: true
+        run: |
+          python -m bot alert "❌ ارسال پست از صف شکست خورد.
+          لاگ را ببینید: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

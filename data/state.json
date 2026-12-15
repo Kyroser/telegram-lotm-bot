@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "seen": {},
+  "used_topics": {},
+  "quota": {},
+  "llm_cache": {},
+  "youtube_channels": [],
+  "fandom_base": "",
+  "trend": {
+    "terms": [],
+    "updated_at": null
+  },
+  "last_collect": null,
+  "last_publish": null,
+  "stats": {
+    "published": 0,
+    "llm_calls": 0,
+    "skipped": 0,
+    "collected": 0
+  },
+  "failures": []
+}
