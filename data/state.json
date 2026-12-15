@@ -232,9 +232,9 @@
     "updated_at": null
   },
   "last_collect": "2026-12-15T11:16:56+00:00",
-  "last_publish": "2026-12-15T12:12:25+00:00",
+  "last_publish": "2026-12-15T12:41:30+00:00",
   "stats": {
-    "published": 1,
+    "published": 2,
     "llm_calls": 18,
     "skipped": 0,
     "collected": 47
