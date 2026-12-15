@@ -1,11 +1,11 @@
-# Publishes 1-2 due posts every hour, inside the configured active window.
-# Cron is UTC; 09:05 Asia/Tehran == 05:35 UTC, but minute :05 is identical
-# because Tehran is a fixed UTC+3:30 offset.
+# Publishes due posts when their scheduled time arrives, inside the active window.
+# Cron is UTC. Every 15 minutes keeps scheduled posts close to their planned time
+# and is well within the free public-repo Actions allowance.
 name: Publish from queue
 
 on:
   schedule:
-    - cron: "5 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:
