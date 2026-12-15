@@ -1,22 +1,71 @@
 {
   "version": 2,
   "seen": {},
-  "used_topics": {},
+  "used_topics": {
+    "lore_pathway:mother": "2026-12-15",
+    "lore_pathway:red_priest": "2026-12-15",
+    "lore_character:leonard": "2026-12-15",
+    "lore_character:audrey": "2026-12-15",
+    "trivia:acting_method": "2026-12-15",
+    "trivia:potion": "2026-12-15",
+    "quiz:audrey_pathway": "2026-12-15"
+  },
   "quota": {},
   "llm_cache": {},
-  "youtube_channels": [],
-  "fandom_base": "",
+  "youtube_channels": [
+    {
+      "id": "UCJygJJg1puOuzrrfNJTm5hA",
+      "name": "Lord of The Mysteries",
+      "added_at": "2026-12-15T11:09:55+00:00"
+    },
+    {
+      "id": "UCeJQV6aoAg1eOIZNkd9dZgA",
+      "name": "azuraxx",
+      "added_at": "2026-12-15T11:09:55+00:00"
+    },
+    {
+      "id": "UCej4yXp8y3wk4ePgqd3qPvA",
+      "name": "Lord of Mysteries",
+      "added_at": "2026-12-15T11:09:55+00:00"
+    },
+    {
+      "id": "UCDwJsd9FUTb6vYF933_Ae9A",
+      "name": "Lord of the Mysteries",
+      "added_at": "2026-12-15T11:09:55+00:00"
+    },
+    {
+      "id": "UCD9Ya0vxQzNeUeLr6b7KTFQ",
+      "name": "Lord of the MYSTERIES",
+      "added_at": "2026-12-15T11:09:55+00:00"
+    },
+    {
+      "id": "UCQKV-JgoYyALavpMkB7hkoA",
+      "name": "Lord of the mysteries",
+      "added_at": "2026-12-15T11:09:55+00:00"
+    },
+    {
+      "id": "UC100Z8QJnuKLaDwmqUAL75g",
+      "name": "Lumian Central",
+      "added_at": "2026-12-15T11:09:55+00:00"
+    },
+    {
+      "id": "UCebo54qq74lx9OGm0ShkErw",
+      "name": "Lord of the Mysteries",
+      "added_at": "2026-12-15T11:09:56+00:00"
+    }
+  ],
+  "fandom_base": "https://lordofthemysteries.fandom.com",
   "trend": {
     "terms": [],
     "updated_at": null
   },
-  "last_collect": null,
+  "last_collect": "2026-12-15T11:09:49+00:00",
   "last_publish": null,
   "stats": {
     "published": 0,
     "llm_calls": 0,
     "skipped": 0,
-    "collected": 0
+    "collected": 7
   },
   "failures": []
 }
