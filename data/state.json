@@ -83,7 +83,7 @@
       "gemini": 18
     },
     "2026-12-16": {
-      "gemini": 26
+      "gemini": 27
     }
   },
   "llm_cache": {
@@ -359,7 +359,7 @@
   "last_publish": "2026-12-16T18:55:09+00:00",
   "stats": {
     "published": 20,
-    "llm_calls": 44,
+    "llm_calls": 45,
     "skipped": 3,
     "collected": 72,
     "qc_passed": 11,
@@ -772,8 +772,8 @@
   },
   "approvals": {},
   "channel_username": "LordOfMysteriesHub",
-  "last_report_date": null,
-  "last_report_summary": "",
+  "last_report_date": "2026-12-16",
+  "last_report_summary": "گزارش 2026-12-16: انتشار 5/6، بیشترین نوع خبر، ردشده 1، نیازمند عکس 0، امتیاز تنوع 100.0",
   "llm_events": [
     {
       "at": "2026-12-16T08:09:11+00:00",
@@ -848,6 +848,9 @@
         "gemini": 11
       },
       "editor": {
+        "gemini": 1
+      },
+      "report": {
         "gemini": 1
       }
     }
