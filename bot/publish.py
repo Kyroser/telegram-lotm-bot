@@ -310,6 +310,10 @@ def run_publish(cfg: Config, dry_run: bool = False, limit: int | None = None) ->
                         queue.mark_published(post.id, message_id)
                         if post.poll and getattr(client, "last_poll_id", None):
                             post.poll_id = str(client.last_poll_id)
+                        if not dry_run:
+                            # Feed the similarity corpus + weekly entity variety
+                            # metrics with what actually went out.
+                            state.record_published_history(post)
                         state.bump("published")
                         state.data["last_publish"] = to_iso(utcnow())
                         dirty = True

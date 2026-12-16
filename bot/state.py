@@ -26,7 +26,7 @@ from bot.utils import (
 
 log = logging.getLogger(__name__)
 
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 
 DEFAULT_STATE: dict[str, Any] = {
     # `version` is kept at 2 for backward compatibility with old scripts/tests;
@@ -48,7 +48,23 @@ DEFAULT_STATE: dict[str, Any] = {
     "admin_offset": 0,
     "paused": False,
     "notes": [],
+    # Last N raw openings/closings (for the prompt) and their signatures
+    # (for the hard anti-repetition checks). Defaults to 15 in config.
     "recent_openings": [],
+    "recent_closings": [],
+    "recent_opening_sigs": [],
+    "recent_closing_sigs": [],
+    "recent_emoji_sets": [],
+    "recent_templates": [],
+    # Entity cooldowns: pathway / character / organization -> last day used.
+    "entity_cooldowns": {},
+    # Angle ids -> last day used (default 30-day cooldown).
+    "angle_usage": {},
+    "proposed_angles": [],
+    # Last published posts (similarity corpus + variety metrics).
+    "published_history": [],
+    "editor_log": {},
+    "variety_log": {},
     "content_plan": {},
     "feedback": {},
     "image_requests": {},
@@ -74,11 +90,21 @@ def _merge_defaults(data: dict[str, Any]) -> dict[str, Any]:
         merged["schema_version"] = max(int(merged.get("schema_version") or 0), SCHEMA_VERSION)
     except (TypeError, ValueError):
         merged["schema_version"] = SCHEMA_VERSION
-    for dict_key in ("seen", "used_topics", "quota", "llm_cache", "trend", "stats",
-                     "feedback", "image_requests", "approvals", "content_plan", "wiki_cache"):
+    dict_keys = (
+        "seen", "used_topics", "quota", "llm_cache", "trend", "stats",
+        "feedback", "image_requests", "approvals", "content_plan", "wiki_cache",
+        "entity_cooldowns", "angle_usage", "editor_log", "variety_log",
+    )
+    for dict_key in dict_keys:
         if not isinstance(merged.get(dict_key), dict):
             merged[dict_key] = copy.deepcopy(DEFAULT_STATE[dict_key])
-    for list_key in ("failures", "last_sources", "notes", "recent_openings", "llm_events", "history"):
+    list_keys = (
+        "failures", "last_sources", "notes", "recent_openings", "recent_closings",
+        "recent_opening_sigs", "recent_closing_sigs", "recent_emoji_sets",
+        "recent_templates", "proposed_angles", "published_history", "llm_events",
+        "history",
+    )
+    for list_key in list_keys:
         if not isinstance(merged.get(list_key), list):
             merged[list_key] = copy.deepcopy(DEFAULT_STATE[list_key])
     return merged
@@ -234,16 +260,174 @@ class StateStore:
         notes = self.data.get("notes") or []
         return [str(n.get("text") if isinstance(n, dict) else n)[:500] for n in notes[-limit:]]
 
-    def record_opening(self, title: str, limit: int = 10) -> None:
-        title = (title or "").strip()[:120]
+    def record_opening(self, title: str, sig: str | int = "", limit: int = 15) -> None:
+        # Backward-compatible call style: record_opening(text, 10).
+        if isinstance(sig, int):
+            limit, sig = sig, ""
+        title = (title or "").strip()[:240]
         if not title:
             return
-        openings = self.data.setdefault("recent_openings", [])
+        openings = list(self.data.get("recent_openings") or [])
         openings.append(title)
         self.data["recent_openings"] = openings[-max(1, limit):]
+        if sig:
+            sigs = list(self.data.get("recent_opening_sigs") or [])
+            sigs.append(str(sig)[:240])
+            self.data["recent_opening_sigs"] = sigs[-max(1, limit):]
 
-    def recent_openings(self, limit: int = 10) -> list[str]:
+    def recent_openings(self, limit: int = 15) -> list[str]:
         return [str(x) for x in (self.data.get("recent_openings") or [])[-limit:]]
+
+    def recent_opening_sigs(self, limit: int = 15) -> list[str]:
+        return [str(x) for x in (self.data.get("recent_opening_sigs") or [])[-limit:]]
+
+    def record_closing(self, text: str, sig: str = "", limit: int = 15) -> None:
+        text = (text or "").strip()[:240]
+        if not text:
+            return
+        closings = list(self.data.get("recent_closings") or [])
+        closings.append(text)
+        self.data["recent_closings"] = closings[-max(1, limit):]
+        if sig:
+            sigs = list(self.data.get("recent_closing_sigs") or [])
+            sigs.append(str(sig)[:240])
+            self.data["recent_closing_sigs"] = sigs[-max(1, limit):]
+
+    def recent_closings(self, limit: int = 15) -> list[str]:
+        return [str(x) for x in (self.data.get("recent_closings") or [])[-limit:]]
+
+    def recent_closing_sigs(self, limit: int = 15) -> list[str]:
+        return [str(x) for x in (self.data.get("recent_closing_sigs") or [])[-limit:]]
+
+    def record_emoji_set(self, value: str, limit: int = 15) -> None:
+        value = str(value or "")[:80]
+        if not value:
+            return
+        sets = list(self.data.get("recent_emoji_sets") or [])
+        sets.append(value)
+        self.data["recent_emoji_sets"] = sets[-max(1, limit):]
+
+    def recent_emoji_sets(self, limit: int = 15) -> list[str]:
+        return [str(x) for x in (self.data.get("recent_emoji_sets") or [])[-limit:]]
+
+    def record_template(self, template_id: str, limit: int = 15) -> None:
+        template_id = str(template_id or "").strip()[:80]
+        if not template_id:
+            return
+        templates = list(self.data.get("recent_templates") or [])
+        templates.append(template_id)
+        self.data["recent_templates"] = templates[-max(1, limit):]
+
+    def recent_templates(self, limit: int = 15) -> list[str]:
+        return [str(x) for x in (self.data.get("recent_templates") or [])[-limit:]]
+
+    def record_style(self, post: Any, limit: int = 15) -> None:
+        """Record opening/closing/emoji/template fingerprints for a post."""
+        body = str(getattr(post, "body", "") or "")
+        title = str(getattr(post, "hook_title", "") or "")
+        lines = [line.strip() for line in body.splitlines() if line.strip()]
+        opening_raw = lines[0] if lines else title
+        closing_raw = lines[-1] if lines else ""
+        opening_sig = str(getattr(post, "opening_sig", "") or "")
+        closing_sig = str(getattr(post, "closing_sig", "") or "")
+        emoji = str(getattr(post, "emoji_set", "") or "")
+        template_id = str(getattr(post, "template", "") or "")
+        self.record_opening(opening_raw or title, opening_sig, limit)
+        if closing_raw:
+            self.record_closing(closing_raw, closing_sig, limit)
+        if emoji:
+            self.record_emoji_set(emoji, limit)
+        if template_id:
+            self.record_template(template_id, limit)
+
+    # -- angle / entity cooldowns ----------------------------------------
+    @staticmethod
+    def _norm_key(value: str) -> str:
+        text = str(value or "").strip().lower()
+        return " ".join(text.split())[:160]
+
+    def mark_angle_used(self, angle_id: str, day: date) -> None:
+        key = self._norm_key(angle_id)
+        if not key:
+            return
+        self.data.setdefault("angle_usage", {})[key] = day.isoformat()
+
+    def angle_used_within(self, angle_id: str, days: int, today: date) -> bool:
+        key = self._norm_key(angle_id)
+        raw = (self.data.get("angle_usage") or {}).get(key)
+        if not raw:
+            return False
+        try:
+            used = date.fromisoformat(str(raw))
+        except (TypeError, ValueError):
+            return False
+        return (today - used).days < max(1, int(days))
+
+    def mark_entity_used(self, entity: str, day: date) -> None:
+        key = self._norm_key(entity)
+        if not key or key in ("—", "-", "این موضوع", "این شخصیت", "این مسیر"):
+            return
+        self.data.setdefault("entity_cooldowns", {})[key] = day.isoformat()
+
+    def entity_used_within(self, entity: str, days: int, today: date) -> bool:
+        key = self._norm_key(entity)
+        if not key:
+            return False
+        raw = (self.data.get("entity_cooldowns") or {}).get(key)
+        if not raw:
+            return False
+        try:
+            used = date.fromisoformat(str(raw))
+        except (TypeError, ValueError):
+            return False
+        return (today - used).days < max(1, int(days))
+
+    def last_entity_day(self, entity: str) -> str:
+        key = self._norm_key(entity)
+        return str((self.data.get("entity_cooldowns") or {}).get(key) or "")
+
+    # -- published history / editor log ----------------------------------
+    def record_published_history(self, post: Any, day: date | None = None, *,
+                                 limit: int = 60) -> dict[str, Any]:
+        text = f"{getattr(post, 'hook_title', '')}\n{getattr(post, 'body', '')}".strip()
+        entry = {
+            "id": str(getattr(post, "id", "") or ""),
+            "day": (day.isoformat() if day else str(getattr(post, "day", "") or "")),
+            "kind": str(getattr(post, "kind", "") or ""),
+            "source": str(getattr(post, "source", "") or ""),
+            "entity": str(getattr(post, "entity", "") or ""),
+            "angle_id": str(getattr(post, "angle_id", "") or ""),
+            "template": str(getattr(post, "template", "") or ""),
+            "length_class": str(getattr(post, "length_class", "") or ""),
+            "opening_sig": str(getattr(post, "opening_sig", "") or ""),
+            "closing_sig": str(getattr(post, "closing_sig", "") or ""),
+            "emoji_set": str(getattr(post, "emoji_set", "") or ""),
+            "title": str(getattr(post, "hook_title", "") or "")[:300],
+            "text": text[:4000],
+            "published_at": str(getattr(post, "published_at", "") or to_iso(utcnow())),
+        }
+        history = [item for item in (self.data.get("published_history") or [])
+                   if isinstance(item, dict) and item.get("id") != entry["id"]]
+        history.append(entry)
+        self.data["published_history"] = history[-max(1, limit):]
+        return entry
+
+    def recent_published(self, limit: int = 30) -> list[dict[str, Any]]:
+        history = [item for item in (self.data.get("published_history") or [])
+                   if isinstance(item, dict)]
+        return history[-max(1, limit):]
+
+    def record_editor_log(self, day: str, payload: dict[str, Any]) -> None:
+        logs = self.data.setdefault("editor_log", {})
+        logs[str(day)] = payload
+        # Keep the two most recent weeks (cheap file size guard).
+        for old in sorted(logs)[:-14]:
+            logs.pop(old, None)
+
+    def editor_log_for(self, day: str) -> dict[str, Any]:
+        logs = self.data.get("editor_log") or {}
+        value = logs.get(str(day)) if isinstance(logs, dict) else None
+        return value if isinstance(value, dict) else {}
 
     def set_sources(self, results: list[dict[str, Any]]) -> None:
         self.data["last_sources"] = results[-20:]
@@ -323,6 +507,33 @@ class StateStore:
                 created = parse_iso(entry.get("fetched_at")) if isinstance(entry, dict) else None
                 if not created or (now - created) > timedelta(days=cache_days):
                     wiki.pop(key, None)
+
+        # Keep cooldown maps bounded in file size.
+        today = now.date()
+        for key_name, keep_days in (("entity_cooldowns", 45), ("angle_usage", 75)):
+            bucket = self.data.get(key_name)
+            if not isinstance(bucket, dict):
+                continue
+            for key in list(bucket):
+                try:
+                    used = date.fromisoformat(str(bucket[key]))
+                except (TypeError, ValueError):
+                    bucket.pop(key, None)
+                    continue
+                if (today - used).days > keep_days:
+                    bucket.pop(key, None)
+        logs = self.data.get("editor_log")
+        if isinstance(logs, dict):
+            cutoff_day = (today - timedelta(days=14)).isoformat()
+            for key in list(logs):
+                if str(key) < cutoff_day:
+                    logs.pop(key, None)
+        variety_log = self.data.get("variety_log")
+        if isinstance(variety_log, dict):
+            cutoff_day = (today - timedelta(days=30)).isoformat()
+            for key in list(variety_log):
+                if str(key) < cutoff_day:
+                    variety_log.pop(key, None)
 
 
 QUEUE_SCHEMA_VERSION = 2

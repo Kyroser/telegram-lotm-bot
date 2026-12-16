@@ -11,13 +11,16 @@ from bot.utils import utcnow
 log = logging.getLogger(__name__)
 
 # Lower-priority calls are skipped when a provider is running low on quota.
+# Editor is deliberately cheap to reserve (0) so the one daily editorial pass
+# is prioritised over QC/planning/report when the free tier is tight.
 DEFAULT_RESERVES = {
     "writing": 0,
+    "editor": 0,
     "qc": 2,
     "planning": 1,
     "report": 2,
 }
-PRIORITY_ORDER = ("writing", "qc", "planning", "report")
+PRIORITY_ORDER = ("writing", "editor", "qc", "planning", "report")
 
 
 class QuotaManager:

@@ -4,17 +4,36 @@ from __future__ import annotations
 
 import json
 import logging
+import random
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from dataclasses import replace
 from datetime import date, datetime
 from html import escape as html_escape
 from typing import Any
 
 from bot.config import Config
+from bot.content.angles import AngleBank, save_proposed_angles
+from bot.content.diversity import (
+    DiversityTracker,
+    apply_editor_decision,
+    apply_quality_filter,
+    compute_variety,
+    count_adjacent_conflicts,
+    entity_for_item,
+    find_banned_phrases,
+    known_entities_from_lore,
+    load_banned_phrases,
+    refresh_style_fields,
+    reorder_posts,
+    score_quality,
+    similarity_corpus,
+)
 from bot.content.editorial import build_editorial_plan
 from bot.content.local import EXTRA_KINDS, _extra_post, build_local_fill, build_local_posts
 from bot.content.lore_bank import LoreBank
 from bot.content.planner import (
     KIND_ORDER,
+    LLM_KINDS,
     bucket_items,
     group_by_kind,
     interleave,
@@ -22,6 +41,7 @@ from bot.content.planner import (
     scale_mix,
     trim_posts,
 )
+from bot.content.similarity import filter_similar_posts
 from bot.images import assign_images, fetch_wiki_page
 from bot.llm.base import GeneratedPost
 from bot.llm.chain import LLMChain
@@ -67,6 +87,22 @@ def fetch_all(sources, state: StateStore) -> list[SourceResult]:
 # ---------------------------------------------------------------------------
 # LLM posts
 # ---------------------------------------------------------------------------
+def _mini_discussion_poll(post: QueuePost) -> dict[str, Any]:
+    """Native poll for mini-discussion: let the audience pick a side."""
+    question = truncate(
+        str(post.angle_text or "کدوم طرف این بحث را بیشتر قبول داری؟").strip(), 240,
+    )
+    return {
+        "type": "regular",
+        "question": question,
+        "options": [
+            "طرف اول: نظریه/برداشت اول درسته",
+            "طرف دوم: هنوز زوده یا نظر دیگری دارم",
+            "هنوز مطمئن نیستم",
+        ][:10],
+    }
+
+
 def post_from_item(
     cfg: Config,
     chain: LLMChain,
@@ -77,8 +113,25 @@ def post_from_item(
     notes: list[str] | None = None,
     plan_hint: str = "",
     breaking: bool = False,
+    meta: dict[str, str] | None = None,
+    entity: str = "",
 ) -> QueuePost | None:
-    generated = chain.generate_post(item, notes=notes, plan_hint=plan_hint, breaking=breaking)
+    meta = meta or {}
+    length_class = str(meta.get("length_class") or "medium")
+    angle_text = str(meta.get("angle_text") or "")
+    angle_id = str(meta.get("angle_id") or "")
+    template = str(meta.get("template") or "")
+    main_entity = str(entity or meta.get("entity") or "").strip()
+    generated = chain.generate_post(
+        item,
+        notes=notes,
+        plan_hint=plan_hint,
+        breaking=breaking,
+        angle_text=angle_text,
+        template=template,
+        length_class=length_class,
+        entity=main_entity,
+    )
     if not generated:
         return None
     kind = normalize_kind(item.kind)
@@ -93,6 +146,22 @@ def post_from_item(
     credit = item.display_source()
     if kind == "meme_art" and item.author:
         credit = f"{credit} • {item.author}"
+    if kind == "fan_art_spotlight":
+        author = (item.author or "").strip()
+        credit = (
+            f"هنرمند: {author} • {credit}" if author else f"هنرمند ناشناس • {credit}"
+        )
+    poll = None
+    if kind == "mini_discussion":
+        poll = _mini_discussion_poll(
+            QueuePost(
+                id="tmp", day=day.isoformat(), kind=kind, source=item.source,
+                source_id=item.source_id, source_url=item.url, source_title=item.title,
+                credit=credit, hook_title=generated.hook_title, body=generated.body,
+                spoiler_level=generated.spoiler_level, hashtags=generated.hashtags,
+                scheduled_at="", created_at=to_iso(now), angle_text=angle_text,
+            )
+        )
     post = QueuePost(
         id=f"{day.isoformat()}-{kind}-{short_hash(item.source, item.source_id, length=8)}",
         day=day.isoformat(),
@@ -110,12 +179,18 @@ def post_from_item(
         created_at=to_iso(now),
         image_url=image,
         image_source="source" if image else "",
-        poll=None,
+        poll=poll,
         llm_provider=f"{generated.provider}:{generated.model}",
         source_score=item.final_score,
         breaking=breaking,
         format_label=KIND_LABELS_FA.get(kind, kind),
+        angle_id=angle_id,
+        angle_text=angle_text,
+        entity=main_entity,
+        template=template,
+        length_class=length_class,
     )
+    refresh_style_fields(post)
     return post
 
 
@@ -131,6 +206,10 @@ def generate_llm_posts(
     notes: list[str] | None = None,
     plan_hint: str = "",
     avoid: list[str] | None = None,
+    tracker: DiversityTracker | None = None,
+    known_entities: list[str] | None = None,
+    corpus: list[dict[str, str]] | None = None,
+    rng: random.Random | None = None,
 ) -> tuple[list[QueuePost], list[tuple[QueuePost, RawItem]]]:
     if budget <= 0 or not chain.available:
         return [], []
@@ -144,46 +223,123 @@ def generate_llm_posts(
         ranked = filtered if filtered else ranked
 
     buckets = bucket_items(ranked)
+    known_entities = known_entities or []
     per_source_cap = max(2, min(6, budget))
     posts: list[QueuePost] = []
     pairs: list[tuple[QueuePost, RawItem]] = []
     used: set[int] = set()
     per_source: dict[str, int] = {}
+    working_corpus = list(corpus or [])
 
-    def try_item(item: RawItem) -> bool:
+    def candidates_for(kind: str) -> list[RawItem]:
+        if kind == "mini_discussion":
+            # Hot Reddit threads/theories: self discussions, prefer high engagement.
+            pool = list(buckets.get("discussion", []))
+            pool.extend(i for i in buckets.get("news", []) if i.source == "reddit")
+            return sorted(pool, key=lambda i: (i.comments, i.final_score), reverse=True)
+        if kind == "fan_art_spotlight":
+            pool = [i for i in buckets.get("meme_art", []) if i.image_url]
+            # Prefer credited art with an image; fall back to any image item.
+            credited = [i for i in pool if i.author]
+            return credited or pool
+        return list(buckets.get(kind, []))
+
+    def try_item(item: RawItem, kind: str) -> bool:
         if id(item) in used:
             return False
         if per_source.get(item.source, 0) >= per_source_cap:
             return False
+        if kind == "fan_art_spotlight" and not item.image_url:
+            return False
+        entity = entity_for_item(item, known_entities)
+        if kind == "fan_art_spotlight" and item.author:
+            entity = entity or item.author
+        if tracker is not None:
+            if not tracker.can_add_kind(kind):
+                return False
+            if entity and tracker.entity_blocked(entity):
+                log.info("[diversity] skip %s (%s): entity cooldown %s", item.source_id, kind, entity)
+                return False
+            meta = tracker.plan_meta(kind, entity)
+        else:
+            meta = {
+                "angle_id": "", "angle_text": "",
+                "length_class": "short" if kind in ("mini_discussion", "fan_art_spotlight") else "medium",
+                "template": "", "entity": entity,
+            }
         used.add(id(item))
+        gen_item = item if normalize_kind(item.kind) == kind else replace(item, kind_hint=kind)
         post = post_from_item(
-            cfg, chain, item, day, now, notes=notes, plan_hint=plan_hint,
+            cfg, chain, gen_item, day, now, notes=notes, plan_hint=plan_hint,
             breaking=bool(item.extra.get("breaking")),
+            meta=meta, entity=entity,
         )
         if not post:
             return False
+        if kind == "fan_art_spotlight" and not post.has_image:
+            log.info("[diversity] skip fan art %s: no image", post.id)
+            return False
+        if tracker is not None:
+            ok, reason = tracker.can_add(post)
+            if not ok:
+                log.info("[diversity] drop generated %s: %s", post.id, reason)
+                return False
+            quality_ok, score = tracker.quality_ok(post)
+            if not quality_ok:
+                log.info("[quality] drop generated %s: %.1f", post.id, score)
+                return False
+            similar, score, other_id = tracker.similar_to(post, working_corpus)
+            if similar:
+                post.last_error = f"similar {score:.2f} to {other_id or 'history'}"
+                log.info("[similarity] drop generated %s: %s", post.id, post.last_error)
+                return False
+            tracker.register(post)
+        working_corpus.append({
+            "id": post.id,
+            "text": f"{post.hook_title}\n{post.body}\n{post.angle_text or ''}".strip(),
+        })
         posts.append(post)
         pairs.append((post, item))
         per_source[item.source] = per_source.get(item.source, 0) + 1
         return True
 
-    for kind in ("news", "discussion", "video", "meme_art", "wiki"):
+    ordered_kinds = [kind for kind in LLM_KINDS if int(mix.get(kind, 0)) > 0]
+    ordered_kinds += [kind for kind in mix if kind in LLM_KINDS and kind not in ordered_kinds]
+    for kind in ordered_kinds:
         quota = int(mix.get(kind, 0))
         got = 0
-        for item in buckets.get(kind, []):
+        if tracker is not None and not tracker.can_add_kind(kind):
+            log.info("[diversity] skip kind %s: cap reached", kind)
+            continue
+        for item in candidates_for(kind):
             if got >= quota or len(posts) >= budget or not chain.available:
                 break
-            if try_item(item):
+            if tracker is not None and not tracker.can_add_kind(kind):
+                break
+            if try_item(item, kind):
                 got += 1
 
-    # Backfill if local posts were missing or some generations failed.
+    # Constrained backfill: only kinds that were requested in the mix and still
+    # pass caps/cooldowns. We never invent arbitrary filler to hit a number.
     if len(posts) < budget and chain.available:
-        for item in ranked:
+        for kind in ordered_kinds:
             if len(posts) >= budget or not chain.available:
                 break
-            if per_source.get(item.source, 0) >= per_source_cap:
+            if tracker is not None and not tracker.can_add_kind(kind):
                 continue
-            try_item(item)
+            remaining = int(mix.get(kind, 0)) - sum(1 for p in posts if p.kind == kind)
+            if remaining <= 0:
+                continue
+            got = 0
+            for item in candidates_for(kind):
+                if got >= remaining or len(posts) >= budget or not chain.available:
+                    break
+                if id(item) in used:
+                    continue
+                if tracker is not None and not tracker.can_add_kind(kind):
+                    break
+                if try_item(item, kind):
+                    got += 1
 
     return posts, pairs
 
@@ -211,6 +367,7 @@ def apply_qc(cfg: Config, chain: LLMChain, posts: list[QueuePost]) -> list[Queue
             post.spoiler_level = rewritten.spoiler_level
             post.hashtags = rewritten.hashtags
             post.llm_provider = f"{rewritten.provider}:{rewritten.model}"
+            refresh_style_fields(post)
         kept.append(post)
     return kept
 
@@ -250,7 +407,10 @@ def expand_local_posts(
     if limit <= 0:
         return posts
     expanded = 0
-    generic_titles = {"دانستنی", "نظرسنجی هفته", "Lord of the Mysteries Wiki", ""}
+    generic_titles = {
+        "دانستنی", "نظرسنجی هفته", "Lord of the Mysteries Wiki", "",
+        "این نکته", "این سؤال", "این موضوع",
+    }
     for post in posts:
         if expanded >= limit:
             break
@@ -274,6 +434,7 @@ def expand_local_posts(
         post.spoiler_level = generated.spoiler_level
         post.hashtags = generated.hashtags
         post.llm_provider = f"{generated.provider}:{generated.model}"
+        refresh_style_fields(post)
         expanded += 1
         log.info("[collect] expanded local draft %s with LLM", post.id)
     if expanded:
@@ -305,7 +466,10 @@ def write_preview(cfg: Config, posts: list[QueuePost], day: date) -> str:
         local = scheduled.astimezone(cfg.tz) if scheduled else None
         meta = (
             f"{local.strftime('%Y-%m-%d %H:%M') if local else '?'} | "
-            f"{post.kind} | spoiler={post.spoiler_level} | {post.source} | "
+            f"{post.kind} ({KIND_LABELS_FA.get(post.kind, post.format_label or post.kind)}) | "
+            f"entity={post.entity or '—'} | angle={post.angle_text or '—'} | "
+            f"template={post.template or '—'} | length={post.length_class or '—'} | "
+            f"quality={post.quality_score:.1f} | spoiler={post.spoiler_level} | {post.source} | "
             f"image={post.image_source or 'none'} | status={post.status}"
         )
         poll_html = ""
@@ -349,8 +513,15 @@ def print_previews(cfg: Config, posts: list[QueuePost]) -> None:
         local = scheduled.astimezone(cfg.tz).strftime("%Y-%m-%d %H:%M") if scheduled else "?"
         print("=" * 80)
         print(
-            f"[{index}/{len(posts)}] {local} | {post.kind} | spoiler={post.spoiler_level} | "
-            f"{post.source} | image={post.image_source or 'none'} | status={post.status}"
+            f"[{index}/{len(posts)}] {local} | {post.kind} "
+            f"({KIND_LABELS_FA.get(post.kind, post.format_label or post.kind)}) | "
+            f"spoiler={post.spoiler_level} | {post.source} | "
+            f"image={post.image_source or 'none'} | status={post.status}"
+        )
+        print(
+            f"ENTITY: {post.entity or '—'} | ANGLE: {post.angle_text or '—'} | "
+            f"TEMPLATE: {post.template or '—'} | LENGTH: {post.length_class or '—'} | "
+            f"QUALITY: {post.quality_score:.1f}"
         )
         print(f"SOURCE: {post.source_title}")
         if post.poll:
@@ -370,7 +541,7 @@ def run_collect(cfg: Config, dry_run: bool = False, limit: int | None = None, fo
     now = utcnow()
     now_local = now.astimezone(cfg.tz)
     day = now_local.date()
-    target = max(1, min(50, int(limit or cfg.get_int("schedule.posts_per_day", 20))))
+    target = max(1, min(50, int(limit or cfg.get_int("schedule.posts_per_day", 6))))
 
     state = StateStore.load(cfg.path("state"))
     queue = QueueStore.load(cfg.path("queue"))
@@ -452,25 +623,74 @@ def run_collect(cfg: Config, dry_run: bool = False, limit: int | None = None, fo
     avoid = plan.get("avoid") if isinstance(plan.get("avoid"), list) else []
 
     lore = LoreBank.load(cfg.path("lore"))
-    local_posts = build_local_posts(cfg, lore, state, day, now, mix)
+    angles = AngleBank.load(cfg.path("angles"))
+    known_entities = known_entities_from_lore(lore)
+    banned_phrases = load_banned_phrases(cfg)
+    rng = random.Random(short_hash(day.isoformat(), "collect", length=20))
+    tracker = DiversityTracker(
+        cfg, state, queue, day, target=target, angles=angles, rng=rng,
+    )
+    # Similarity corpus before today's writes: last 30 published + all queued
+    # posts (excluding the pending posts being rebuilt today).
+    base_corpus = similarity_corpus(
+        cfg, state, queue,
+        exclude_ids=set(tracker.ignore_ids),
+        published_limit=30,
+    )
+
+    local_posts = build_local_posts(
+        cfg, lore, state, day, now, mix,
+        tracker=tracker, angles=angles, rng=rng,
+    )
     log.info("Built %d local lore/quiz posts", len(local_posts))
-    local_posts = expand_local_posts(cfg, chain, lore, state, local_posts, notes=notes)
+    if local_posts:
+        local_posts = expand_local_posts(cfg, chain, lore, state, local_posts, notes=notes)
 
     old_pending = [p for p in queue.active() if p.day != day.isoformat()]
     carry = old_pending[:3]
     for overflow in old_pending[3:]:
         queue.mark_skipped(overflow.id, "carry-over limit")
         state.bump("skipped")
-    if carry:
-        log.info("Carrying over %d unpublished posts", len(carry))
+    # Validate carried-over posts against the new quality/variety rules too.
+    valid_carry: list[QueuePost] = []
+    for post in carry:
+        tracker.ensure_metadata([post])
+        refresh_style_fields(post)
+        banned = find_banned_phrases(f"{post.hook_title}\n{post.body}", banned_phrases)
+        post.quality_score = score_quality(cfg, post)
+        if banned:
+            post.last_error = "banned: " + ",".join(banned[:2])
+            log.info("[carry] drop %s (%s)", post.id, post.last_error)
+            continue
+        if post.quality_score < tracker.min_quality_score():
+            post.last_error = f"quality {post.quality_score:.1f}"
+            log.info("[carry] drop %s (%s)", post.id, post.last_error)
+            continue
+        ok, reason = tracker.can_add(post)
+        if not ok:
+            post.last_error = reason
+            log.info("[carry] drop %s (%s)", post.id, reason)
+            continue
+        tracker.register(post)
+        valid_carry.append(post)
+    if valid_carry:
+        log.info("Carrying over %d unpublished posts", len(valid_carry))
 
-    budget = max(0, target - len(local_posts) - len(carry))
+    budget = max(0, target - len(local_posts) - len(valid_carry))
     llm_posts: list[QueuePost] = []
     pairs: list[tuple[QueuePost, RawItem]] = []
     if budget > 0:
+        llm_corpus = list(base_corpus)
+        for built in local_posts + valid_carry:
+            llm_corpus.append({
+                "id": built.id,
+                "text": f"{built.hook_title}\n{built.body}\n{built.angle_text or ''}".strip(),
+            })
         llm_posts, pairs = generate_llm_posts(
             cfg, chain, ranked, mix, day, now, budget,
             notes=notes, plan_hint=plan_hint, avoid=avoid,
+            tracker=tracker, known_entities=known_entities,
+            corpus=llm_corpus, rng=rng,
         )
         log.info(
             "Generated %d LLM posts (quota: %s)",
@@ -488,10 +708,8 @@ def run_collect(cfg: Config, dry_run: bool = False, limit: int | None = None, fo
         and cfg.get_bool("trending.breaking_enabled", True)
         and max_breaking > 0 and chain.available
     ):
-        # If the trending item was already generated as a normal LLM post,
-        # promote that exact post instead of generating a duplicate/extra one.
         existing_breaking = next(
-            (p for p in llm_posts + local_posts + carry if p.source_id == breaking_item.source_id),
+            (p for p in llm_posts + local_posts + valid_carry if p.source_id == breaking_item.source_id),
             None,
         )
         if existing_breaking is not None:
@@ -504,39 +722,41 @@ def run_collect(cfg: Config, dry_run: bool = False, limit: int | None = None, fo
         else:
             breaking_item.extra["breaking"] = True
             breaking_item.extra["trend_score"] = breaking_trend.get("score")
+            breaking_entity = entity_for_item(breaking_item, known_entities)
+            breaking_meta = tracker.plan_meta("news", breaking_entity)
             breaking_post = post_from_item(
-                cfg, chain, breaking_item, day, now,
+                cfg, chain, replace(breaking_item, kind_hint="news"), day, now,
                 notes=notes, plan_hint=plan_hint, breaking=True,
+                meta=breaking_meta, entity=breaking_entity,
             )
             if breaking_post:
                 breaking_post.breaking = True
-                pairs.append((breaking_post, breaking_item))
-                log.info(
-                    "[trending] breaking post queued: %s (topic=%r score=%s)",
-                    breaking_post.id, breaking_trend.get("topic"), breaking_trend.get("score"),
-                )
+                ok, reason = tracker.can_add(breaking_post)
+                qok, qscore = tracker.quality_ok(breaking_post)
+                if ok and qok:
+                    tracker.register(breaking_post)
+                    pairs.append((breaking_post, breaking_item))
+                    log.info(
+                        "[trending] breaking post queued: %s (topic=%r score=%s)",
+                        breaking_post.id, breaking_trend.get("topic"), breaking_trend.get("score"),
+                    )
+                else:
+                    log.info("[trending] breaking post rejected (%s/%s)", reason, qscore)
+                    breaking_post = None
 
     # QC pass on LLM-authored posts (generated + expanded local drafts).
     local_posts = apply_qc(cfg, chain, local_posts)
     llm_posts = apply_qc(cfg, chain, llm_posts)
     if breaking_post is not None and breaking_post not in llm_posts:
         qc_kept = apply_qc(cfg, chain, [breaking_post])
-        breaking_post = qc_kept[0] if qc_kept else None
+        if qc_kept:
+            breaking_post = qc_kept[0]
+        else:
+            breaking_post = None
 
-    posts = carry + local_posts + llm_posts
+    posts = valid_carry + local_posts + llm_posts
     if breaking_post is not None:
         posts.insert(0, breaking_post)
-    if len(posts) < target:
-        produced = len(posts)
-        fill = build_local_fill(cfg, lore, state, day, now, target - produced, posts)
-        if fill:
-            log.info(
-                "Backfilled %d local posts (sources/LLM produced %d of %d)",
-                len(fill),
-                produced,
-                target,
-            )
-        posts += fill
     # A forced rebuild must not queue the same topic twice.
     seen_posts: set[str] = set()
     unique_posts: list[QueuePost] = []
@@ -546,16 +766,97 @@ def run_collect(cfg: Config, dry_run: bool = False, limit: int | None = None, fo
         seen_posts.add(post.id)
         unique_posts.append(post)
     posts = unique_posts
+    tracker.ensure_metadata(posts)
+
+    # Hard final checks after QC rewrites: banned phrases, quality, similarity.
+    clean_posts: list[QueuePost] = []
+    dropped_reasons: dict[str, int] = {}
+    for post in posts:
+        refresh_style_fields(post)
+        banned = find_banned_phrases(f"{post.hook_title}\n{post.body}", banned_phrases)
+        if banned:
+            post.last_error = "banned: " + ",".join(banned[:2])
+            dropped_reasons["banned"] = dropped_reasons.get("banned", 0) + 1
+            log.info("[quality] drop %s (%s)", post.id, post.last_error)
+            continue
+        score = score_quality(cfg, post)
+        post.quality_score = score
+        if score < tracker.min_quality_score():
+            post.last_error = f"quality {score:.1f} < {tracker.min_quality_score():.1f}"
+            dropped_reasons["quality"] = dropped_reasons.get("quality", 0) + 1
+            log.info("[quality] drop %s (%s)", post.id, post.last_error)
+            continue
+        clean_posts.append(post)
+    posts = clean_posts
+    candidate_ids = {post.id for post in posts}
+    corpus = similarity_corpus(
+        cfg, state, queue,
+        exclude_ids=set(tracker.ignore_ids) | candidate_ids,
+        published_limit=30,
+    )
+    if not corpus:
+        corpus = list(base_corpus)
+    posts, sim_dropped = filter_similar_posts(cfg, posts, corpus)
+    if sim_dropped:
+        dropped_reasons["similar"] = len(sim_dropped)
+    tracker.sync_accepted(posts)
+
+    if len(posts) < target:
+        produced = len(posts)
+        fill = build_local_fill(
+            cfg, lore, state, day, now, target - produced, posts,
+            tracker=tracker, angles=angles, rng=rng,
+        )
+        if fill:
+            log.info(
+                "Backfilled %d local posts (sources/LLM produced %d of %d)",
+                len(fill),
+                produced,
+                target,
+            )
+        posts += fill
     posts = apply_spoiler_cap(cfg, posts)
     posts = trim_posts(posts, target)
+    tracker.ensure_metadata(posts)
+
+    # ONE editorial pass per day over the final candidate pool.
+    editor_decision = chain.editor_pass(posts, day.isoformat(), notes=notes)
+    posts, editor_dropped = apply_editor_decision(posts, editor_decision)
+    tracker.sync_accepted(posts)
+    editor_log = {
+        "applied": bool(editor_decision.get("applied")),
+        "skipped": editor_decision.get("skipped", ""),
+        "provider": editor_decision.get("provider", ""),
+        "drops": list(editor_decision.get("drop") or []),
+        "dropped": editor_dropped,
+        "order": list(editor_decision.get("order") or []),
+        "flags": list(editor_decision.get("flags") or []),
+        "notes": list(editor_decision.get("notes") or []),
+        "before": len(posts) + len(editor_dropped),
+        "after": len(posts),
+        "pre_filter_drops": dropped_reasons,
+    }
+    state.record_editor_log(day.isoformat(), editor_log)
+    log.info(
+        "[editor] applied=%s dropped=%d kept=%d flags=%d",
+        editor_log["applied"], len(editor_dropped), len(posts), len(editor_log["flags"]),
+    )
 
     # Persist quota/caches/cooldowns even if scheduling or queue writing fails
     # later; a crashed run must not hand out a fresh free-tier budget.
     if not dry_run:
         state.save()
 
-    offset = day.toordinal() % max(1, len(KIND_ORDER))
-    ordered = interleave(group_by_kind(posts), KIND_ORDER, offset)
+    # Shuffle-and-validate reorder: no adjacent same type/template/entity/style.
+    # Capture the previous post's fingerprints before finalize_metadata writes
+    # today's values into state.json.
+    previous_style = tracker.recent_state_styles()
+    ordered = reorder_posts(
+        posts, seed=day.isoformat() + "|editor", previous=previous_style,
+    )
+    conflicts = count_adjacent_conflicts(ordered, previous_style)
+    if conflicts:
+        log.warning("[diversity] %d adjacency conflicts remain after reorder", conflicts)
 
     slots = plan_slots(
         now,
@@ -569,6 +870,7 @@ def run_collect(cfg: Config, dry_run: bool = False, limit: int | None = None, fo
     if len(slots) < len(ordered):
         log.warning("Scheduler produced %d slots for %d posts; trimming", len(slots), len(ordered))
         ordered = ordered[: len(slots)]
+    tracker.ensure_metadata(ordered)
 
     start_hour = cfg.get_int("schedule.active_hours.start", 9)
     end_hour = cfg.get_int("schedule.active_hours.end", 23)
@@ -585,6 +887,35 @@ def run_collect(cfg: Config, dry_run: bool = False, limit: int | None = None, fo
             else:
                 post.scheduled_at = to_iso(next_active_start(now, start_hour, end_hour, cfg.tz))
             breaking_enabled_slots += 1
+    # Refresh final style fields and record openings/closings/emoji/template,
+    # angle + entity cooldowns for tomorrow's planner.
+    tracker.finalize_metadata(ordered)
+
+    # Trend-based angle proposals are saved for human review only; they are
+    # never picked automatically by the angle bank.
+    if cfg.get_bool("editorial.propose_angles", True):
+        recent_topics = [p.angle_text for p in ordered if p.angle_text][:8]
+        proposals = chain.propose_angles(
+            trend_topics, recent_topics,
+            limit=cfg.get_int("editorial.propose_angles_limit", 6),
+        )
+        added = save_proposed_angles(state, proposals, limit=60)
+        if added:
+            log.info("[angles] saved %d proposed angles for review", len(added))
+
+    variety = compute_variety(cfg, state, queue, day, target=target, posts=ordered)
+    variety_log = state.data.setdefault("variety_log", {})
+    if isinstance(variety_log, dict):
+        variety_log[day.isoformat()] = variety
+        for old_day in sorted(variety_log)[:-30]:
+            variety_log.pop(old_day, None)
+    if isinstance(state.data.get("content_plan"), dict):
+        state.data["content_plan"]["variety"] = variety
+    log.info(
+        "[variety] score=%.1f types=%s wiki=%.1f%% conflicts=%d",
+        variety.get("score", 0.0), variety.get("types"), variety.get("wiki_share", 0.0),
+        variety.get("adjacency_conflicts", 0),
+    )
 
     for post, item in pairs:
         if any(p.id == post.id for p in ordered):
@@ -611,8 +942,6 @@ def run_collect(cfg: Config, dry_run: bool = False, limit: int | None = None, fo
         state.data["content_plan"]["image_sources"] = image_counts
     state.bump("collected", len(ordered))
     state.prune()
-    for post in ordered:
-        state.record_opening(post.hook_title, cfg.get_int("editorial.recent_openings", 10))
 
     if not dry_run:
         queue.prune()

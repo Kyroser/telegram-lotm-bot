@@ -506,7 +506,8 @@ class ContentQualityTest(unittest.TestCase):
         now = datetime(2026, 12, 15, 4, tzinfo=UTC)
         day = now.date()
         pathway = pathway_post(self.cfg, self.bank.pick("lore_pathway", self.state, day), day, now)
-        self.assertGreaterEqual(len(pathway.body), 800)
+        self.assertGreaterEqual(len(pathway.body), 300)
+        self.assertIn(pathway.length_class, ("medium", "long"))
         topic_map = {
             "if_liked": self.bank.entries("lore_pathway")[0],
             "top5": self.bank.entries("lore_character")[0],
@@ -519,7 +520,8 @@ class ContentQualityTest(unittest.TestCase):
             post = _extra_post(kind, self.cfg, self.bank, self.state, day, now, topic=topic)
             self.assertIsNotNone(post, kind)
             self.assertEqual(post.kind, kind)
-            self.assertGreaterEqual(len(post.body), 650, kind)
+            self.assertGreaterEqual(len(post.body), 300, kind)
+            self.assertTrue(post.template, kind)
         poll = _extra_post("poll", self.cfg, self.bank, self.state, day, now)
         self.assertIsNotNone(poll)
         self.assertIsNotNone(poll.poll)

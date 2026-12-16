@@ -7,7 +7,10 @@ from typing import Any, Iterable
 
 from bot.models import QueuePost, RawItem
 
-LLM_KINDS = ("news", "discussion", "video", "meme_art", "wiki")
+LLM_KINDS = (
+    "news", "discussion", "mini_discussion", "video", "meme_art",
+    "fan_art_spotlight", "wiki",
+)
 LOCAL_KINDS = (
     "lore_pathway", "lore_character", "trivia", "quiz",
     "if_liked", "top5", "this_day", "mini_theory", "versus", "sequence_ladder", "poll",
@@ -17,9 +20,11 @@ KIND_ORDER = (
     "poll",
     "lore_pathway",
     "news",
+    "mini_discussion",
     "if_liked",
     "discussion",
     "trivia",
+    "fan_art_spotlight",
     "top5",
     "video",
     "mini_theory",

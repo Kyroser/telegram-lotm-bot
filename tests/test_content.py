@@ -157,7 +157,10 @@ class LLMValidationTest(unittest.TestCase):
             provider="test", model="m", spoiler_hint="novel",
         )
         self.assertEqual(result.spoiler_level, "novel")
-        self.assertGreaterEqual(len(result.hashtags), 2)
+        # Hashtags are optional (0-3): a single supplied tag is valid and defaults
+        # are no longer forced in.
+        self.assertLessEqual(len(result.hashtags), 3)
+        self.assertTrue(all(tag.startswith("#") for tag in result.hashtags))
 
     def test_short_body_rejected(self) -> None:
         with self.assertRaises(Exception):
@@ -180,10 +183,14 @@ class LocalContentTest(unittest.TestCase):
         self.assertIsNotNone(topic)
         post = pathway_post(self.cfg, topic, self.day, self.now)
         self.assertEqual(post.kind, "lore_pathway")
-        self.assertIn("مسیر روز", post.hook_title)
-        self.assertIn("سکانس ۹", post.body)
-        self.assertGreaterEqual(len(post.hashtags), 2)
-        self.assertLessEqual(len(post.hashtags), 5)
+        self.assertTrue(post.hook_title)
+        self.assertGreater(len(post.body), 120)
+        self.assertLessEqual(len(post.hashtags), 3)
+        self.assertIn(post.length_class, ("short", "medium", "long"))
+        self.assertTrue(post.template)
+        self.assertTrue(post.angle_text)
+        name = str(topic.get("name_fa") or topic.get("name_en") or "")
+        self.assertIn(name, f"{post.hook_title}\n{post.body}")
 
     def test_quiz_poll(self) -> None:
         topic = self.bank.pick("quiz", self.state, self.day)

@@ -14,12 +14,13 @@ from pathlib import Path
 from typing import Any
 
 from bot.config import Config
+from bot.content.editorial import parse_note_directives
 from bot.errors import TelegramError
-from bot.models import QueuePost
+from bot.models import KIND_LABELS_FA, QueuePost
 from bot.state import QueueStore, StateStore
 from bot.telegram.client import TelegramClient
 from bot.telegram.formatting import render_post, spoiler_badge
-from bot.utils import parse_iso, strip_html, to_iso, truncate, utcnow
+from bot.utils import escape_html, parse_iso, strip_html, to_iso, truncate, utcnow
 
 log = logging.getLogger(__name__)
 
@@ -28,12 +29,13 @@ PHOTO_ID_RE = re.compile(r"#([A-Za-z0-9][A-Za-z0-9_\-]{1,})")
 HELP_TEXT = (
     "🃏 دستورهای مدیریتی:\n"
     "/status — وضعیت صف، تعداد پست امروز و مصرف هوش مصنوعی\n"
-    "/queue — ۱۰ پست بعدی با شناسه و عنوان\n"
+    "/queue — ۱۰ پست بعدی با نوع، موضوع و زاویه‌ی هر پست\n"
     "/skip ID — حذف پست از صف\n"
     "/now ID — ارسال پست در اجرای بعدی\n"
     "/pause و /resume — توقف/ادامه‌ی ارسال\n"
     "/preview ID — ارسال متن و عکس کامل پست به همین چت\n"
     "/note متن — یادداشت سرمقاله‌ای برای پست‌های فردا\n"
+    "مثال‌های /note: «less wiki» یا «کمتر ویکی»، «بیشتر بحث»، «درباره‌ی فلان موضوع ننویس»\n"
     "/ok ID — تأیید پست در حالت approval_mode\n"
     "برای دادن عکس: عکس را با کپشن #ID بفرستید یا روی پیام درخواست عکس ریپلای کنید."
 )
@@ -321,13 +323,21 @@ def _handle_command(
         if not active:
             send_admin(cfg, client, "📭 صف خالی است.")
             return
-        lines = ["🗂 ۱۰ پست بعدی صف:"]
+        lines = ["🗂 ۱۰ پست بعدی صف (نوع | موضوع | زاویه):"]
         for post in active:
             stamp = parse_iso(post.scheduled_at)
             local = stamp.astimezone(cfg.tz).strftime("%m-%d %H:%M") if stamp else "?"
             marker = "🔥 " if post.breaking else ""
             status = "🖼" if post.status == "needs_image" else ""
-            lines.append(f"{marker}<code>{post.id}</code> | {local} | {post.kind} {status}\n   {post.hook_title}")
+            label = KIND_LABELS_FA.get(post.kind, post.format_label or post.kind)
+            entity = escape_html(truncate(post.entity or "—", 40))
+            angle = escape_html(truncate(post.angle_text or "—", 90))
+            title = escape_html(truncate(post.hook_title, 100))
+            lines.append(
+                f"{marker}<code>{post.id}</code> | {local} | {escape_html(label)} {status}\n"
+                f"   📍 موضوع: {entity} | 🎯 زاویه: {angle}\n"
+                f"   {title}"
+            )
         send_admin(cfg, client, "\n".join(lines)[:3900])
         return
     if command in ("/skip", "/now", "/preview", "/ok"):
@@ -391,7 +401,36 @@ def _handle_command(
             send_admin(cfg, client, "استفاده: <code>/note متن یادداشت</code>")
             return
         state.add_note(text, limit=cfg.get_int("admin.notes_limit", 10))
-        send_admin(cfg, client, "📝 یادداشت ثبت شد و در برنامه‌ریزی/نوشتن پست‌های بعدی لحاظ می‌شود.")
+        directives = parse_note_directives([text])
+        effects: list[str] = []
+        if directives.get("less"):
+            effects.append(
+                "کمتر: " + "، ".join(
+                    KIND_LABELS_FA.get(k, k) for k in sorted(directives["less"])
+                )
+            )
+        if directives.get("more"):
+            effects.append(
+                "بیشتر: " + "، ".join(
+                    KIND_LABELS_FA.get(k, k) for k in sorted(directives["more"])
+                )
+            )
+        if directives.get("avoid"):
+            effects.append(
+                "پرهیز از موضوع: " + "، ".join(
+                    truncate(str(t), 50) for t in directives["avoid"][:3]
+                )
+            )
+        if effects:
+            feedback = "✅ یادداشت ثبت شد و این دستورها در برنامه‌ریزی بعدی اعمال می‌شوند:\n" + "\n".join(
+                f"• {escape_html(item)}" for item in effects
+            )
+        else:
+            feedback = (
+                "📝 یادداشت ثبت شد و در برنامه‌ریزی/نوشتن پست‌های بعدی لحاظ می‌شود.\n"
+                "برای اثر قطعی می‌توانید بنویسید «less wiki» یا «کمتر ویکی» یا «درباره‌ی ... ننویس»."
+            )
+        send_admin(cfg, client, feedback)
         return
     send_admin(cfg, client, "دستور ناشناخته است.\n\n" + HELP_TEXT)
 

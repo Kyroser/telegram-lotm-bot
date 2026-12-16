@@ -21,6 +21,14 @@ log = logging.getLogger(__name__)
 
 MAX_TITLE = 90
 MIN_BODY = 200
+# Minimum body sizes per length class. Short posts are intentionally 1-3
+# punchy lines; medium/long keep the old substance guard.
+MIN_BODY_BY_LENGTH = {
+    "short": 8,
+    "medium": 80,
+    "long": 250,
+}
+DEFAULT_MIN_BODY = MIN_BODY_BY_LENGTH["medium"]
 
 
 @dataclass(slots=True)
@@ -116,8 +124,8 @@ def sanitize_body(value: object, max_chars: int = 900) -> str:
 def sanitize_hashtags(
     values: object,
     defaults: list[str] | None = None,
-    minimum: int = 2,
-    maximum: int = 5,
+    minimum: int = 0,
+    maximum: int = 3,
 ) -> list[str]:
     raw: list[str] = []
     if isinstance(values, str):
@@ -165,13 +173,20 @@ def build_generated(
     provider: str,
     model: str,
     spoiler_hint: str = "none",
+    length_class: str = "",
+    hashtag_minimum: int = 0,
+    hashtag_maximum: int = 3,
 ) -> GeneratedPost:
     title = sanitize_title(data.get("hook_title") or data.get("title"))
     body = sanitize_body(data.get("body") or data.get("text"), max_chars=max_chars)
     if not title:
         raise LLMError("Model returned an empty title")
-    if len(body) < MIN_BODY:
-        raise LLMError(f"Model body too short ({len(body)} chars)")
+    min_body = MIN_BODY_BY_LENGTH.get(str(length_class or ""), DEFAULT_MIN_BODY)
+    if len(body) < min_body:
+        raise LLMError(
+            f"Model body too short ({len(body)} chars < {min_body} for "
+            f"{length_class or 'medium'})"
+        )
 
     level = normalize_spoiler(data.get("spoiler_level"))
     hint = normalize_spoiler(spoiler_hint) if spoiler_hint else "none"
@@ -183,7 +198,12 @@ def build_generated(
         hook_title=title,
         body=body,
         spoiler_level=level,
-        hashtags=sanitize_hashtags(data.get("hashtags"), defaults),
+        hashtags=sanitize_hashtags(
+            data.get("hashtags"),
+            defaults,
+            minimum=max(0, int(hashtag_minimum)),
+            maximum=max(0, int(hashtag_maximum)),
+        ),
         spoiler_reason=str(data.get("spoiler_reason") or "")[:200],
         provider=provider,
         model=model,

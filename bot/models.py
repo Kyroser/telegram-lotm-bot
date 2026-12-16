@@ -14,7 +14,9 @@ SPOILER_RANK = {"none": 0, "anime": 1, "novel": 2}
 KIND_LABELS_FA = {
     "news": "خبر",
     "discussion": "بحث و نظریه",
+    "mini_discussion": "بحث کوچک",
     "meme_art": "میم و فن‌آرت",
+    "fan_art_spotlight": "فن‌آرت ویژه",
     "video": "ویدیو",
     "wiki": "دانش‌نامه",
     "lore_pathway": "مسیر روز",
@@ -116,6 +118,17 @@ class QueuePost:
     breaking: bool = False
     format_label: str = ""
     poll_id: str | None = None
+    # Variety / content-quality metadata (schema v4, all optional for old queues).
+    angle_id: str = ""
+    angle_text: str = ""
+    entity: str = ""
+    template: str = ""
+    length_class: str = ""
+    quality_score: float = 0.0
+    opening_sig: str = ""
+    closing_sig: str = ""
+    emoji_set: str = ""
+    editor_flags: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -153,6 +166,16 @@ class QueuePost:
             "breaking": bool(self.breaking),
             "format_label": self.format_label,
             "poll_id": self.poll_id,
+            "angle_id": self.angle_id,
+            "angle_text": self.angle_text,
+            "entity": self.entity,
+            "template": self.template,
+            "length_class": self.length_class,
+            "quality_score": self.quality_score,
+            "opening_sig": self.opening_sig,
+            "closing_sig": self.closing_sig,
+            "emoji_set": self.emoji_set,
+            "editor_flags": list(self.editor_flags),
         }
 
     @classmethod
@@ -181,6 +204,16 @@ class QueuePost:
             clean["poll"] = None
         if clean.get("approval_state") not in ("", None, "pending", "approved", "skipped"):
             clean["approval_state"] = ""
+        if not isinstance(clean.get("editor_flags"), list):
+            clean["editor_flags"] = []
+        for key in ("angle_id", "angle_text", "entity", "template", "length_class",
+                    "opening_sig", "closing_sig", "emoji_set"):
+            if clean.get(key) is None:
+                clean[key] = ""
+        try:
+            clean["quality_score"] = float(clean.get("quality_score") or 0.0)
+        except (TypeError, ValueError):
+            clean["quality_score"] = 0.0
         return cls(**clean)
 
     @property

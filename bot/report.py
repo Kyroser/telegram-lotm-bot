@@ -8,34 +8,18 @@ from pathlib import Path
 from typing import Any
 
 from bot.config import Config
+from bot.content.diversity import compute_variety
+from bot.content.editorial import parse_note_directives
 from bot.content.planner import scale_mix
 from bot.llm.chain import LLMChain
-from bot.models import QueuePost
+from bot.models import KIND_LABELS_FA, QueuePost
 from bot.state import QueueStore, StateStore
 from bot.telegram.client import TelegramClient
 from bot.utils import ensure_aware, escape_html, parse_iso, truncate, utcnow
 
 log = logging.getLogger(__name__)
 
-KIND_LABELS = {
-    "news": "خبر",
-    "discussion": "بحث/نظریه",
-    "meme_art": "میم و فن‌آرت",
-    "video": "ویدیو",
-    "wiki": "دانش‌نامه",
-    "lore_pathway": "مسیر روز",
-    "lore_character": "شخصیت روز",
-    "trivia": "دانستنی",
-    "quiz": "کوییز",
-    "if_liked": "اگر دوست داشتی",
-    "top5": "پنج‌تای برتر",
-    "this_day": "این روز در داستان",
-    "mini_theory": "نظریه‌ی کوچک",
-    "versus": "روبه‌رو",
-    "sequence_ladder": "نردبان سکانس",
-    "poll": "نظرسنجی",
-    "trend": "ترند",
-}
+KIND_LABELS = dict(KIND_LABELS_FA)
 
 
 def parse_report_time(value: str, default: str = "23:30") -> tuple[int, int]:
@@ -89,8 +73,14 @@ def _local_date(iso_text: str | None, cfg: Config) -> str:
 
 
 def _post_label(post: QueuePost) -> str:
+    label = KIND_LABELS.get(post.kind, post.format_label or post.kind)
     title = truncate(post.hook_title or post.source_title or post.id, 70)
-    return f"[{post.kind}] {title}"
+    parts = [f"[{label}] {title}"]
+    if post.entity:
+        parts.append(f"موجودیت: {truncate(post.entity, 30)}")
+    if post.angle_text:
+        parts.append(f"زاویه: {truncate(post.angle_text, 45)}")
+    return " | ".join(parts)
 
 
 def _post_url(cfg: Config, state: StateStore, post: QueuePost) -> str:
@@ -99,7 +89,7 @@ def _post_url(cfg: Config, state: StateStore, post: QueuePost) -> str:
 
 
 def _mix_preview(cfg: Config, state: StateStore) -> str:
-    target = max(1, cfg.get_int("schedule.posts_per_day", 20))
+    target = max(1, cfg.get_int("schedule.posts_per_day", 6))
     mix = scale_mix(cfg.get("content.mix", {}) or {}, target)
     # Show a feedback-aware nudge if we have data, without inventing a new plan.
     weights = state.feedback_weights()
@@ -115,6 +105,22 @@ def _mix_preview(cfg: Config, state: StateStore) -> str:
     notes_from_admin = state.recent_notes(5)
     if notes_from_admin:
         line += "\nیادداشت‌های ادمین: " + " | ".join(truncate(n, 80) for n in notes_from_admin)
+        directives = parse_note_directives(notes_from_admin)
+        directive_bits: list[str] = []
+        if directives.get("less"):
+            directive_bits.append("کمتر: " + "، ".join(
+                KIND_LABELS.get(k, k) for k in sorted(directives["less"])
+            ))
+        if directives.get("more"):
+            directive_bits.append("بیشتر: " + "، ".join(
+                KIND_LABELS.get(k, k) for k in sorted(directives["more"])
+            ))
+        if directives.get("avoid"):
+            directive_bits.append("پرهیز از موضوع: " + "، ".join(
+                truncate(str(t), 40) for t in directives["avoid"][:3]
+            ))
+        if directive_bits:
+            line += "\nدستورهای شناسایی‌شده: " + " | ".join(directive_bits)
     plan = state.data.get("content_plan") if isinstance(state.data.get("content_plan"), dict) else {}
     if plan.get("theme"):
         line += f"\nتم آخرین برنامه‌ریزی: {truncate(str(plan.get('theme')), 120)}"
@@ -230,6 +236,77 @@ def build_report(
             lines.append(
                 f"   • {failure.get('context') or 'خطا'}: "
                 f"{truncate(str(failure.get('message') or ''), 90)}"
+            )
+    lines.append("")
+
+    # Variety score: hard-rule compliance for today's queue.
+    target_today = max(1, cfg.get_int("schedule.posts_per_day", 6))
+    variety = compute_variety(cfg, state, queue, now_local.date(), target=target_today)
+    saved_variety = (state.data.get("variety_log") or {}).get(today)
+    if isinstance(saved_variety, dict) and saved_variety.get("total"):
+        variety = saved_variety
+    lines.append(f"🎛 تنوع محتوا: امتیاز {variety.get('score', 0.0)}/100")
+    type_dist = variety.get("type_distribution") or {}
+    if type_dist:
+        lines.append(
+            "   توزیع نوع: " + "، ".join(
+                f"{KIND_LABELS.get(k, k)} {v}%"
+                for k, v in sorted(type_dist.items(), key=lambda kv: kv[1], reverse=True)
+            )
+        )
+    repeated_today = variety.get("repeated_entities") or {}
+    repeated_week = variety.get("repeated_entities_week") or {}
+    lines.append(
+        "   موجودیت‌های تکراری امروز: "
+        + ("، ".join(f"{k}×{v}" for k, v in repeated_today.items()) if repeated_today else "ندارد")
+    )
+    lines.append(
+        "   تکرار موجودیت در ۷ روز: "
+        + ("، ".join(f"{k}×{v}" for k, v in list(repeated_week.items())[:5]) if repeated_week else "ندارد")
+    )
+    lines.append(
+        f"   سهم دانش‌نامه/ویکی: {variety.get('wiki_share', 0.0)}٪ "
+        f"(حداکثر {variety.get('wiki_ratio_limit', 20.0)}٪)"
+    )
+    lengths = variety.get("lengths") or {}
+    if lengths:
+        length_labels = {"short": "کوتاه", "medium": "متوسط", "long": "بلند", "unknown": "نامشخص"}
+        lines.append(
+            "   ترکیب طول: " + "، ".join(
+                f"{length_labels.get(k, k)} {v}" for k, v in sorted(lengths.items())
+            )
+        )
+    lines.append(f"   تداخل مجاور: {variety.get('adjacency_conflicts', 0)}")
+    editor_log = state.editor_log_for(today)
+    if editor_log:
+        status = "اعمال شد" if editor_log.get("applied") else (
+            f"رد شد ({editor_log.get('skipped') or 'غیرفعال'})"
+        )
+        dropped = editor_log.get("dropped") or []
+        dropped_bits = "، ".join(
+            f"{str(item.get('id') if isinstance(item, dict) else item)}"
+            f"{(' (' + truncate(str(item.get('reason')), 40) + ')') if isinstance(item, dict) and item.get('reason') else ''}"
+            for item in dropped[:4]
+        ) or "ندارد"
+        flags = editor_log.get("flags") or []
+        flag_bits = "، ".join(
+            f"{str(item.get('id') if isinstance(item, dict) else item)}"
+            for item in flags[:4]
+        ) or "ندارد"
+        lines.append(
+            f"🎬 ویراستار نهایی: {status} | حذف‌شده: {dropped_bits} | "
+            f"پرچم‌دار: {flag_bits} | ترتیب جدید: {len(editor_log.get('order') or [])} مورد"
+        )
+        if editor_log.get("notes"):
+            lines.append(
+                "   یادداشت ویراستار: "
+                + "؛ ".join(truncate(str(n), 100) for n in editor_log.get("notes")[:2])
+            )
+        pre_drops = editor_log.get("pre_filter_drops") or {}
+        if pre_drops:
+            lines.append(
+                "   ردهای پیش از ویراستار: "
+                + "، ".join(f"{k}={v}" for k, v in pre_drops.items())
             )
     lines.append("")
 
@@ -380,6 +457,7 @@ def build_report(
         f"گزارش {today}: انتشار {len(published_today)}/{len(planned_posts)}"
         + (f"، بیشترین نوع {KIND_LABELS.get(top_kind, top_kind)}" if top_kind else "")
         + f"، ردشده {len(skipped_today)}، نیازمند عکس {len(needs)}"
+        + f"، امتیاز تنوع {variety.get('score', 0.0)}"
         + (f"، منابع ناموفق: {', '.join(str(s.get('name')) for s in bad_sources[:4])}" if bad_sources else "")
     )
     return markdown, html_text, summary

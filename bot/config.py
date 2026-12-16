@@ -21,7 +21,7 @@ _ENV_RE = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)(?::-([^}]*))?\}")
 DEFAULTS: dict[str, Any] = {
     "channel": {"id": "", "timezone": "Asia/Tehran", "language": "fa", "signature": ""},
     "schedule": {
-        "posts_per_day": 20,
+        "posts_per_day": 6,
         "max_per_run": 2,
         "active_hours": {"start": 9, "end": 23},
         "grace_minutes": 60,
@@ -43,13 +43,70 @@ DEFAULTS: dict[str, Any] = {
         "local_min_chars": 800,
         "local_max_chars": 1400,
         "local_expand_with_llm": True,
-        "local_expand_limit": 6,
+        "local_expand_limit": 4,
         "weekly_poll_weekday": 4,
+        # Drop a post below this 0..10 quality score instead of filling the
+        # queue with weak content.
+        "min_quality_score": 6.0,
+        # Daily length mix. The planner scales these counts to the queue size:
+        # punchy 1-3 line posts, normal stories, and a few deep posts.
+        "length_distribution": {"short": 2, "medium": 3, "long": 1},
+        "length_targets": {
+            "short": {"min_chars": 40, "max_chars": 260},
+            "medium": {"min_chars": 400, "max_chars": 700},
+            "long": {"min_chars": 1000, "max_chars": 1200},
+        },
+        # Hard variety rules (all enforced in code, not only prompts).
+        "diversity": {
+            "daily_caps": {
+                "lore_pathway": 1,
+                "lore_character": 1,
+                "quiz": 1,
+                "poll": 1,
+                "wiki": 1,
+            },
+            "weekly_caps": {
+                "lore_pathway": 2,
+                "lore_character": 2,
+                "quiz": 7,
+                "poll": 2,
+                "wiki": 7,
+            },
+            "wiki_max_day_ratio": 0.2,
+            "entity_cooldown_days": 10,
+            "angle_cooldown_days": 30,
+            "similarity_threshold": 0.62,
+            "recent_style_window": 15,
+            "max_hashtags": 3,
+            "max_emojis": 2,
+            "enforce_adjacency": True,
+        },
+        # Banned robotic/AI clichés. Checked by code; a post containing one is
+        # rejected/regenerated. Keep in sync with data/persona.md.
+        "banned_phrases": [
+            "در دنیای",
+            "بیایید با هم",
+            "بیاید با هم",
+            "امروز می‌خواهیم",
+            "امروز می‌خوام",
+            "یکی از جذاب‌ترین",
+            "بدون شک",
+            "شایان ذکر است",
+            "لازم به ذکر است",
+            "جالب است بدانید",
+            "در ادامه با ما همراه باشید",
+            "به طور کلی",
+            "در این مقاله",
+            "به عنوان یک هوش مصنوعی",
+            "بدون اغراق",
+            "به جرئت می‌توان گفت",
+        ],
         "mix": {
-            "news": 3, "discussion": 2, "meme_art": 1, "video": 1, "wiki": 1,
-            "lore_pathway": 2, "lore_character": 2, "trivia": 2, "quiz": 1,
-            "if_liked": 1, "top5": 1, "this_day": 1, "mini_theory": 1,
-            "versus": 1, "sequence_ladder": 0, "poll": 0,
+            "news": 1, "discussion": 1, "mini_discussion": 1, "meme_art": 1,
+            "fan_art_spotlight": 0, "video": 0, "wiki": 0,
+            "lore_pathway": 1, "lore_character": 1, "trivia": 0, "quiz": 0,
+            "if_liked": 0, "top5": 0, "this_day": 0, "mini_theory": 0,
+            "versus": 0, "sequence_ladder": 0, "poll": 0,
         },
     },
     "images": {
@@ -85,10 +142,12 @@ DEFAULTS: dict[str, Any] = {
         "enabled": True,
         "history_days": 7,
         "cooldown_days": 7,
-        "recent_openings": 10,
+        "recent_openings": 15,
         "learn_from_feedback": True,
         "feedback_strength": 0.25,
         "previous_report_path": "data/reports",
+        "propose_angles": True,
+        "propose_angles_limit": 6,
     },
     "trending": {
         "enabled": True,
@@ -122,6 +181,8 @@ DEFAULTS: dict[str, Any] = {
         "qc_min_score": 7,
         "qc_rewrite": True,
         "qc_min_remaining": 2,
+        "editor_enabled": True,
+        "editor_min_remaining": 0,
         "planning_enabled": True,
         "planning_min_remaining": 1,
         "report_min_remaining": 2,
@@ -140,6 +201,7 @@ DEFAULTS: dict[str, Any] = {
         "glossary": "data/glossary.json",
         "lore": "data/lore.json",
         "persona": "data/persona.md",
+        "angles": "data/angles.json",
         "facts_blacklist": "data/facts_blacklist.json",
         "reports": "data/reports",
     },
@@ -312,10 +374,71 @@ class Config:
                     "editorial.feedback_strength"):
             if self.get_float(key, 0) < 0:
                 raise ConfigError(f"{key} cannot be negative")
-        if self.get_int("schedule.posts_per_day", 20) < 1:
-            raise ConfigError("schedule.posts_per_day must be at least 1")
+        if self.get_int("schedule.posts_per_day", 6) < 3:
+            raise ConfigError("schedule.posts_per_day must be at least 3 (publish less, not filler)")
         if self.get_int("llm.qc_min_score", 7) < 0 or self.get_int("llm.qc_min_score", 7) > 10:
             raise ConfigError("llm.qc_min_score must be between 0 and 10")
+        quality = self.get_float("content.min_quality_score", 6.0)
+        if quality < 0 or quality > 10:
+            raise ConfigError("content.min_quality_score must be between 0 and 10")
+        distribution = self.get("content.length_distribution", {})
+        if not isinstance(distribution, dict) or not distribution:
+            raise ConfigError("content.length_distribution must be a non-empty mapping")
+        for key in ("short", "medium", "long"):
+            if key not in distribution:
+                raise ConfigError("content.length_distribution must define short, medium and long")
+        for key, value in distribution.items():
+            if key not in ("short", "medium", "long"):
+                raise ConfigError(f"content.length_distribution has unknown bucket {key!r}")
+            try:
+                if int(value) < 0:
+                    raise ConfigError(f"content.length_distribution.{key} cannot be negative")
+            except (TypeError, ValueError):
+                raise ConfigError(f"content.length_distribution.{key} must be an integer") from None
+        if sum(int(v) for v in distribution.values()) <= 0:
+            raise ConfigError("content.length_distribution must sum to at least 1")
+        targets = self.get("content.length_targets", {})
+        if isinstance(targets, dict):
+            for key in ("short", "medium", "long"):
+                bucket = targets.get(key) or {}
+                if not isinstance(bucket, dict):
+                    raise ConfigError(f"content.length_targets.{key} must be a mapping")
+                low = int(bucket.get("min_chars", 0) or 0)
+                high = int(bucket.get("max_chars", 0) or 0)
+                if low <= 0 or high < low:
+                    raise ConfigError(f"content.length_targets.{key} needs positive min_chars <= max_chars")
+        diversity = self.get("content.diversity", {})
+        if not isinstance(diversity, dict):
+            raise ConfigError("content.diversity must be a mapping")
+        for map_key in ("daily_caps", "weekly_caps"):
+            caps = diversity.get(map_key) or {}
+            if not isinstance(caps, dict):
+                raise ConfigError(f"content.diversity.{map_key} must be a mapping")
+            for kind, value in caps.items():
+                try:
+                    if int(value) < 0:
+                        raise ConfigError(f"content.diversity.{map_key}.{kind} cannot be negative")
+                except (TypeError, ValueError):
+                    raise ConfigError(f"content.diversity.{map_key}.{kind} must be an integer") from None
+        daily_caps = diversity.get("daily_caps") or {}
+        weekly_caps = diversity.get("weekly_caps") or {}
+        for kind, value in daily_caps.items():
+            if kind in weekly_caps and int(value) > int(weekly_caps[kind]):
+                raise ConfigError(f"content.diversity.daily_caps.{kind} cannot exceed weekly_caps.{kind}")
+        ratio = self.get_float("content.diversity.wiki_max_day_ratio", 0.2)
+        if ratio < 0 or ratio > 1:
+            raise ConfigError("content.diversity.wiki_max_day_ratio must be between 0 and 1")
+        similarity = self.get_float("content.diversity.similarity_threshold", 0.62)
+        if similarity < 0 or similarity > 1:
+            raise ConfigError("content.diversity.similarity_threshold must be between 0 and 1")
+        for key in ("entity_cooldown_days", "angle_cooldown_days", "recent_style_window"):
+            if self.get_int(f"content.diversity.{key}", 0) < 0:
+                raise ConfigError(f"content.diversity.{key} cannot be negative")
+        max_hashtags = self.get_int("content.diversity.max_hashtags", 3)
+        if max_hashtags < 0 or max_hashtags > 3:
+            raise ConfigError("content.diversity.max_hashtags must be between 0 and 3")
+        if self.get_int("content.diversity.max_emojis", 2) < 0:
+            raise ConfigError("content.diversity.max_emojis cannot be negative")
         mix = self.get("content.mix", {})
         if isinstance(mix, dict):
             for kind, count in mix.items():
