@@ -337,7 +337,7 @@
   "stats": {
     "published": 15,
     "llm_calls": 39,
-    "skipped": 2,
+    "skipped": 3,
     "collected": 67,
     "qc_passed": 10,
     "qc_rejected": 0
@@ -438,7 +438,7 @@
       "at": "2026-12-16T07:44:21+00:00"
     }
   ],
-  "admin_offset": 917496210,
+  "admin_offset": 917496211,
   "paused": false,
   "notes": [],
   "recent_openings": [
