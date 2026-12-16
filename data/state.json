@@ -13,7 +13,15 @@
     "news:bing:7c4bc4b04f": "2026-12-15T11:16:56+00:00",
     "url:7c4bc4b04f": "2026-12-15T11:16:56+00:00",
     "news:bing:7c6990c087": "2026-12-15T11:16:56+00:00",
-    "url:7c6990c087": "2026-12-15T11:16:56+00:00"
+    "url:7c6990c087": "2026-12-15T11:16:56+00:00",
+    "news:bing:494d1b83e4": "2026-12-16T07:44:21+00:00",
+    "url:494d1b83e4": "2026-12-16T07:44:21+00:00",
+    "news:bing:d6f0711483": "2026-12-16T07:44:21+00:00",
+    "url:d6f0711483": "2026-12-16T07:44:21+00:00",
+    "fandom:fandom:Twilight Giant Pathway/Abilities": "2026-12-16T07:44:21+00:00",
+    "url:4b90caf890": "2026-12-16T07:44:21+00:00",
+    "news:bing:ae6cfc4df7": "2026-12-16T07:44:21+00:00",
+    "url:ae6cfc4df7": "2026-12-16T07:44:21+00:00"
   },
   "used_topics": {
     "lore_pathway:mother": "2026-12-15",
@@ -45,7 +53,7 @@
     "lore_pathway:visionary": "2026-12-15",
     "lore_pathway:hermit": "2026-12-15",
     "lore_pathway:fool": "2026-12-15",
-    "lore_character:derrick": "2026-12-15",
+    "lore_character:derrick": "2026-12-16",
     "lore_character:klein": "2026-12-15",
     "trivia:circle_of_inevitability": "2026-12-15",
     "trivia:tingen": "2026-12-15",
@@ -56,11 +64,22 @@
     "quiz:acting_method_quiz": "2026-12-15",
     "lore_pathway:white_tower": "2026-12-15",
     "lore_character:lumian": "2026-12-15",
-    "trivia:gray_fog": "2026-12-15"
+    "trivia:gray_fog": "2026-12-15",
+    "lore_pathway:chained": "2026-12-16",
+    "lore_pathway:darkness": "2026-12-16",
+    "lore_character:benson": "2026-12-16",
+    "lore_character:fors": "2026-12-16",
+    "trivia:nighthawks": "2026-12-16",
+    "quiz:seer_name": "2026-12-16",
+    "lore_pathway:moon": "2026-12-16",
+    "lore_pathway:twilight_giant": "2026-12-16"
   },
   "quota": {
     "2026-12-15": {
       "gemini": 18
+    },
+    "2026-12-16": {
+      "gemini": 21
     }
   },
   "llm_cache": {
@@ -183,6 +202,87 @@
         "provider": "gemini",
         "model": "gemini-3.5-flash-lite"
       }
+    },
+    "14ee489ee74aa95b132e90136d2dfe4e": {
+      "created_at": "2026-12-16T07:45:29+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "result": {
+        "data": {
+          "hook_title": "فصل دوم انیمه لرد آو د میستریز در راه است",
+          "body": "🕰 روایت\n\nبالاخره انتظارها داره به سر می‌رسه و طبق اخبار تازه‌ای که منتشر شده، قراره به زودی دوباره به دنیای تاریک و مهالود این اثر برگردیم. کرانچی‌رول خبر داده که فصل دوم انیمه لرد آو د میستریز برای انتشار در ماه ژانویه ۲۰۲۷ برنامه‌ریزی شده.\n\nتوی این فصل، سفر کلاین مورتی به کوچه‌پس‌کوچه‌های تاریک و توطئه‌های مرموز باکلند کشیده میشه؛ جایی که مه‌غلیظ، اسرار ماورایی و خطرات بزرگ تری در انتظارش هستن. اگر انیمه رو دنبال کرده باشید، حتماً می‌دونید که جوّ استیم‌پانک و ویکتوریایی داستان چقدر جذاب از آب دراومده.\n\nبه نظر می‌رسه قراره ماجراهای خیلی عمیق‌تری رو روی پرده ببینیم و کم‌کم با ابعاد تازه‌ای از این دنیای عجیب آشنا بشیم 🃏\n\nشما چقدر برای دیدن باکلند و ماجراهای جدید کلاین هیجان‌زده‌اید؟ نظرتون رو برامون بنویسید.",
+          "spoiler_level": "anime",
+          "spoiler_reason": "Covers season 2 release news and Backlund setting introduction safe for donghua/anime viewers.",
+          "hashtags": [
+            "#لرد_آو_د_میستریز",
+            "#LordOfTheMysteries",
+            "#انیمه",
+            "#کلاین_مورتی"
+          ]
+        },
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    "97230ac18376323087ef0b623a95f788": {
+      "created_at": "2026-12-16T07:45:37+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "result": {
+        "data": {
+          "hook_title": "وضعیت پخش لرد آو د میستریز در پلتفرم‌های استریم",
+          "body": "چند روزیه که خبرها و جست‌وجوها درباره‌ی وضعیت پخش لرد آو د میستریز روی پلتفرم‌های مختلف بالا گرفته. طبق تازه‌ترین اطلاعات منتشرشده در سایت‌های مرجع فیلم و سریال، این اثر در حال حاضر روی سرویس‌های استریم رایج در دسترس نیست 🕰\n\nمعمولاً پلتفرم‌های پخش آنلاین برای اضافه کردن سریال‌ها منتظر انتشار نسخه‌های فیزیکی یا پایان چرخه‌های اولیه‌ی پخش می‌مونن و این روند ممکنه چند ماهی زمان ببره. با توجه به فضای مه‌آلود و استیم‌پانکی داستان و انتظاری که برای دیدن ماجراجویی‌های کلاین مورتی داریم، این وقفه‌ها خیلی هم عجیب نیست.\n\nشما برای تماشا یا دنبال کردن دنیای لرد آو د میستریز چطور برنامه‌ریزی می‌کنید؟ نظرتون چیه 🃏",
+          "spoiler_level": "none",
+          "spoiler_reason": "The post only discusses the streaming availability of the series and contains no plot details or spoilers.",
+          "hashtags": [
+            "#لرد_آو_د_میستریز",
+            "#LordOfTheMysteries"
+          ]
+        },
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    "f056a27e9ff336b949df2ac4b901c1c6": {
+      "created_at": "2026-12-16T07:45:44+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "result": {
+        "data": {
+          "hook_title": "نگاهی به مسیر توایلایت جاینت و هنر رزم در بیدلیورها",
+          "body": "وقتی صحبت از بیدلیورها و مبارزه‌ی تن‌به‌تن توی دنیای لرد آو د میستریز میشه، خیلی‌ها یاد مسیرهای مرموز و جادویی می‌افتن. اما داستان برای کسایی که قدم توی مسیر توایلایت جاینت می‌ذارن یه شکل دیگه داره.\n\nتوی سکانس‌های اولیه مثل سکانس ۹ یا همون Warrior، همه‌چیز با قدرت بدنیِ خیره‌کننده و تسلط کامل روی انواع سلاح‌ها و فنون رزمی شروع میشه. این افراد به معنای واقعی کلمه با هر ابزاری که دستشون بیاد غریبه نیستن و تکنیک‌های مبارزه رو مثل آب خوردن یاد می‌گیرن.\n\nبا رفتن به سکانس‌های بالاتر مثل Pugilist، ماجرا جذاب‌تر هم میشه؛ بدن بیدلیور دیگه فقط قوی نیست، بلکه در برابر خیلی از اثرات و نیروهای فراطبیعی مقاومت نشون میده و می‌تونه ضربات رو به کمک فیزیک خودش دفع کنه.\n\nبه نظر شما کدوم مسیر رزمی یا جادویی توی این دنیا جذاب‌تره؟ 🃏",
+          "spoiler_level": "anime",
+          "spoiler_reason": "Discusses only base Sequence 9 and 8 abilities of a pathway, safe for beginners.",
+          "hashtags": [
+            "#لرد_آو_د_میستریز",
+            "#LordOfTheMysteries",
+            "#باشگاه_تاروت"
+          ]
+        },
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    "4944fee0746710b964bec76947f1583f": {
+      "created_at": "2026-12-16T07:45:53+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "result": {
+        "data": {
+          "hook_title": "تریلر جدید فصل دوم دانگهوا لرد آو د میستریز منتشر شد",
+          "body": "🕰 خبرهای تازه‌ای از دنیای مه‌آلود لرد آو د میستریز به گوش می‌رسه!\n\nطبق تازه‌ترین اخبار منتشرشده، تریلر جدیدی از فصل دوم دانگهوا Lord of the Mysteries عرضه شده که نشون میده قراره با فضایی دگرگون‌شده روبه‌رو بشیم؛ جایی که کلاین مورتی دیگه فقط یه تازه‌واردِ کنجکاو تو دنیای بیدلیورها نیست و هویت و شرایطش دستخوش تغییرات مهمی میشه.\n\nبر اساس برنامه‌ریزی‌های اعلام‌شده، پخشش برای ژانویه ۲۰۲۷ هدف‌گذاری شده و طرفدارها دارن لحظه‌شماری می‌کنن تا ببینن اقتباس انیمیشنی چطور قراره لایه‌های عمیق‌تر این داستان استیم‌پانک رو به تصویر بکشه 🃏\n\nبه نظر می‌رسه منتظر یک روایت پرترس‌ومرز و هیجان‌انگیز هستیم. شما چقدر برای ادامه‌ی ماجراجویی‌های کلاین توی این دنیای تاریک و اسرارآمیز هیجان‌زده‌اید؟",
+          "spoiler_level": "anime",
+          "spoiler_reason": "Based on early season 2 trailer news and general premise, safe for donghua viewers.",
+          "hashtags": [
+            "#لرد_آو_د_میستریز",
+            "#LordOfTheMysteries",
+            "#دانگهوا",
+            "#کلاین_مورتی"
+          ]
+        },
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite"
+      }
     }
   },
   "youtube_channels": [
@@ -232,14 +332,14 @@
     "terms": [],
     "updated_at": null
   },
-  "last_collect": "2026-12-15T11:16:56+00:00",
+  "last_collect": "2026-12-16T07:44:21+00:00",
   "last_publish": "2026-12-15T19:15:22+00:00",
   "stats": {
     "published": 15,
-    "llm_calls": 18,
-    "skipped": 0,
-    "collected": 47,
-    "qc_passed": 0,
+    "llm_calls": 39,
+    "skipped": 2,
+    "collected": 67,
+    "qc_passed": 10,
     "qc_rejected": 0
   },
   "failures": [
@@ -304,19 +404,183 @@
       "message": "HTTP 404 for gemini-2.0-flash"
     }
   ],
-  "last_sources": [],
+  "last_sources": [
+    {
+      "name": "reddit",
+      "ok": true,
+      "items": 0,
+      "error": "",
+      "elapsed": 0.27,
+      "at": "2026-12-16T07:44:21+00:00"
+    },
+    {
+      "name": "fandom",
+      "ok": true,
+      "items": 5,
+      "error": "",
+      "elapsed": 0.86,
+      "at": "2026-12-16T07:44:21+00:00"
+    },
+    {
+      "name": "youtube",
+      "ok": true,
+      "items": 0,
+      "error": "",
+      "elapsed": 3.15,
+      "at": "2026-12-16T07:44:21+00:00"
+    },
+    {
+      "name": "news",
+      "ok": true,
+      "items": 12,
+      "error": "",
+      "elapsed": 14.35,
+      "at": "2026-12-16T07:44:21+00:00"
+    }
+  ],
   "admin_offset": 917496210,
   "paused": false,
   "notes": [],
-  "recent_openings": [],
-  "content_plan": {},
+  "recent_openings": [
+    "🪜 نردبان سکانس: مسیر غول گرگ‌ومیش (Twilight Giant)",
+    "🧠 کوییز لرد آو د میستریز",
+    "🗳 نظرسنجی هفته: کدام مسیر؟",
+    "نگاهی به مسیر زنجیرشده و سکانس زندانی",
+    "فصل دوم انیمه لرد آو د میستریز در راه است",
+    "نگاهی به درون شاهین‌های شب و دنیای تینگن",
+    "نگاهی به فورس وال، نویسنده‌ای که ناخواسته وارد دنیای بیدلیورها شد",
+    "نگاهی به مسیر تاریکی در لرد آو د میستریز",
+    "وضعیت پخش لرد آو د میستریز در پلتفرم‌های استریم",
+    "تریلر جدید فصل دوم دانگهوا لرد آو د میستریز منتشر شد"
+  ],
+  "content_plan": {
+    "date": "2026-12-16",
+    "theme": "رازهای مه‌آلود بکلوند و مسیرهای پنهان قدرت در باشگاه تاروت 🃏",
+    "focus_kinds": [
+      "lore_pathway",
+      "lore_character",
+      "discussion",
+      "mini_theory",
+      "poll"
+    ],
+    "mix": {
+      "news": 2,
+      "discussion": 2,
+      "meme_art": 1,
+      "video": 1,
+      "wiki": 1,
+      "lore_pathway": 2,
+      "lore_character": 2,
+      "trivia": 1,
+      "quiz": 1,
+      "if_liked": 1,
+      "top5": 1,
+      "this_day": 1,
+      "mini_theory": 1,
+      "versus": 1,
+      "sequence_ladder": 1,
+      "poll": 1
+    },
+    "slot_notes": {
+      "morning": "پست‌های سبک، اخبار کوتاه و ویکیدی برای شروع روز مه‌آلود با چای داغ ☕",
+      "evening": "نظرسنجی‌های جذاب باشگاه تاروت و بحث‌های چالشی بین اعضا 🔮",
+      "night": "لور عمیق و تئوری‌های سنگین درباره رازهای باستانی جهان رمان 🌙"
+    },
+    "reasoning": "امروز تمرکز روی لورهای کمتردیده‌شده و شخصیت‌های فرعی جذاب است تا از تکرار مطالب هفته پیش جلوگیری شود و فضای استیم‌پانکی حفظ گردد.",
+    "avoid": [
+      "lore_pathway:fool",
+      "lore_pathway:visionary",
+      "lore_pathway:door",
+      "lore_character:klein",
+      "lore_character:amon",
+      "lore_character:audrey",
+      "lore_character:leonard",
+      "trivia:acting_method",
+      "trivia:potion"
+    ],
+    "target": 20,
+    "created_at": "2026-12-16T07:44:43+00:00",
+    "image_sources": {
+      "needs_image": 8,
+      "none": 12
+    }
+  },
   "feedback": {},
-  "image_requests": {},
+  "image_requests": {
+    "11": "2026-12-15-lore_pathway-white_tower-d3b4",
+    "12": "2026-12-15-news-a459e485",
+    "13": "2026-12-16-if_liked-moon-2aae",
+    "14": "2026-12-16-lore_character-benson-1f29",
+    "15": "2026-12-16-sequence_ladder-twilight_giant-676b",
+    "16": "2026-12-16-lore_pathway-chained-2f55",
+    "17": "2026-12-16-lore_pathway-darkness-9587",
+    "18": "2026-12-16-news-10e1f2ac"
+  },
   "approvals": {},
   "channel_username": "LordOfMysteriesHub",
   "last_report_date": null,
   "last_report_summary": "",
   "llm_events": [],
-  "wiki_cache": {},
-  "history": []
+  "wiki_cache": {
+    "Chained": {
+      "fetched_at": "2026-12-16T07:44:43+00:00",
+      "text": "",
+      "image_url": null
+    },
+    "Darkness": {
+      "fetched_at": "2026-12-16T07:44:48+00:00",
+      "text": "",
+      "image_url": null
+    },
+    "Benson Moretti": {
+      "fetched_at": "2026-12-16T07:44:55+00:00",
+      "text": "Benson Moretti is the eldest Moretti sibling. He single-handedly raised his younger brother Klein and his younger sister Melissa, keeping the family from slipping into poverty after their parents’ deaths. He is a civilian and was unaware of Klein’s true job as a Nighthawk until Melissa rose to become a Mid-Sequence Beyonder by The Apocalypse.\n\nAppearance\nBenson is above-average looking. He is twenty-five, but his receding hairline and decrepit appearance made him look nearly thirty. He has black hair and brown eyes, resembling Klein somewhat, but lacking the faint scholarly air which Klein had.\n\nPersonality\nBenson is hard-working and plainspoken, as well as unexpectedly genial and polite for a dockworker. While a little regretful that he wasn’t able to complete his education, he feels no shame about his blue-collar background. Although he is the nominal head of the Moretti family, he is often willing to defer to Klein and Melissa’s opinions due to their higher education.\n\nHistory\nLord of Mysteries\nAfter the death of their parents, Benson assumed the role of the family’s primary breadwinner and caretaker, supporting his younger siblings. He worked for many years as a clerk at an import and export company. Believing that their family’s future depended on education, he insisted on providing suitable studying conditions for his siblings, even if it meant going into debt. \n\nFollowing Klein’s suggestion to Miss Justice about civil service examinations, Klein encouraged Benson to pursue self-study to improve his qualifications and prepare for the upcoming exams. \n\nAfter Klein's death, the Church and the police department compensated the Moretti family with 6,000 pounds as a bereavement payment, enabling them to live a stable middle-class life. \n\nBenson later passed the first round of the Civil Servant Unified Examination in a relatively uncompetitive position. In early 1350, he moved to Backlund with Melissa to attend the second round of the examination and to seek employment. He subsequently secured a position in the Ministry of Finance. \n\nDuring the 1350 World War, Benson demonstrated exceptional ability and gained multiple promotions within the Ministry, eventually rising to the position of deputy director of the Fifth Department with an annual salary of 300 pounds. \n\nBy 1352, he married a young lady named Lucy Brook. The couple later had a daughter, Alice. \n\nCircle of Inevitability\nHe later became a Beyonder of the Black Emperor Pathway because of The Apocalypse. \n\nTrivia\n* He is very bad at cooking; even Melissa detests his culinary skills. \n* Melissa says he never shouted at her. \n* The author reported in a Q&A Benson's Pathway was the Black Emperor Pathway. \n\n \nTranslations\nSite Navigation\nCategory:Book One Characters\nCategory:Book Two Characters\nCategory:Characters in Loen Kingdom\nCategory:Backlund\nCategory:Tingen City\nCategory:Book One Ordinary People\nCategory:Book Two Low Sequence\nCategory:Moretti Family\nzh:班森.莫雷蒂",
+      "image_url": null
+    },
+    "Fors Wall": {
+      "fetched_at": "2026-12-16T07:45:02+00:00",
+      "text": "Fors Wall is a Beyonder of the . Her codename in the Tarot Club is The Magician. She is a bestselling novelist, and good friends with Xio Derecha. Later, she became a disciple of Dorian Gray Abraham, a member of the Abraham Family.\n \n\nHonorific Name\nHer Honorific Name carries the power to conceal secrets from others. \n\nAppearance\nShe was about 1.65 meters in height. She has slightly curly brown hair and pale blue eyes.\n \nIn Taiwanese Edition, Fors has short brown layered hair.\n \n\nPersonality\nFors Wall is lazy and sometimes postpones writing in order to enjoy herself. She is not particularly adept in social situations, often reacting rather than being proactive. She is honest and helpful, demonstrated through her willingness to help the Abraham Family without stealing the items that were entrusted to her.\n\nShe likes smoking and drinking. She mainly wrote romance. She continues her path to become a Sequence 4 to fulfill her desire to travel anywhere for delicious food without working hard and to have the minimum survival strength with the great world change. \n\nBackground\nFors father was a low-level military officer who went to East Balam to chase after wealth and power. Then he had a new family and new life there, and so he abandoned his wife and daughter. Her mother fell seriously ill and died when Fors was in grammar school. Later, Fors graduated from an accredited med school and her father introduced her to the Yosifov Clinic through the veterans' club.\n\nThree years ago, one of her patients was Mrs. Aulisa, a widow from a branch of Abraham Family. At the end of her life, Aulisa made a will and gave her savings, books (such as the Sights in the Spirit World), as well as the formula for and Traveler Bracelet to her. Fors started to become a best-selling author and a Beyonder of the Door Pathway since then. She knew quite a number of people in the literary world and publishing industry, as well as among the middle-class doctors.\n\nShe believed in the God of Steam and Machinery, though she had never read the Steam and Machinery Bible seriously, and her faith appeared as just a way of life.\n\nShe almost went insane due to the ravings of Mr. Door, a King of Angels of her pathway. She prayed to The Fool to ask for help and Klein made her a member of the Tarot Club. \n\nLater, she became a disciple of Dorian Gray Abraham, a member of the Abraham Family. With his help, she managed to reach the Sequence 4 .\n\nBy 1358, she is a Sequence 2 and the Angel of Stars of the Church of the Fool. She personally confirms it during Mr. Fool's Dream. \n\n \n\nContracted Messenger\nThe contracted creature that belongs to Fors Wall in the name of The Magician.\n\nIt is a doll-like entity the size of a man’s forearm. It has long blond hair, light-blue eyes, pale-white skin, and an exquisite pale-gold dress, it bears strikingly realistic yet bizarre features. \n \n\nTrivia\nthumb|290px|Stormwind Mountain Villa\n*One of her famous novels is Stormwind Mountain Villa. It was a novel about Lady Sissi, who was 1.65 meters tall and weighed ninety-eight pounds. It was a story of her embarking as a home tutor in the Fruys Mountain Villa. \n*According to the author's note at the end of Volume 7, Cuttlefish considered killing Fors during Mr. Door's return. However, due to her personality of being too lazy, to the point of not knowing how to push her to take any risk. She survived till the end of Book One.\n*To celebrate getting immense wealth from Dorian Gray Abraham, she secretly drank half a bottle of Lanti and a barrel of Southville beer which resulted in her waking up in terrible state. \n*In the side story; In Modern Day, Tarot Club has transformed into a group chat organized by Zhou Mingrui. Forss online alias is \"Magician,\" often engaging in banter and humor alongside \"Judgement.\" She has a sizable income from writing novels on a certain green-colored website, and is considered one of the phenomenal writers there. Zhou Mingrui, while at a shopping mall, discovers a large bookstore hosting a fan signing event. The author goes by the pen name \"Slacker Without a Dream,\" with promotional slogans boasting the title of \"Romance Queen.\" \n*Another one of her famous novel series is \"The Adventurer,\" which appears to be translated to many languages and gained popularity across the Northern and Southern Continents. It is well known that She is specially hired by the Church of the Fool to promote Gehrman Sparrow's exploits. The main character of the series is \"Gehrman Sparrow\", a Pirate Hunter and Great Adventurer. The series currently comprises six volumes. The titles revealed so far are \"The Adventurer 1: First Show of Strength.\" , \"The Adventurer 5: Vice Admiral Ailment\" and \"The Adventurer 6: The Future\" . Fors once amused the idea of writing the biography of Gehrman Sparrow, due to him hunting Admiral Ludwell, but also rejected it because the other churches would then try to hunt her. \n*Fors once told Lumian Lee that she, in a way, considers Mr. Door as her mentor who guided and 'supervised' her as she advanced along the divine path although with a method that is far from good and is not as virtuous as how a mentor usually teaches their apprentice. \n*She had once dreamed of becoming an \n\n \n\nTranslations\nSite Navigation\nCategory:Book One Characters\nCategory:Book Two Characters\nCategory:Human\nCategory:Tarot Club\nCategory:Characters in Loen Kingdom\nCategory:Characters in Intis Republic\nCategory:Backlund\nCategory:Book One Saint\nCategory:Book Two Angel\nCategory:Abraham Family\nCategory:Fors Wall\nzh:佛尔思.沃尔",
+      "image_url": null
+    },
+    "Moon": {
+      "fetched_at": "2026-12-16T07:45:17+00:00",
+      "text": "",
+      "image_url": null
+    },
+    "برج سفید (White Tower)": {
+      "fetched_at": "2026-12-16T07:46:59+00:00",
+      "text": "",
+      "image_url": null
+    },
+    "Twilight Giant": {
+      "fetched_at": "2026-12-16T07:47:01+00:00",
+      "text": "",
+      "image_url": null
+    }
+  },
+  "history": [],
+  "trending_today": [
+    {
+      "topic": "Lord of the Mysteries",
+      "score": 4.4,
+      "mentions": 4,
+      "reddit_mentions": 0,
+      "reddit_velocity": 0.0,
+      "news_mentions": 4,
+      "youtube_uploads": 0
+    }
+  ],
+  "llm_priority": {
+    "2026-12-16": {
+      "planning": {
+        "gemini": 1
+      },
+      "writing": {
+        "gemini": 10
+      },
+      "qc": {
+        "gemini": 10
+      }
+    }
+  }
 }
