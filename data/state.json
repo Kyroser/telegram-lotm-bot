@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "schema_version": 3,
+  "schema_version": 4,
   "seen": {
     "news:google:c9a5b64ece": "2026-12-15T11:16:56+00:00",
     "url:c9a5b64ece": "2026-12-15T11:16:56+00:00",
@@ -21,7 +21,9 @@
     "fandom:fandom:Twilight Giant Pathway/Abilities": "2026-12-16T07:44:21+00:00",
     "url:4b90caf890": "2026-12-16T07:44:21+00:00",
     "news:bing:ae6cfc4df7": "2026-12-16T07:44:21+00:00",
-    "url:ae6cfc4df7": "2026-12-16T07:44:21+00:00"
+    "url:ae6cfc4df7": "2026-12-16T07:44:21+00:00",
+    "news:bing:f19b6b8914": "2026-12-16T08:08:25+00:00",
+    "url:f19b6b8914": "2026-12-16T08:08:25+00:00"
   },
   "used_topics": {
     "lore_pathway:mother": "2026-12-15",
@@ -43,8 +45,8 @@
     "trivia:lose_control": "2026-12-15",
     "quiz:coi_hero": "2026-12-15",
     "lore_pathway:black_emperor": "2026-12-15",
-    "lore_character:alger": "2026-12-15",
-    "trivia:sefirah": "2026-12-15",
+    "lore_character:alger": "2026-12-16",
+    "trivia:sefirah": "2026-12-16",
     "quiz:emlyn_species": "2026-12-15",
     "lore_pathway:paragon": "2026-12-15",
     "lore_character:dunn": "2026-12-15",
@@ -72,14 +74,16 @@
     "trivia:nighthawks": "2026-12-16",
     "quiz:seer_name": "2026-12-16",
     "lore_pathway:moon": "2026-12-16",
-    "lore_pathway:twilight_giant": "2026-12-16"
+    "lore_pathway:twilight_giant": "2026-12-16",
+    "quiz:cattleya_name": "2026-12-16",
+    "lore_pathway:demoness": "2026-12-16"
   },
   "quota": {
     "2026-12-15": {
       "gemini": 18
     },
     "2026-12-16": {
-      "gemini": 21
+      "gemini": 26
     }
   },
   "llm_cache": {
@@ -283,6 +287,25 @@
         "provider": "gemini",
         "model": "gemini-3.5-flash-lite"
       }
+    },
+    "76cff0d644f18f1aea0bc06a8e524418": {
+      "created_at": "2026-12-16T08:08:41+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "result": {
+        "data": {
+          "hook_title": "تاریخ جدید بازگشت دانگهوا لرد آو د میستریز",
+          "body": "خبرگزاری‌ها از انتشار ادامه‌ی دانگهوا با عنوان «مرد بی‌چهره» در ژانویه ۲۰۲۷ روی کرانچی‌رول خبر داده‌اند و کلاین مورتی قرار است با چهره‌ای تازه برگردد. طبق این گزارش‌ها، داستان وارد منطقه‌ی هیجان‌انگیزی از چالش‌های بیدلیورها می‌شود.\n\nراستش را بخواهید، انتظار طولانی برای این انیمه شبیه گم شدن طولانی در مه‌گرفته‌ترین کوچه‌های تینگن است. وقتی کلاین با آن همه‌ بدشانسی و فنجان چای نیمه‌خورده‌اش بخواهد هویت جدیدش را مدیریت کند، معلوم نیست چقدر دردسر تازه برای خودش می‌خرد.",
+          "spoiler_level": "anime",
+          "spoiler_reason": "Mentions the Faceless Man arc and the anime continuation, which is within donghua/early novel scope.",
+          "hashtags": [
+            "#لرد_آو_د_میستریز",
+            "#LordOfTheMysteries"
+          ]
+        },
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite"
+      }
     }
   },
   "youtube_channels": [
@@ -332,14 +355,14 @@
     "terms": [],
     "updated_at": null
   },
-  "last_collect": "2026-12-16T07:44:21+00:00",
+  "last_collect": "2026-12-16T08:08:25+00:00",
   "last_publish": "2026-12-15T19:15:22+00:00",
   "stats": {
     "published": 15,
-    "llm_calls": 39,
+    "llm_calls": 44,
     "skipped": 3,
-    "collected": 67,
-    "qc_passed": 10,
+    "collected": 72,
+    "qc_passed": 11,
     "qc_rejected": 0
   },
   "failures": [
@@ -402,6 +425,11 @@
       "at": "2026-12-15T11:13:14+00:00",
       "context": "llm:gemini",
       "message": "HTTP 404 for gemini-2.0-flash"
+    },
+    {
+      "at": "2026-12-16T08:09:11+00:00",
+      "context": "llm:gemini",
+      "message": "Gemini HTTP 503"
     }
   ],
   "last_sources": [
@@ -410,32 +438,32 @@
       "ok": true,
       "items": 0,
       "error": "",
-      "elapsed": 0.27,
-      "at": "2026-12-16T07:44:21+00:00"
+      "elapsed": 0.24,
+      "at": "2026-12-16T08:08:25+00:00"
     },
     {
       "name": "fandom",
       "ok": true,
       "items": 5,
       "error": "",
-      "elapsed": 0.86,
-      "at": "2026-12-16T07:44:21+00:00"
+      "elapsed": 0.63,
+      "at": "2026-12-16T08:08:25+00:00"
     },
     {
       "name": "youtube",
       "ok": true,
       "items": 0,
       "error": "",
-      "elapsed": 3.15,
-      "at": "2026-12-16T07:44:21+00:00"
+      "elapsed": 1.14,
+      "at": "2026-12-16T08:08:25+00:00"
     },
     {
       "name": "news",
       "ok": true,
-      "items": 12,
+      "items": 17,
       "error": "",
-      "elapsed": 14.35,
-      "at": "2026-12-16T07:44:21+00:00"
+      "elapsed": 3.51,
+      "at": "2026-12-16T08:08:25+00:00"
     }
   ],
   "admin_offset": 917496211,
@@ -451,58 +479,193 @@
     "نگاهی به فورس وال، نویسنده‌ای که ناخواسته وارد دنیای بیدلیورها شد",
     "نگاهی به مسیر تاریکی در لرد آو د میستریز",
     "وضعیت پخش لرد آو د میستریز در پلتفرم‌های استریم",
-    "تریلر جدید فصل دوم دانگهوا لرد آو د میستریز منتشر شد"
+    "تریلر جدید فصل دوم دانگهوا لرد آو د میستریز منتشر شد",
+    "خبرگزاری‌ها از انتشار ادامه‌ی دانگهوا با عنوان «مرد بی‌چهره» در ژانویه ۲۰۲۷ روی کرانچی‌رول خبر داده‌اند و کلاین مورتی قرار است با چهره‌ای تازه برگردد. طبق این گزارش‌ها، داستان وارد منطقه‌ی هیجان‌انگیزی از چالش‌های بیدلیورها می‌شود.",
+    "رأی بده: کدام گزینه برای یک شروع تازه جذاب‌تر است؟",
+    "یک سؤال که جوابش را بعد از رأی‌گیری توضیح می‌دهیم",
+    "مه روی خیابان‌های سنگ‌فرش‌شده نشسته و سکوت شهر انگار منتظر یک اتفاق کوچک است. در همین حال‌وهوا سراغ «آلگر ویلسون» می‌رویم: کارت تاروت امروز برای آلگر ویلسون: یک خوانش خیالی و بامزه",
+    "افسانه‌ی رایج: خیلی‌ها فکر می‌کنند «شیطان‌مؤنث (Demoness)» را می‌شود با یک برچسب کوتاه شناخت."
   ],
+  "recent_closings": [
+    "راستش را بخواهید، انتظار طولانی برای این انیمه شبیه گم شدن طولانی در مه‌گرفته‌ترین کوچه‌های تینگن است. وقتی کلاین با آن همه‌ بدشانسی و فنجان چای نیمه‌خورده‌اش بخواهد هویت جدیدش را مدیریت کند، معلوم نیست چقدر دردسر تازه برای خودش می‌خرد.",
+    "برداشت من: مسیر غول گرگ‌ومیش با «جنگجو» شروع می‌شود؛ مسیری از نبرد، قدرت بدنی، شجاعت و مقاومت در برابر آسیب.",
+    "جواب را با حدس اولت انتخاب کن؛ بعد از رأی‌گیری توضیح کوتاه را می‌بینی.",
+    "اگر جای آلگر ویلسون بودی، چه انتخابی می‌کردی؟",
+    "تو کدام برداشت را از شیطان‌مؤنث (Demoness) داری؟"
+  ],
+  "recent_opening_sigs": [
+    "statement:خبرگزاری ها از انتشار:f9ec6ee4",
+    "question:رأی بده کدام گزینه:d578f3ff",
+    "number:یک سؤال که جوابش:1a4ae68f",
+    "statement:مه روی خیابان های:34e57451",
+    "myth:افسانه ی رایج خیلی:ce034968"
+  ],
+  "recent_closing_sigs": [
+    "statement:برای خودش می خرد:e6915e7c",
+    "statement:مقاومت در برابر آسیب:98070589",
+    "statement:کوتاه را می بینی:13417d12",
+    "question:چه انتخابی می کردی؟:c12d16c7",
+    "question:شیطان مؤنث demoness داری؟:f34f064d"
+  ],
+  "recent_emoji_sets": [],
+  "recent_templates": [
+    "quote_paraphrase",
+    "question_first",
+    "three_lines",
+    "story_first",
+    "myth_vs_truth"
+  ],
+  "entity_cooldowns": {
+    "klein moretti": "2026-12-16",
+    "نظرسنجی هفته": "2026-12-16",
+    "زاهد (hermit)": "2026-12-16",
+    "آلگر ویلسون": "2026-12-16",
+    "شیطان‌مؤنث (demoness)": "2026-12-16"
+  },
+  "angle_usage": {
+    "news-07": "2026-12-16",
+    "poll-02": "2026-12-16",
+    "quiz-05": "2026-12-16",
+    "character-11": "2026-12-16",
+    "pathway-05": "2026-12-16"
+  },
+  "proposed_angles": [],
+  "published_history": [],
+  "editor_log": {
+    "2026-12-16": {
+      "applied": true,
+      "skipped": "",
+      "provider": "gemini:gemini-3.5-flash-lite",
+      "drops": [
+        {
+          "id": "2026-12-16-trivia-sefirah-b55f",
+          "reason": "weak hook and redundant basic fact presentation compared to other content"
+        }
+      ],
+      "dropped": [
+        {
+          "id": "2026-12-16-trivia-sefirah-b55f",
+          "reason": "weak hook and redundant basic fact presentation compared to other content"
+        }
+      ],
+      "order": [
+        "2026-12-16-news-57b90f86",
+        "2026-12-16-poll-twilight_giant-31af",
+        "2026-12-16-quiz-cattleya_name-8a4c",
+        "2026-12-16-top5-alger-bda9",
+        "2026-12-16-if_liked-demoness-f751"
+      ],
+      "flags": [
+        {
+          "id": "2026-12-16-top5-alger-bda9",
+          "flags": [
+            "repetitive"
+          ],
+          "reason": "Title is a bit overloaded with repeated angle phrasing."
+        }
+      ],
+      "notes": [
+        "ترکیب خوبی از اخبار، نظرسنجی و مطالب سرگرم‌کننده داریم.",
+        "پست تریویا به دلیل سطح پایین اطلاعات و جذابیت ضعیف حذف شد تا کیفیت کلی کانال حفظ شود."
+      ],
+      "before": 6,
+      "after": 5,
+      "pre_filter_drops": {}
+    }
+  },
+  "variety_log": {
+    "2026-12-16": {
+      "score": 100.0,
+      "total": 5,
+      "types": {
+        "news": 1,
+        "poll": 1,
+        "quiz": 1,
+        "top5": 1,
+        "if_liked": 1
+      },
+      "type_distribution": {
+        "news": 20.0,
+        "poll": 20.0,
+        "quiz": 20.0,
+        "top5": 20.0,
+        "if_liked": 20.0
+      },
+      "repeated_entities": {},
+      "repeated_entities_week": {},
+      "wiki_share": 0.0,
+      "wiki_ratio_limit": 20.0,
+      "lengths": {
+        "medium": 2,
+        "short": 2,
+        "long": 1
+      },
+      "adjacency_conflicts": 0
+    }
+  },
   "content_plan": {
     "date": "2026-12-16",
-    "theme": "رازهای مه‌آلود بکلوند و مسیرهای پنهان قدرت در باشگاه تاروت 🃏",
+    "theme": "هوای مه‌گرفته تینگن و بوی چای داغ",
     "focus_kinds": [
-      "lore_pathway",
-      "lore_character",
-      "discussion",
-      "mini_theory",
-      "poll"
+      "poll",
+      "mini_discussion",
+      "lore_pathway"
     ],
     "mix": {
-      "news": 2,
-      "discussion": 2,
+      "news": 1,
+      "discussion": 1,
+      "mini_discussion": 1,
       "meme_art": 1,
-      "video": 1,
-      "wiki": 1,
-      "lore_pathway": 2,
-      "lore_character": 2,
-      "trivia": 1,
-      "quiz": 1,
-      "if_liked": 1,
-      "top5": 1,
-      "this_day": 1,
-      "mini_theory": 1,
-      "versus": 1,
-      "sequence_ladder": 1,
+      "lore_pathway": 1,
       "poll": 1
     },
     "slot_notes": {
-      "morning": "پست‌های سبک، اخبار کوتاه و ویکیدی برای شروع روز مه‌آلود با چای داغ ☕",
-      "evening": "نظرسنجی‌های جذاب باشگاه تاروت و بحث‌های چالشی بین اعضا 🔮",
-      "night": "لور عمیق و تئوری‌های سنگین درباره رازهای باستانی جهان رمان 🌙"
+      "morning": "شروع آرام روز با یک خبر کوتاه و حال‌وهوای سبک مه‌آلود",
+      "evening": "نظرسنجی و گپ صمیمانه درباره انتخاب‌های سخت مسیرها",
+      "night": "ورود به تاریکی و بررسی یک مسیر لور عمیق و خلوت باشگاه تاروت"
     },
-    "reasoning": "امروز تمرکز روی لورهای کمتردیده‌شده و شخصیت‌های فرعی جذاب است تا از تکرار مطالب هفته پیش جلوگیری شود و فضای استیم‌پانکی حفظ گردد.",
+    "reasoning": "ترکیبی آرام از مطالب سبک صبحگاهی و بررسی عمیق لور در تاریکی شب، بدون تکرار موارد ۷ روز گذشته.",
     "avoid": [
       "lore_pathway:fool",
-      "lore_pathway:visionary",
       "lore_pathway:door",
+      "lore_pathway:error",
       "lore_character:klein",
       "lore_character:amon",
-      "lore_character:audrey",
-      "lore_character:leonard",
-      "trivia:acting_method",
-      "trivia:potion"
+      "lore_character:gehrman"
     ],
-    "target": 20,
-    "created_at": "2026-12-16T07:44:43+00:00",
+    "target": 6,
+    "created_at": "2026-12-16T08:08:34+00:00",
+    "variety": {
+      "score": 100.0,
+      "total": 5,
+      "types": {
+        "news": 1,
+        "poll": 1,
+        "quiz": 1,
+        "top5": 1,
+        "if_liked": 1
+      },
+      "type_distribution": {
+        "news": 20.0,
+        "poll": 20.0,
+        "quiz": 20.0,
+        "top5": 20.0,
+        "if_liked": 20.0
+      },
+      "repeated_entities": {},
+      "repeated_entities_week": {},
+      "wiki_share": 0.0,
+      "wiki_ratio_limit": 20.0,
+      "lengths": {
+        "medium": 2,
+        "short": 2,
+        "long": 1
+      },
+      "adjacency_conflicts": 0
+    },
     "image_sources": {
-      "needs_image": 8,
-      "none": 12
+      "none": 4,
+      "needs_image": 1
     }
   },
   "feedback": {},
@@ -514,13 +677,21 @@
     "15": "2026-12-16-sequence_ladder-twilight_giant-676b",
     "16": "2026-12-16-lore_pathway-chained-2f55",
     "17": "2026-12-16-lore_pathway-darkness-9587",
-    "18": "2026-12-16-news-10e1f2ac"
+    "18": "2026-12-16-news-10e1f2ac",
+    "22": "2026-12-16-if_liked-demoness-f751"
   },
   "approvals": {},
   "channel_username": "LordOfMysteriesHub",
   "last_report_date": null,
   "last_report_summary": "",
-  "llm_events": [],
+  "llm_events": [
+    {
+      "at": "2026-12-16T08:09:11+00:00",
+      "kind": "fallback",
+      "provider": "gemini",
+      "message": "angle_proposals: Gemini HTTP 503"
+    }
+  ],
   "wiki_cache": {
     "Chained": {
       "fetched_at": "2026-12-16T07:44:43+00:00",
@@ -556,6 +727,11 @@
       "fetched_at": "2026-12-16T07:47:01+00:00",
       "text": "",
       "image_url": null
+    },
+    "Demoness": {
+      "fetched_at": "2026-12-16T08:09:11+00:00",
+      "text": "",
+      "image_url": null
     }
   },
   "history": [],
@@ -573,13 +749,16 @@
   "llm_priority": {
     "2026-12-16": {
       "planning": {
-        "gemini": 1
+        "gemini": 3
       },
       "writing": {
-        "gemini": 10
+        "gemini": 11
       },
       "qc": {
-        "gemini": 10
+        "gemini": 11
+      },
+      "editor": {
+        "gemini": 1
       }
     }
   }
