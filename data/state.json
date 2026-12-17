@@ -23,12 +23,14 @@
     "news:bing:ae6cfc4df7": "2026-12-16T07:44:21+00:00",
     "url:ae6cfc4df7": "2026-12-16T07:44:21+00:00",
     "news:bing:f19b6b8914": "2026-12-16T08:08:25+00:00",
-    "url:f19b6b8914": "2026-12-16T08:08:25+00:00"
+    "url:f19b6b8914": "2026-12-16T08:08:25+00:00",
+    "news:bing:26a1033a9c": "2026-12-17T06:06:02+00:00",
+    "url:26a1033a9c": "2026-12-17T06:06:02+00:00"
   },
   "used_topics": {
     "lore_pathway:mother": "2026-12-15",
     "lore_pathway:red_priest": "2026-12-15",
-    "lore_character:leonard": "2026-12-15",
+    "lore_character:leonard": "2026-12-17",
     "lore_character:audrey": "2026-12-15",
     "trivia:acting_method": "2026-12-15",
     "trivia:potion": "2026-12-15",
@@ -50,7 +52,7 @@
     "quiz:emlyn_species": "2026-12-15",
     "lore_pathway:paragon": "2026-12-15",
     "lore_character:dunn": "2026-12-15",
-    "trivia:sequences": "2026-12-15",
+    "trivia:sequences": "2026-12-17",
     "quiz:sun_sequence": "2026-12-15",
     "lore_pathway:visionary": "2026-12-15",
     "lore_pathway:hermit": "2026-12-15",
@@ -66,7 +68,7 @@
     "quiz:acting_method_quiz": "2026-12-15",
     "lore_pathway:white_tower": "2026-12-15",
     "lore_character:lumian": "2026-12-15",
-    "trivia:gray_fog": "2026-12-15",
+    "trivia:gray_fog": "2026-12-17",
     "lore_pathway:chained": "2026-12-16",
     "lore_pathway:darkness": "2026-12-16",
     "lore_character:benson": "2026-12-16",
@@ -76,7 +78,9 @@
     "lore_pathway:moon": "2026-12-16",
     "lore_pathway:twilight_giant": "2026-12-16",
     "quiz:cattleya_name": "2026-12-16",
-    "lore_pathway:demoness": "2026-12-16"
+    "lore_pathway:demoness": "2026-12-16",
+    "quiz:amon_pathway": "2026-12-17",
+    "lore_pathway:wheel_of_fortune": "2026-12-17"
   },
   "quota": {
     "2026-12-15": {
@@ -84,6 +88,9 @@
     },
     "2026-12-16": {
       "gemini": 27
+    },
+    "2026-12-17": {
+      "gemini": 7
     }
   },
   "llm_cache": {
@@ -306,6 +313,25 @@
         "provider": "gemini",
         "model": "gemini-3.5-flash-lite"
       }
+    },
+    "69e4978892df0e39f264741702bb7ba2": {
+      "created_at": "2026-12-17T06:06:22+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "result": {
+        "data": {
+          "hook_title": "خبرهای پلتفرم‌ها و سردرگمی‌های همیشگی",
+          "body": "طبق گزارش‌های تازه‌ی منابع سینمایی، سریال لرد آو د میستریز فعلاً روی پلتفرم‌های استریم این منبع در دسترس نیست و خبری از پخش آن نیست.\n\nاگر می‌خواستیم رده‌بندی شخصی و کاملاً سلیقه‌ای برای «دردسرهای انتظار برای انیمه و سریال» بنویسیم، لیستمان این‌طور می‌شد:\n۱. رتبه‌ی اول: خیره‌شدن به صفحه‌ی خالی پلتفرم‌ها و چک کردن چندباره‌ی ساعت\n۲. رتبه‌ی دوم: تلاش برای حدس زدن تاریخ پخش بعدی با کارت‌های تاروت\n۳. رتبه‌ی سوم: بازخواند دوباره‌ی رمان برای صدمین بار\n\nالبته این یک رتبه‌بندی کاملاً غیررسمی و صرفاً از روی بی‌حوصلگی است! راستش صبر کردن برای این دنیا طوری است که انگار کلاین با بدشانسی تمام، کلید پلتفرم را گم کرده و خودش هم نمی‌داند کجاست.",
+          "spoiler_level": "none",
+          "spoiler_reason": "The post only discusses general platform availability and fan waiting habits without revealing any plot points.",
+          "hashtags": [
+            "#لرد_آو_د_میستریز",
+            "#LordOfTheMysteries"
+          ]
+        },
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite"
+      }
     }
   },
   "youtube_channels": [
@@ -355,14 +381,14 @@
     "terms": [],
     "updated_at": null
   },
-  "last_collect": "2026-12-16T08:08:25+00:00",
+  "last_collect": "2026-12-17T06:06:02+00:00",
   "last_publish": "2026-12-16T18:55:09+00:00",
   "stats": {
     "published": 20,
-    "llm_calls": 45,
+    "llm_calls": 52,
     "skipped": 3,
-    "collected": 72,
-    "qc_passed": 11,
+    "collected": 77,
+    "qc_passed": 13,
     "qc_rejected": 0
   },
   "failures": [
@@ -438,43 +464,38 @@
       "ok": true,
       "items": 0,
       "error": "",
-      "elapsed": 0.24,
-      "at": "2026-12-16T08:08:25+00:00"
-    },
-    {
-      "name": "fandom",
-      "ok": true,
-      "items": 5,
-      "error": "",
-      "elapsed": 0.63,
-      "at": "2026-12-16T08:08:25+00:00"
+      "elapsed": 0.35,
+      "at": "2026-12-17T06:06:02+00:00"
     },
     {
       "name": "youtube",
       "ok": true,
       "items": 0,
       "error": "",
-      "elapsed": 1.14,
-      "at": "2026-12-16T08:08:25+00:00"
+      "elapsed": 0.95,
+      "at": "2026-12-17T06:06:02+00:00"
+    },
+    {
+      "name": "fandom",
+      "ok": true,
+      "items": 5,
+      "error": "",
+      "elapsed": 1.19,
+      "at": "2026-12-17T06:06:02+00:00"
     },
     {
       "name": "news",
       "ok": true,
-      "items": 17,
+      "items": 14,
       "error": "",
-      "elapsed": 3.51,
-      "at": "2026-12-16T08:08:25+00:00"
+      "elapsed": 2.87,
+      "at": "2026-12-17T06:06:02+00:00"
     }
   ],
   "admin_offset": 917496214,
   "paused": false,
   "notes": [],
   "recent_openings": [
-    "🪜 نردبان سکانس: مسیر غول گرگ‌ومیش (Twilight Giant)",
-    "🧠 کوییز لرد آو د میستریز",
-    "🗳 نظرسنجی هفته: کدام مسیر؟",
-    "نگاهی به مسیر زنجیرشده و سکانس زندانی",
-    "فصل دوم انیمه لرد آو د میستریز در راه است",
     "نگاهی به درون شاهین‌های شب و دنیای تینگن",
     "نگاهی به فورس وال، نویسنده‌ای که ناخواسته وارد دنیای بیدلیورها شد",
     "نگاهی به مسیر تاریکی در لرد آو د میستریز",
@@ -484,28 +505,48 @@
     "رأی بده: کدام گزینه برای یک شروع تازه جذاب‌تر است؟",
     "یک سؤال که جوابش را بعد از رأی‌گیری توضیح می‌دهیم",
     "مه روی خیابان‌های سنگ‌فرش‌شده نشسته و سکوت شهر انگار منتظر یک اتفاق کوچک است. در همین حال‌وهوا سراغ «آلگر ویلسون» می‌رویم: کارت تاروت امروز برای آلگر ویلسون: یک خوانش خیالی و بامزه",
-    "افسانه‌ی رایج: خیلی‌ها فکر می‌کنند «شیطان‌مؤنث (Demoness)» را می‌شود با یک برچسب کوتاه شناخت."
+    "افسانه‌ی رایج: خیلی‌ها فکر می‌کنند «شیطان‌مؤنث (Demoness)» را می‌شود با یک برچسب کوتاه شناخت.",
+    "طبق گزارش‌های تازه‌ی منابع سینمایی، سریال لرد آو د میستریز فعلاً روی پلتفرم‌های استریم این منبع در دسترس نیست و خبری از پخش آن نیست.",
+    "یک کارت تاروت طرفدارانه برای امروز: کلاین مورتی. این فقط یک خوانش و شوخی طراحانه‌ی طرفدارانه است و پیش‌گویی رسمی نیست.",
+    "یک فهرست کوتاه از نکته‌هایی که درباره‌ی «لئونارد میچل» برایم مهم‌اند:",
+    "یک واقعیت: مسیر چرخ بخت با «هیولا» آغاز می‌شود؛ مسیری از شانس، تقدیر، احتمالات و پیچیدگی‌های سرنوشت.",
+    "کوییز سریع: جزئیاتی که فقط خواننده‌های دقیق یادشان است"
   ],
   "recent_closings": [
     "راستش را بخواهید، انتظار طولانی برای این انیمه شبیه گم شدن طولانی در مه‌گرفته‌ترین کوچه‌های تینگن است. وقتی کلاین با آن همه‌ بدشانسی و فنجان چای نیمه‌خورده‌اش بخواهد هویت جدیدش را مدیریت کند، معلوم نیست چقدر دردسر تازه برای خودش می‌خرد.",
     "برداشت من: مسیر غول گرگ‌ومیش با «جنگجو» شروع می‌شود؛ مسیری از نبرد، قدرت بدنی، شجاعت و مقاومت در برابر آسیب.",
     "جواب را با حدس اولت انتخاب کن؛ بعد از رأی‌گیری توضیح کوتاه را می‌بینی.",
     "اگر جای آلگر ویلسون بودی، چه انتخابی می‌کردی؟",
-    "تو کدام برداشت را از شیطان‌مؤنث (Demoness) داری؟"
+    "تو کدام برداشت را از شیطان‌مؤنث (Demoness) داری؟",
+    "البته این یک رتبه‌بندی کاملاً غیررسمی و صرفاً از روی بی‌حوصلگی است! راستش صبر کردن برای این دنیا طوری است که انگار کلاین با بدشانسی تمام، کلید پلتفرم را گم کرده و خودش هم نمی‌داند کجاست.",
+    "به یاد بیاورید که مه خاکستری فضایی مرموز است که کلاین مورتی از همان روزهای اول با آن ارتباط دارد و بعدها به بخشی کلیدی از داستان تبدیل می‌شود. او هم مثل کسی که در مه‌ی تینگن قدم می‌زند، قدم‌به‌قدم جلو می‌رفت و تا مدت‌ها از خیلی از رازها بی‌",
+    "جزئیات کوچک لئونارد میچل را باید آرام‌آرام کشف کرد، نه با عجله.",
+    "نظر من: سه چیزی که چرخ بخت (Wheel of Fortune) را از بقیه‌ی مسیرها عجیب‌تر می‌کند",
+    "جواب را با حدس اولت انتخاب کن؛ بعد از رأی‌گیری توضیح کوتاه را می‌بینی."
   ],
   "recent_opening_sigs": [
     "statement:خبرگزاری ها از انتشار:f9ec6ee4",
     "question:رأی بده کدام گزینه:d578f3ff",
     "number:یک سؤال که جوابش:1a4ae68f",
     "statement:مه روی خیابان های:34e57451",
-    "myth:افسانه ی رایج خیلی:ce034968"
+    "myth:افسانه ی رایج خیلی:ce034968",
+    "statement:طبق گزارش های تازه:71780ae9",
+    "number:یک کارت تاروت طرفدارانه:f3daea01",
+    "number:یک فهرست کوتاه از:c26fce3b",
+    "number:یک واقعیت مسیر چرخ:0f789c9f",
+    "statement:کوییز سریع جزئیاتی که:ad6faaf9"
   ],
   "recent_closing_sigs": [
     "statement:برای خودش می خرد:e6915e7c",
     "statement:مقاومت در برابر آسیب:98070589",
     "statement:کوتاه را می بینی:13417d12",
     "question:چه انتخابی می کردی؟:c12d16c7",
-    "question:شیطان مؤنث demoness داری؟:f34f064d"
+    "question:شیطان مؤنث demoness داری؟:f34f064d",
+    "statement:هم نمی داند کجاست:4cc053e3",
+    "statement:دیگر جای خود دارد:f30c0bb0",
+    "statement:کرد، نه با عجله:2d43df60",
+    "statement:عجیب تر می کند:227e21d5",
+    "statement:کوتاه را می بینی:13417d12"
   ],
   "recent_emoji_sets": [],
   "recent_templates": [
@@ -513,23 +554,69 @@
     "question_first",
     "three_lines",
     "story_first",
-    "myth_vs_truth"
+    "myth_vs_truth",
+    "ranking",
+    "tarot_card",
+    "listicle",
+    "fact_hot_take",
+    "poll_prompt"
   ],
   "entity_cooldowns": {
     "klein moretti": "2026-12-16",
     "نظرسنجی هفته": "2026-12-16",
     "زاهد (hermit)": "2026-12-16",
     "آلگر ویلسون": "2026-12-16",
-    "شیطان‌مؤنث (demoness)": "2026-12-16"
+    "شیطان‌مؤنث (demoness)": "2026-12-16",
+    "leider ist lord of the mysteries derzeit bei keinem der auf moviepilot gelisteten anbieter verfügbar.": "2026-12-17",
+    "کلاین مورتی": "2026-12-17",
+    "لئونارد میچل": "2026-12-17",
+    "چرخ بخت (wheel of fortune)": "2026-12-17",
+    "خطا (error)": "2026-12-17"
   },
   "angle_usage": {
     "news-07": "2026-12-16",
     "poll-02": "2026-12-16",
     "quiz-05": "2026-12-16",
     "character-11": "2026-12-16",
-    "pathway-05": "2026-12-16"
+    "pathway-05": "2026-12-16",
+    "news-03": "2026-12-17",
+    "trivia-07": "2026-12-17",
+    "character-05": "2026-12-17",
+    "pathway-11": "2026-12-17",
+    "quiz-01": "2026-12-17"
   },
-  "proposed_angles": [],
+  "proposed_angles": [
+    {
+      "type": "news",
+      "text": "بررسی ابعاد پنهان یک خبر جدید درباره اقتباس لرد آو د میستریز که هنوز هیچ‌کس جواب روشنی برایش ندارد",
+      "proposed_at": "2026-12-17T06:06:52+00:00"
+    },
+    {
+      "type": "discussion",
+      "text": "چرا باور غلطِ رایج میان تازه‌کارهای رمان درباره قوانین جهان‌های فرعی انقدر خطرناک است؟",
+      "proposed_at": "2026-12-17T06:06:52+00:00"
+    },
+    {
+      "type": "lore_character",
+      "text": "کالبدشکافی تنهاییِ عمیق لئونارد میچل و پنهان‌کاری‌هایی که او را بیشتر از هر کسی در کلیسای شب منزوی کرده است",
+      "proposed_at": "2026-12-17T06:06:52+00:00"
+    },
+    {
+      "type": "lore_pathway",
+      "text": "مقایسه سه ویژگی مرموز و غیرقابل‌پیش‌بینی مسیر چرخ بخت (Wheel of Fortune) که آن را از سایر مسیرهای رده بالا متمایز می‌کند",
+      "proposed_at": "2026-12-17T06:06:52+00:00"
+    },
+    {
+      "type": "quiz",
+      "text": "کوییز سریع از جزئیات فراموش‌شده‌ی جلدهای اول؛ آیا شما هم این نشانه حیاتی را گم کردید؟",
+      "proposed_at": "2026-12-17T06:06:52+00:00"
+    },
+    {
+      "type": "trivia",
+      "text": "رازهای پشت پرده‌ی انتخاب نام‌ها و عناوین در میان فرشتگان و ایزدانِ دودمان تاریکی",
+      "proposed_at": "2026-12-17T06:06:52+00:00"
+    }
+  ],
   "published_history": [
     {
       "id": "2026-12-16-news-57b90f86",
@@ -652,6 +739,46 @@
       "before": 6,
       "after": 5,
       "pre_filter_drops": {}
+    },
+    "2026-12-17": {
+      "applied": true,
+      "skipped": "",
+      "provider": "gemini:gemini-3.5-flash-lite",
+      "drops": [
+        {
+          "id": "2026-12-17-trivia-sequences-c70a",
+          "reason": "تکرار کلی‌گویی پایه‌ای سکانس‌ها که به دفعات در پست‌های قبلی بررسی شده و متن ضعیفی دارد."
+        }
+      ],
+      "dropped": [
+        {
+          "id": "2026-12-17-trivia-sequences-c70a",
+          "reason": "تکرار کلی‌گویی پایه‌ای سکانس‌ها که به دفعات در پست‌های قبلی بررسی شده و متن ضعیفی دارد."
+        }
+      ],
+      "order": [
+        "2026-12-17-news-887edb80",
+        "2026-12-17-trivia-gray_fog-4538",
+        "2026-12-17-top5-leonard-0652",
+        "2026-12-17-if_liked-wheel_of_fortune-64f2",
+        "2026-12-17-quiz-amon_pathway-fbad"
+      ],
+      "flags": [
+        {
+          "id": "2026-12-17-news-887edb80",
+          "flags": [
+            "robotic"
+          ],
+          "reason": "بخش مربوط به رده‌بندی سلیقه‌ای دردسرهای انتظار مصنوعی به نظر می‌رسد و نیاز به بازنویسی روون‌تر دارد."
+        }
+      ],
+      "notes": [
+        "پست مربوط به سکانس‌ها به دلیل اطلاعات تکراری حذف شد.",
+        "چیدمان طوری تنظیم شد که اخبار، تریویا، تاپ‌پنج، اگر دوست داشتی و کوئیز به نوبت و با تنوع بالا قرار گیرند."
+      ],
+      "before": 6,
+      "after": 5,
+      "pre_filter_drops": {}
     }
   },
   "variety_log": {
@@ -682,71 +809,98 @@
         "long": 1
       },
       "adjacency_conflicts": 0
-    }
-  },
-  "content_plan": {
-    "date": "2026-12-16",
-    "theme": "هوای مه‌گرفته تینگن و بوی چای داغ",
-    "focus_kinds": [
-      "poll",
-      "mini_discussion",
-      "lore_pathway"
-    ],
-    "mix": {
-      "news": 1,
-      "discussion": 1,
-      "mini_discussion": 1,
-      "meme_art": 1,
-      "lore_pathway": 1,
-      "poll": 1
     },
-    "slot_notes": {
-      "morning": "شروع آرام روز با یک خبر کوتاه و حال‌وهوای سبک مه‌آلود",
-      "evening": "نظرسنجی و گپ صمیمانه درباره انتخاب‌های سخت مسیرها",
-      "night": "ورود به تاریکی و بررسی یک مسیر لور عمیق و خلوت باشگاه تاروت"
-    },
-    "reasoning": "ترکیبی آرام از مطالب سبک صبحگاهی و بررسی عمیق لور در تاریکی شب، بدون تکرار موارد ۷ روز گذشته.",
-    "avoid": [
-      "lore_pathway:fool",
-      "lore_pathway:door",
-      "lore_pathway:error",
-      "lore_character:klein",
-      "lore_character:amon",
-      "lore_character:gehrman"
-    ],
-    "target": 6,
-    "created_at": "2026-12-16T08:08:34+00:00",
-    "variety": {
+    "2026-12-17": {
       "score": 100.0,
       "total": 5,
       "types": {
         "news": 1,
-        "poll": 1,
-        "quiz": 1,
+        "trivia": 1,
         "top5": 1,
-        "if_liked": 1
+        "if_liked": 1,
+        "quiz": 1
       },
       "type_distribution": {
         "news": 20.0,
-        "poll": 20.0,
-        "quiz": 20.0,
+        "trivia": 20.0,
         "top5": 20.0,
-        "if_liked": 20.0
+        "if_liked": 20.0,
+        "quiz": 20.0
       },
       "repeated_entities": {},
       "repeated_entities_week": {},
       "wiki_share": 0.0,
       "wiki_ratio_limit": 20.0,
       "lengths": {
-        "medium": 2,
-        "short": 2,
-        "long": 1
+        "medium": 3,
+        "short": 2
+      },
+      "adjacency_conflicts": 0
+    }
+  },
+  "content_plan": {
+    "date": "2026-12-17",
+    "theme": "هوای مه گرفته تینگن و کارت‌های باشگاه تاروت",
+    "focus_kinds": [
+      "discussion",
+      "mini_discussion",
+      "poll"
+    ],
+    "mix": {
+      "news": 1,
+      "discussion": 1,
+      "mini_discussion": 1,
+      "meme_art": 1,
+      "poll": 1,
+      "trivia": 1
+    },
+    "slot_notes": {
+      "morning": "شروع آرام با یک خبر و یک نکته سبک در مه صبحگاهی تینگن",
+      "evening": "نظرسنجی و بحث کوتاه برای گرم کردن باشگاه تاروت",
+      "night": "بررسی عمیق‌تر و تریویا با چاشنی طنز ملایم بدشانسی کلاین"
+    },
+    "reasoning": "امروز با توجه به تنوع پست‌ها و پرهیز از تکرار مسیرها، روی بحث‌های سبک‌تر و تعامل تمرکز می‌کنیم تا فضا گرم بماند.",
+    "avoid": [
+      "lore_pathway:fool",
+      "lore_character:klein",
+      "lore_character:amon",
+      "lore_pathway:visionary",
+      "lore_pathway:door",
+      "lore_character:audrey",
+      "lore_character:leonard"
+    ],
+    "target": 6,
+    "created_at": "2026-12-17T06:06:08+00:00",
+    "variety": {
+      "score": 100.0,
+      "total": 5,
+      "types": {
+        "news": 1,
+        "trivia": 1,
+        "top5": 1,
+        "if_liked": 1,
+        "quiz": 1
+      },
+      "type_distribution": {
+        "news": 20.0,
+        "trivia": 20.0,
+        "top5": 20.0,
+        "if_liked": 20.0,
+        "quiz": 20.0
+      },
+      "repeated_entities": {},
+      "repeated_entities_week": {},
+      "wiki_share": 0.0,
+      "wiki_ratio_limit": 20.0,
+      "lengths": {
+        "medium": 3,
+        "short": 2
       },
       "adjacency_conflicts": 0
     },
     "image_sources": {
-      "none": 4,
-      "needs_image": 1
+      "needs_image": 2,
+      "none": 3
     }
   },
   "feedback": {
@@ -768,7 +922,9 @@
     "16": "2026-12-16-lore_pathway-chained-2f55",
     "17": "2026-12-16-lore_pathway-darkness-9587",
     "18": "2026-12-16-news-10e1f2ac",
-    "22": "2026-12-16-if_liked-demoness-f751"
+    "22": "2026-12-16-if_liked-demoness-f751",
+    "28": "2026-12-17-news-887edb80",
+    "29": "2026-12-17-if_liked-wheel_of_fortune-64f2"
   },
   "approvals": {},
   "channel_username": "LordOfMysteriesHub",
@@ -822,6 +978,11 @@
       "fetched_at": "2026-12-16T08:09:11+00:00",
       "text": "",
       "image_url": null
+    },
+    "Wheel of Fortune": {
+      "fetched_at": "2026-12-17T06:06:53+00:00",
+      "text": "",
+      "image_url": null
     }
   },
   "history": [],
@@ -851,6 +1012,20 @@
         "gemini": 1
       },
       "report": {
+        "gemini": 1
+      }
+    },
+    "2026-12-17": {
+      "planning": {
+        "gemini": 2
+      },
+      "writing": {
+        "gemini": 2
+      },
+      "qc": {
+        "gemini": 2
+      },
+      "editor": {
         "gemini": 1
       }
     }
