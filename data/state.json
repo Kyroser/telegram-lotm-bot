@@ -382,9 +382,9 @@
     "updated_at": null
   },
   "last_collect": "2026-12-17T06:06:02+00:00",
-  "last_publish": "2026-12-17T18:02:05+00:00",
+  "last_publish": "2026-12-17T18:15:18+00:00",
   "stats": {
-    "published": 23,
+    "published": 24,
     "llm_calls": 52,
     "skipped": 4,
     "collected": 77,
@@ -745,6 +745,22 @@
       "title": "اگر چرخ بخت (Wheel of Fortune) را دوست داشتی: سه چیزی که چرخ بخت (Wheel of Fortune)…",
       "text": "اگر چرخ بخت (Wheel of Fortune) را دوست داشتی: سه چیزی که چرخ بخت (Wheel of Fortune)…\nیک واقعیت: مسیر چرخ بخت با «هیولا» آغاز می‌شود؛ مسیری از شانس، تقدیر، احتمالات و پیچیدگی‌های سرنوشت.\nنظر من: سه چیزی که چرخ بخت (Wheel of Fortune) را از بقیه‌ی مسیرها عجیب‌تر می‌کند",
       "published_at": "2026-12-17T18:02:05+00:00"
+    },
+    {
+      "id": "2026-12-17-quiz-amon_pathway-fbad",
+      "day": "2026-12-17",
+      "kind": "quiz",
+      "source": "local",
+      "entity": "خطا (Error)",
+      "angle_id": "quiz-01",
+      "template": "poll_prompt",
+      "length_class": "short",
+      "opening_sig": "statement:کوییز سریع جزئیاتی که:ad6faaf9",
+      "closing_sig": "statement:کوتاه را می بینی:13417d12",
+      "emoji_set": "",
+      "title": "کوییز سریع: جزئیاتی که فقط خواننده‌های دقیق یادشان است",
+      "text": "کوییز سریع: جزئیاتی که فقط خواننده‌های دقیق یادشان است\nکوییز سریع: جزئیاتی که فقط خواننده‌های دقیق یادشان است\nجواب را با حدس اولت انتخاب کن؛ بعد از رأی‌گیری توضیح کوتاه را می‌بینی.",
+      "published_at": "2026-12-17T18:15:18+00:00"
     }
   ],
   "editor_log": {
