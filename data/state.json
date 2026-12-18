@@ -25,7 +25,9 @@
     "news:bing:f19b6b8914": "2026-12-16T08:08:25+00:00",
     "url:f19b6b8914": "2026-12-16T08:08:25+00:00",
     "news:bing:26a1033a9c": "2026-12-17T06:06:02+00:00",
-    "url:26a1033a9c": "2026-12-17T06:06:02+00:00"
+    "url:26a1033a9c": "2026-12-17T06:06:02+00:00",
+    "news:google:7bbaaeb964": "2026-12-18T05:37:01+00:00",
+    "url:7bbaaeb964": "2026-12-18T05:37:01+00:00"
   },
   "used_topics": {
     "lore_pathway:mother": "2026-12-15",
@@ -37,13 +39,13 @@
     "quiz:audrey_pathway": "2026-12-15",
     "lore_pathway:hanged_man": "2026-12-15",
     "lore_pathway:justiciar": "2026-12-15",
-    "lore_character:melissa": "2026-12-15",
+    "lore_character:melissa": "2026-12-18",
     "lore_character:cattleya": "2026-12-15",
     "trivia:tarot_club": "2026-12-15",
     "trivia:author": "2026-12-15",
     "quiz:loen_capital": "2026-12-15",
     "lore_pathway:sun": "2026-12-15",
-    "lore_character:emlyn": "2026-12-15",
+    "lore_character:emlyn": "2026-12-18",
     "trivia:lose_control": "2026-12-15",
     "quiz:coi_hero": "2026-12-15",
     "lore_pathway:black_emperor": "2026-12-15",
@@ -52,7 +54,7 @@
     "quiz:emlyn_species": "2026-12-15",
     "lore_pathway:paragon": "2026-12-15",
     "lore_character:dunn": "2026-12-15",
-    "trivia:sequences": "2026-12-17",
+    "trivia:sequences": "2026-12-18",
     "quiz:sun_sequence": "2026-12-15",
     "lore_pathway:visionary": "2026-12-15",
     "lore_pathway:hermit": "2026-12-15",
@@ -80,7 +82,9 @@
     "quiz:cattleya_name": "2026-12-16",
     "lore_pathway:demoness": "2026-12-16",
     "quiz:amon_pathway": "2026-12-17",
-    "lore_pathway:wheel_of_fortune": "2026-12-17"
+    "lore_pathway:wheel_of_fortune": "2026-12-17",
+    "quiz:derrick_home": "2026-12-18",
+    "lore_pathway:tyrant": "2026-12-18"
   },
   "quota": {
     "2026-12-15": {
@@ -91,6 +95,9 @@
     },
     "2026-12-17": {
       "gemini": 8
+    },
+    "2026-12-18": {
+      "gemini": 5
     }
   },
   "llm_cache": {
@@ -332,6 +339,25 @@
         "provider": "gemini",
         "model": "gemini-3.5-flash-lite"
       }
+    },
+    "b9f4d08a2871e71613e7b6676a637b86": {
+      "created_at": "2026-12-18T05:37:14+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "result": {
+        "data": {
+          "hook_title": "انتشار تریلر فصل دوم لرد آو د میستریز",
+          "body": "خبرگزاری Anime Corner از انتشار تریلر فصل دوم لرد آو د میستریز با عنوان «مرد بی‌چهره» و پخش آن در ژانویه ۲۰۲۷ روی کرانچی‌رول خبر داده.\nکلاین مورتی قراره با چهره‌ای تازه برگرده؛ فقط امیدوارم این دفعه بدشانسی‌هاش کمتر توی دردسر بندازتش!",
+          "spoiler_level": "anime",
+          "spoiler_reason": "Covers season 2 announcement and early sequel arc title, safe for anime viewers.",
+          "hashtags": [
+            "#لرد_آو_د_میستریز",
+            "#LordOfTheMysteries"
+          ]
+        },
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite"
+      }
     }
   },
   "youtube_channels": [
@@ -381,14 +407,14 @@
     "terms": [],
     "updated_at": null
   },
-  "last_collect": "2026-12-17T06:06:02+00:00",
+  "last_collect": "2026-12-18T05:37:01+00:00",
   "last_publish": "2026-12-17T18:15:18+00:00",
   "stats": {
     "published": 24,
-    "llm_calls": 53,
+    "llm_calls": 58,
     "skipped": 4,
-    "collected": 77,
-    "qc_passed": 13,
+    "collected": 83,
+    "qc_passed": 14,
     "qc_rejected": 0
   },
   "failures": [
@@ -464,44 +490,38 @@
       "ok": true,
       "items": 0,
       "error": "",
-      "elapsed": 0.35,
-      "at": "2026-12-17T06:06:02+00:00"
-    },
-    {
-      "name": "youtube",
-      "ok": true,
-      "items": 0,
-      "error": "",
-      "elapsed": 0.95,
-      "at": "2026-12-17T06:06:02+00:00"
+      "elapsed": 0.36,
+      "at": "2026-12-18T05:37:01+00:00"
     },
     {
       "name": "fandom",
       "ok": true,
       "items": 5,
       "error": "",
-      "elapsed": 1.19,
-      "at": "2026-12-17T06:06:02+00:00"
+      "elapsed": 0.56,
+      "at": "2026-12-18T05:37:01+00:00"
+    },
+    {
+      "name": "youtube",
+      "ok": true,
+      "items": 0,
+      "error": "",
+      "elapsed": 1.11,
+      "at": "2026-12-18T05:37:01+00:00"
     },
     {
       "name": "news",
       "ok": true,
-      "items": 14,
+      "items": 17,
       "error": "",
-      "elapsed": 2.87,
-      "at": "2026-12-17T06:06:02+00:00"
+      "elapsed": 3.04,
+      "at": "2026-12-18T05:37:01+00:00"
     }
   ],
   "admin_offset": 917496214,
   "paused": false,
   "notes": [],
   "recent_openings": [
-    "نگاهی به درون شاهین‌های شب و دنیای تینگن",
-    "نگاهی به فورس وال، نویسنده‌ای که ناخواسته وارد دنیای بیدلیورها شد",
-    "نگاهی به مسیر تاریکی در لرد آو د میستریز",
-    "وضعیت پخش لرد آو د میستریز در پلتفرم‌های استریم",
-    "تریلر جدید فصل دوم دانگهوا لرد آو د میستریز منتشر شد",
-    "خبرگزاری‌ها از انتشار ادامه‌ی دانگهوا با عنوان «مرد بی‌چهره» در ژانویه ۲۰۲۷ روی کرانچی‌رول خبر داده‌اند و کلاین مورتی قرار است با چهره‌ای تازه برگردد. طبق این گزارش‌ها، داستان وارد منطقه‌ی هیجان‌انگیزی از چالش‌های بیدلیورها می‌شود.",
     "رأی بده: کدام گزینه برای یک شروع تازه جذاب‌تر است؟",
     "یک سؤال که جوابش را بعد از رأی‌گیری توضیح می‌دهیم",
     "مه روی خیابان‌های سنگ‌فرش‌شده نشسته و سکوت شهر انگار منتظر یک اتفاق کوچک است. در همین حال‌وهوا سراغ «آلگر ویلسون» می‌رویم: کارت تاروت امروز برای آلگر ویلسون: یک خوانش خیالی و بامزه",
@@ -510,10 +530,15 @@
     "یک کارت تاروت طرفدارانه برای امروز: کلاین مورتی. این فقط یک خوانش و شوخی طراحانه‌ی طرفدارانه است و پیش‌گویی رسمی نیست.",
     "یک فهرست کوتاه از نکته‌هایی که درباره‌ی «لئونارد میچل» برایم مهم‌اند:",
     "یک واقعیت: مسیر چرخ بخت با «هیولا» آغاز می‌شود؛ مسیری از شانس، تقدیر، احتمالات و پیچیدگی‌های سرنوشت.",
-    "کوییز سریع: جزئیاتی که فقط خواننده‌های دقیق یادشان است"
+    "کوییز سریع: جزئیاتی که فقط خواننده‌های دقیق یادشان است",
+    "چرا امیلین وایت را باید با ترس‌هایش شناخت، نه فقط با موفقیت‌هایش؟",
+    "یک فکر کوتاه: گاهی برای شناختن یک بخش از این داستان، کافی است یک جمله‌ی ساده را جدی بگیریم.",
+    "چرا این قانون کوچک شبیه یک شوخی است که نویسنده جدی گرفته؟",
+    "خبرگزاری Anime Corner از انتشار تریلر فصل دوم لرد آو د میستریز با عنوان «مرد بی‌چهره» و پخش آن در ژانویه ۲۰۲۷ روی کرانچی‌رول خبر داده.",
+    "کدوم گزینه درست است؟ یک سؤال سریع و یک توضیح کوتاه",
+    "(گفت‌وگوی طرفدارانه و ساختگی — نه نقل‌قول رسمی داستان)"
   ],
   "recent_closings": [
-    "راستش را بخواهید، انتظار طولانی برای این انیمه شبیه گم شدن طولانی در مه‌گرفته‌ترین کوچه‌های تینگن است. وقتی کلاین با آن همه‌ بدشانسی و فنجان چای نیمه‌خورده‌اش بخواهد هویت جدیدش را مدیریت کند، معلوم نیست چقدر دردسر تازه برای خودش می‌خرد.",
     "برداشت من: مسیر غول گرگ‌ومیش با «جنگجو» شروع می‌شود؛ مسیری از نبرد، قدرت بدنی، شجاعت و مقاومت در برابر آسیب.",
     "جواب را با حدس اولت انتخاب کن؛ بعد از رأی‌گیری توضیح کوتاه را می‌بینی.",
     "اگر جای آلگر ویلسون بودی، چه انتخابی می‌کردی؟",
@@ -522,10 +547,15 @@
     "به یاد بیاورید که مه خاکستری فضایی مرموز است که کلاین مورتی از همان روزهای اول با آن ارتباط دارد و بعدها به بخشی کلیدی از داستان تبدیل می‌شود. او هم مثل کسی که در مه‌ی تینگن قدم می‌زند، قدم‌به‌قدم جلو می‌رفت و تا مدت‌ها از خیلی از رازها بی‌",
     "جزئیات کوچک لئونارد میچل را باید آرام‌آرام کشف کرد، نه با عجله.",
     "نظر من: سه چیزی که چرخ بخت (Wheel of Fortune) را از بقیه‌ی مسیرها عجیب‌تر می‌کند",
-    "جواب را با حدس اولت انتخاب کن؛ بعد از رأی‌گیری توضیح کوتاه را می‌بینی."
+    "جواب را با حدس اولت انتخاب کن؛ بعد از رأی‌گیری توضیح کوتاه را می‌بینی.",
+    "این برداشت شخصی کانال است و می‌شود راحت با آن مخالفت کرد.",
+    "کدام جزئیات ستمگر (Tyrant) برایت تازه بود؟",
+    "برداشت من: در این جهان، سکانس ۹ پایین‌ترین و سکانس ۰ بالاترین جایگاه است.…",
+    "کلاین مورتی قراره با چهره‌ای تازه برگرده؛ فقط امیدوارم این دفعه بدشانسی‌هاش کمتر توی دردسر بندازتش!",
+    "جواب را با حدس اولت انتخاب کن؛ بعد از رأی‌گیری توضیح کوتاه را می‌بینی.",
+    "این برداشت شخصی کانال است و می‌شود راحت با آن مخالفت کرد."
   ],
   "recent_opening_sigs": [
-    "statement:خبرگزاری ها از انتشار:f9ec6ee4",
     "question:رأی بده کدام گزینه:d578f3ff",
     "number:یک سؤال که جوابش:1a4ae68f",
     "statement:مه روی خیابان های:34e57451",
@@ -534,10 +564,15 @@
     "number:یک کارت تاروت طرفدارانه:f3daea01",
     "number:یک فهرست کوتاه از:c26fce3b",
     "number:یک واقعیت مسیر چرخ:0f789c9f",
-    "statement:کوییز سریع جزئیاتی که:ad6faaf9"
+    "statement:کوییز سریع جزئیاتی که:ad6faaf9",
+    "question:چرا امیلین وایت را:46ce4cac",
+    "number:یک فکر کوتاه گاهی:3020df40",
+    "question:چرا این قانون کوچک:763c8fae",
+    "statement:خبرگزاری anime corner از:3472e542",
+    "question:کدوم گزینه درست است؟:74ece463",
+    "question:گفت وگوی طرفدارانه و:7c55a351"
   ],
   "recent_closing_sigs": [
-    "statement:برای خودش می خرد:e6915e7c",
     "statement:مقاومت در برابر آسیب:98070589",
     "statement:کوتاه را می بینی:13417d12",
     "question:چه انتخابی می کردی؟:c12d16c7",
@@ -546,11 +581,16 @@
     "statement:دیگر جای خود دارد:f30c0bb0",
     "statement:کرد، نه با عجله:2d43df60",
     "statement:عجیب تر می کند:227e21d5",
-    "statement:کوتاه را می بینی:13417d12"
+    "statement:کوتاه را می بینی:13417d12",
+    "statement:با آن مخالفت کرد:95a46f09",
+    "question:tyrant برایت تازه بود؟:93f014c0",
+    "statement:۰ بالاترین جایگاه است:814df034",
+    "statement:کمتر توی دردسر بندازتش:966a197a",
+    "statement:کوتاه را می بینی:13417d12",
+    "statement:با آن مخالفت کرد:95a46f09"
   ],
   "recent_emoji_sets": [],
   "recent_templates": [
-    "quote_paraphrase",
     "question_first",
     "three_lines",
     "story_first",
@@ -559,7 +599,13 @@
     "tarot_card",
     "listicle",
     "fact_hot_take",
-    "poll_prompt"
+    "poll_prompt",
+    "question_first",
+    "quote_paraphrase",
+    "question_first",
+    "quote_paraphrase",
+    "three_lines",
+    "dialogue"
   ],
   "entity_cooldowns": {
     "klein moretti": "2026-12-16",
@@ -571,7 +617,13 @@
     "کلاین مورتی": "2026-12-17",
     "لئونارد میچل": "2026-12-17",
     "چرخ بخت (wheel of fortune)": "2026-12-17",
-    "خطا (error)": "2026-12-17"
+    "خطا (error)": "2026-12-17",
+    "امیلین وایت": "2026-12-18",
+    "ستمگر (tyrant)": "2026-12-18",
+    "این نکته": "2026-12-18",
+    "lord of mysteries season 2: faceless arc reveals new trailer, january 2027 release on crunchyroll": "2026-12-18",
+    "دریک برگ": "2026-12-18",
+    "ملیسا مورتی": "2026-12-18"
   },
   "angle_usage": {
     "news-07": "2026-12-16",
@@ -583,7 +635,13 @@
     "trivia-07": "2026-12-17",
     "character-05": "2026-12-17",
     "pathway-11": "2026-12-17",
-    "quiz-01": "2026-12-17"
+    "quiz-01": "2026-12-17",
+    "character-12": "2026-12-18",
+    "pathway-02": "2026-12-18",
+    "trivia-12": "2026-12-18",
+    "news-06": "2026-12-18",
+    "quiz-07": "2026-12-18",
+    "character-07": "2026-12-18"
   },
   "proposed_angles": [
     {
@@ -615,6 +673,36 @@
       "type": "trivia",
       "text": "رازهای پشت پرده‌ی انتخاب نام‌ها و عناوین در میان فرشتگان و ایزدانِ دودمان تاریکی",
       "proposed_at": "2026-12-17T06:06:52+00:00"
+    },
+    {
+      "type": "lore_character",
+      "text": "بررسی مسیر پیشرفت {entity} از یک کاراکتر معمولی تا مهره‌ای حیاتی در بازی خدایان",
+      "proposed_at": "2026-12-18T05:37:35+00:00"
+    },
+    {
+      "type": "discussion",
+      "text": "چرا پنهان‌کاری‌های {entity} در این مقطع داستانی بیشتر از اینکه مفید باشد، خطرناک است؟",
+      "proposed_at": "2026-12-18T05:37:35+00:00"
+    },
+    {
+      "type": "lore_pathway",
+      "text": "نگاهی به قدرت‌های پنهان مسیر {entity} که خیلی از خواننده‌ها آن‌ها را دست‌کم می‌گیرند",
+      "proposed_at": "2026-12-18T05:37:35+00:00"
+    },
+    {
+      "type": "quiz",
+      "text": "کدوم رفتار {entity} تو این سناریو نشونه‌ی اشتباه محاسباتی‌اش بود؟",
+      "proposed_at": "2026-12-18T05:37:35+00:00"
+    },
+    {
+      "type": "trivia",
+      "text": "جزئیات مخفی از گذشته {entity} که فقط با دقت به چند دیالوگ فرعی کشف می‌شود",
+      "proposed_at": "2026-12-18T05:37:35+00:00"
+    },
+    {
+      "type": "mini_discussion",
+      "text": "اگر {entity} مجبور می‌شد بین فقر مطلق و خیانت به باورهاش یکی رو انتخاب کنه، کدوم رو ترجیح میداد؟",
+      "proposed_at": "2026-12-18T05:37:35+00:00"
     }
   ],
   "published_history": [
@@ -843,6 +931,37 @@
       "before": 6,
       "after": 5,
       "pre_filter_drops": {}
+    },
+    "2026-12-18": {
+      "applied": true,
+      "skipped": "",
+      "provider": "gemini:gemini-3.5-flash-lite",
+      "drops": [],
+      "dropped": [],
+      "order": [
+        "2026-12-18-news-64a693f6",
+        "2026-12-18-quiz-derrick_home-eb1a",
+        "2026-12-18-top5-emlyn-1bf9",
+        "2026-12-18-trivia-sequences-1c34",
+        "2026-12-18-if_liked-tyrant-b67a",
+        "2026-12-18-versus-melissa-13fc"
+      ],
+      "flags": [
+        {
+          "id": "2026-12-18-trivia-sequences-1c34",
+          "flags": [
+            "weak_hook"
+          ],
+          "reason": "عنوان و خط اول تکرار دقیق یکدیگر هستند و قلاب کمی ضعیف است."
+        }
+      ],
+      "notes": [
+        "پست خبری انیمه بهترین انتخاب برای شروع روز است.",
+        "تنوع خوبی بین تریویا، کوئیز، تاپ‌پنج و مقایسه برقرار شده است."
+      ],
+      "before": 6,
+      "after": 6,
+      "pre_filter_drops": {}
     }
   },
   "variety_log": {
@@ -900,12 +1019,44 @@
         "short": 2
       },
       "adjacency_conflicts": 0
+    },
+    "2026-12-18": {
+      "score": 95.0,
+      "total": 6,
+      "types": {
+        "top5": 1,
+        "if_liked": 1,
+        "trivia": 1,
+        "news": 1,
+        "quiz": 1,
+        "versus": 1
+      },
+      "type_distribution": {
+        "top5": 16.7,
+        "if_liked": 16.7,
+        "trivia": 16.7,
+        "news": 16.7,
+        "quiz": 16.7,
+        "versus": 16.7
+      },
+      "repeated_entities": {},
+      "repeated_entities_week": {},
+      "wiki_share": 0.0,
+      "wiki_ratio_limit": 20.0,
+      "lengths": {
+        "medium": 3,
+        "short": 3
+      },
+      "adjacency_conflicts": 0
     }
   },
   "content_plan": {
-    "date": "2026-12-17",
-    "theme": "هوای مه گرفته تینگن و کارت‌های باشگاه تاروت",
+    "date": "2026-12-18",
+    "theme": "هوای مه‌گرفته و خاطرات تینگن در روزمرگی‌های کلاین",
     "focus_kinds": [
+      "news",
+      "lore_pathway",
+      "lore_character",
       "discussion",
       "mini_discussion",
       "poll"
@@ -914,43 +1065,44 @@
       "news": 1,
       "discussion": 1,
       "mini_discussion": 1,
-      "meme_art": 1,
-      "poll": 1,
-      "trivia": 1
+      "lore_pathway": 1,
+      "lore_character": 1,
+      "poll": 1
     },
     "slot_notes": {
-      "morning": "شروع آرام با یک خبر و یک نکته سبک در مه صبحگاهی تینگن",
-      "evening": "نظرسنجی و بحث کوتاه برای گرم کردن باشگاه تاروت",
-      "night": "بررسی عمیق‌تر و تریویا با چاشنی طنز ملایم بدشانسی کلاین"
+      "morning": "شروع آرام با یک خبر و حال‌وهوای سبک صبحگاهی در مه.",
+      "evening": "نظرسنجی درباره انتخاب مسیر یا تصمیم تاروت در عصر.",
+      "night": "لور عمیق مسیر و شخصیت در سکوت شب و مه‌گرفتگی."
     },
-    "reasoning": "امروز با توجه به تنوع پست‌ها و پرهیز از تکرار مسیرها، روی بحث‌های سبک‌تر و تعامل تمرکز می‌کنیم تا فضا گرم بماند.",
+    "reasoning": "ترکیبی از محتوای سبک در صبح، نظرسنجی عصرگاهی و لور عمیق شبانه با رعایت کامل محدودیت‌های تکرار هفته‌ی گذشته.",
     "avoid": [
       "lore_pathway:fool",
       "lore_character:klein",
-      "lore_character:amon",
-      "lore_pathway:visionary",
-      "lore_pathway:door",
-      "lore_character:audrey",
-      "lore_character:leonard"
+      "trivia:acting_method",
+      "trivia:tarot_club",
+      "lore_pathway:mother",
+      "lore_pathway:red_priest"
     ],
     "target": 6,
-    "created_at": "2026-12-17T06:06:08+00:00",
+    "created_at": "2026-12-18T05:37:12+00:00",
     "variety": {
-      "score": 100.0,
-      "total": 5,
+      "score": 95.0,
+      "total": 6,
       "types": {
-        "news": 1,
-        "trivia": 1,
         "top5": 1,
         "if_liked": 1,
-        "quiz": 1
+        "trivia": 1,
+        "news": 1,
+        "quiz": 1,
+        "versus": 1
       },
       "type_distribution": {
-        "news": 20.0,
-        "trivia": 20.0,
-        "top5": 20.0,
-        "if_liked": 20.0,
-        "quiz": 20.0
+        "top5": 16.7,
+        "if_liked": 16.7,
+        "trivia": 16.7,
+        "news": 16.7,
+        "quiz": 16.7,
+        "versus": 16.7
       },
       "repeated_entities": {},
       "repeated_entities_week": {},
@@ -958,13 +1110,13 @@
       "wiki_ratio_limit": 20.0,
       "lengths": {
         "medium": 3,
-        "short": 2
+        "short": 3
       },
       "adjacency_conflicts": 0
     },
     "image_sources": {
-      "needs_image": 2,
-      "none": 3
+      "none": 4,
+      "needs_image": 2
     }
   },
   "feedback": {
@@ -988,7 +1140,9 @@
     "18": "2026-12-16-news-10e1f2ac",
     "22": "2026-12-16-if_liked-demoness-f751",
     "28": "2026-12-17-news-887edb80",
-    "29": "2026-12-17-if_liked-wheel_of_fortune-64f2"
+    "29": "2026-12-17-if_liked-wheel_of_fortune-64f2",
+    "31": "2026-12-18-if_liked-tyrant-b67a",
+    "32": "2026-12-18-versus-melissa-13fc"
   },
   "approvals": {},
   "channel_username": "LordOfMysteriesHub",
@@ -1047,17 +1201,32 @@
       "fetched_at": "2026-12-17T06:06:53+00:00",
       "text": "",
       "image_url": null
+    },
+    "Tyrant": {
+      "fetched_at": "2026-12-18T05:37:35+00:00",
+      "text": "",
+      "image_url": null
+    },
+    "این نکته": {
+      "fetched_at": "2026-12-18T05:37:35+00:00",
+      "text": "",
+      "image_url": null
+    },
+    "Melissa Moretti": {
+      "fetched_at": "2026-12-18T05:37:36+00:00",
+      "text": "Melissa Moretti is the youngest Moretti sibling and a civilian. She does not believe in the occult and is unaware of her brother Klein's activity as a Beyonder and Nighthawk, until she became a Mid-Sequence Beyonder. She loves her two brothers, both very much and tries hard to save money.\n\nAppearance\nHer face was thin and slightly pale, and her skin remained lustrous as it exuded the vibes of a young girl.\n\nIn the year 1352, her face no longer had that adolescent look on it. There was more meat to her face, making her no longer look so skinny. \n\nIn 1360 Trier, she was a woman with black hair and brown eyes, delicate features, and wearing dark pants and a skirt. \n\nAfter time skip at the last chapter of the Book 1, her hair tied up and she wore glasses. \n\nPersonality\nMelissa is frugal and highly rational. She is an aspiring mechanical engineer and is very self-conscious about the sacrifices her eldest brother Benson has made in order to support her studies. She frequently skips on small comforts like taking the bus or eating at restaurants in order to save the pocket change. This sometimes leads to friction with Klein, who is more inclined to spend freely and enjoy life as it comes. Klein must constantly convince her of the importance of keeping up appearances as they move upwards into middle-class society.\n\nShe is very observant.\n\nMelissa is a follower of the Goddess, like her siblings, but claims she doesn't believe in the supernatural. She is convinced that there is a logical and scientific explanation behind every phenomenon.\n\nHistory\nLord of Mysteries\nIn July 1348, fifteen-year-old Melissa passed the entrance examinations and fulfilled her dream of enrolling in the Steam and Machinery Department of Tingen Technical School. \n\nShe briefly became suspicious of Klein’s occupation after his unusual behavior at her friend Selena’s birthday party, where Klein was secretly forced to perform an impromptu exorcism. However, she eventually accepted his explanations.\n\nIn the Donghua adaptation, Melissa is attacked by a possessed Selena Wood, leading Klein to believe that the further she stays away from the supernatural, the better. \n\nKlein later invited Melissa and Benson to watch the play The Return of the Count at the theater, convincing her to attend by claiming that the most popular supporting actor portrayed a genius mechanic. In the Donghua adaptation, however, Melissa is the one who secretly purchases the tickets in an attempt to cheer up Klein, who is emotionally strained following the death of Old Neil. \n\nAfter Klein's death, the Church and the police department compensated the Moretti family with 6,000 pounds as a bereavement payment, allowing them to live a stable middle-class life. \n\nIn early 1350, Melissa moved to Backlund with Benson, who was preparing for his civil service examinations. She transferred to a local technical school and later enrolled at the Backlund University of Technology and Industry. Gifted in mechanics, she worked as an assistant in the workshop of Chancellor Portland Moment, from whom she later received the Savant potion. By 1352, she had advanced to become a Sequence 9 Beyonder. \n\nCircle of Inevitability\nAfter The Apocalypse, she appeared in Trier because she was sent to study at a research institute under the Church of the God of Steam and Machinery. She is now a competent Beyonder, fully digested her potion and finally learned of Klein's divine status. In Trier, her meeting with Franca Roland gave her a chance to travel to another planet or join Daoism. \n\nTrivia\n*She loves Mrs. Smyrin’s Bakery. \n\nNotes\nTranslations\nSite Navigation\nCategory:Book One Characters\nCategory:Book Two Characters\nCategory:Characters in Loen Kingdom\nCategory:Backlund\nCategory:Tingen City\nCategory:Book One Low Sequence\nCategory:Book Two Mid Sequence\nCategory:Melissa Moretti\nCategory:Moretti Family\nzh:梅丽莎·莫雷蒂",
+      "image_url": null
     }
   },
   "history": [],
   "trending_today": [
     {
       "topic": "Lord of the Mysteries",
-      "score": 4.4,
-      "mentions": 4,
+      "score": 6.3,
+      "mentions": 5,
       "reddit_mentions": 0,
       "reddit_velocity": 0.0,
-      "news_mentions": 4,
+      "news_mentions": 5,
       "youtube_uploads": 0
     }
   ],
@@ -1093,6 +1262,20 @@
         "gemini": 1
       },
       "report": {
+        "gemini": 1
+      }
+    },
+    "2026-12-18": {
+      "planning": {
+        "gemini": 2
+      },
+      "writing": {
+        "gemini": 1
+      },
+      "qc": {
+        "gemini": 1
+      },
+      "editor": {
         "gemini": 1
       }
     }
