@@ -35,7 +35,7 @@
     "lore_character:leonard": "2026-12-17",
     "lore_character:audrey": "2026-12-15",
     "trivia:acting_method": "2026-12-15",
-    "trivia:potion": "2026-12-15",
+    "trivia:potion": "2026-12-19",
     "quiz:audrey_pathway": "2026-12-15",
     "lore_pathway:hanged_man": "2026-12-15",
     "lore_pathway:justiciar": "2026-12-15",
@@ -65,11 +65,11 @@
     "trivia:tingen": "2026-12-15",
     "quiz:klein_city": "2026-12-15",
     "lore_pathway:death": "2026-12-15",
-    "lore_character:amon": "2026-12-15",
+    "lore_character:amon": "2026-12-19",
     "trivia:glossary": "2026-12-15",
     "quiz:acting_method_quiz": "2026-12-15",
     "lore_pathway:white_tower": "2026-12-15",
-    "lore_character:lumian": "2026-12-15",
+    "lore_character:lumian": "2026-12-19",
     "trivia:gray_fog": "2026-12-17",
     "lore_pathway:chained": "2026-12-16",
     "lore_pathway:darkness": "2026-12-16",
@@ -84,12 +84,11 @@
     "quiz:amon_pathway": "2026-12-17",
     "lore_pathway:wheel_of_fortune": "2026-12-17",
     "quiz:derrick_home": "2026-12-18",
-    "lore_pathway:tyrant": "2026-12-18"
+    "lore_pathway:tyrant": "2026-12-18",
+    "lore_pathway:door": "2026-12-19",
+    "lore_pathway:abyss": "2026-12-19"
   },
   "quota": {
-    "2026-12-15": {
-      "gemini": 18
-    },
     "2026-12-16": {
       "gemini": 27
     },
@@ -98,6 +97,9 @@
     },
     "2026-12-18": {
       "gemini": 6
+    },
+    "2026-12-19": {
+      "gemini": 5
     }
   },
   "llm_cache": {
@@ -358,6 +360,24 @@
         "provider": "gemini",
         "model": "gemini-3.5-flash-lite"
       }
+    },
+    "ec7f5fd8cf6043d1f2e8d84388a69628": {
+      "created_at": "2026-12-19T05:27:39+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "result": {
+        "data": {
+          "hook_title": "یک ویدیو از یوتیوب درباره فصل‌های اولیه و نگاهی تازه",
+          "body": "خبر رسید که تو یوتیوب یک ویدیو تازه درباره بخش‌های اولیه داستان و دنیای لرد آو د میستریز منتشر شده؛ یه بررسی به زبان هندی که روی اتفاقات و جزئیات بیدلیور تمرکز کرده.\n\nحالا این وسط اجازه بده یک نامه کوتاه و خیالی به سبک طرفدارانه بنویسم، چیزی که هیچ‌وقت قرار نیست جایی ثبت بشه:\n\n«کلاین عزیز،\nامروز که به این ویدیوها و تحلیل‌های دور و بر نگاه می‌کردم، یاد روزهایی افتادم که توی اون اتاق اجاره‌ای با اون چراغ گازی کم‌نور نشسته بودی و داشتی به پوتین و سکانس‌ها فکر می‌کردی. راستش، آدم گاهی دلش می‌خواد بیاد تو اون مه تینگن و بگه: مرد حسابی، کمی احتیاط کن! شانس تو که معلومه چه وضعی داره، حداقل بذار یکم نفس بکشیم. ولی خب، اگر تو نبودی، کی می‌خواست باشگاه تاروت رو با اون صندلی‌های بلند و مرموز راه بندازه و به این دنیای تاریک رنگ ببوزه؟ فقط امیدوارم هر جا که هستی، این بار بدشانسی‌هات کمتر دست به کارت بشن.\nیار قدیمی‌ات در مه خاکستری»\n\nاین فقط یک دل‌نوشته و نامه‌ی خیالی طرفدارانه است و ربطی به خط اصلی داستان نداره. به نظرم انتشار این ویدیوها نشون میده که چقدر هنوز ابعاد مختلف این دنیا جای بحث داره. خوبه که هر کس از زاویه خودش به این ماجراها نگاه می‌کنه.",
+          "spoiler_level": "anime",
+          "spoiler_reason": "Discusses early chapters and general Beyonder concepts safe for anime viewers.",
+          "hashtags": [
+            "#لرد_آو_د_میستریز"
+          ]
+        },
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite"
+      }
     }
   },
   "youtube_channels": [
@@ -407,14 +427,14 @@
     "terms": [],
     "updated_at": null
   },
-  "last_collect": "2026-12-18T05:37:01+00:00",
+  "last_collect": "2026-12-19T05:27:25+00:00",
   "last_publish": "2026-12-18T20:24:46+00:00",
   "stats": {
     "published": 30,
-    "llm_calls": 59,
+    "llm_calls": 64,
     "skipped": 4,
-    "collected": 83,
-    "qc_passed": 14,
+    "collected": 88,
+    "qc_passed": 15,
     "qc_rejected": 0
   },
   "failures": [
@@ -490,43 +510,38 @@
       "ok": true,
       "items": 0,
       "error": "",
-      "elapsed": 0.36,
-      "at": "2026-12-18T05:37:01+00:00"
-    },
-    {
-      "name": "fandom",
-      "ok": true,
-      "items": 5,
-      "error": "",
-      "elapsed": 0.56,
-      "at": "2026-12-18T05:37:01+00:00"
+      "elapsed": 0.2,
+      "at": "2026-12-19T05:27:25+00:00"
     },
     {
       "name": "youtube",
       "ok": true,
       "items": 0,
       "error": "",
-      "elapsed": 1.11,
-      "at": "2026-12-18T05:37:01+00:00"
+      "elapsed": 0.52,
+      "at": "2026-12-19T05:27:25+00:00"
+    },
+    {
+      "name": "fandom",
+      "ok": true,
+      "items": 5,
+      "error": "",
+      "elapsed": 0.67,
+      "at": "2026-12-19T05:27:25+00:00"
     },
     {
       "name": "news",
       "ok": true,
-      "items": 17,
+      "items": 16,
       "error": "",
-      "elapsed": 3.04,
-      "at": "2026-12-18T05:37:01+00:00"
+      "elapsed": 3.08,
+      "at": "2026-12-19T05:27:25+00:00"
     }
   ],
   "admin_offset": 917496216,
   "paused": false,
   "notes": [],
   "recent_openings": [
-    "رأی بده: کدام گزینه برای یک شروع تازه جذاب‌تر است؟",
-    "یک سؤال که جوابش را بعد از رأی‌گیری توضیح می‌دهیم",
-    "مه روی خیابان‌های سنگ‌فرش‌شده نشسته و سکوت شهر انگار منتظر یک اتفاق کوچک است. در همین حال‌وهوا سراغ «آلگر ویلسون» می‌رویم: کارت تاروت امروز برای آلگر ویلسون: یک خوانش خیالی و بامزه",
-    "افسانه‌ی رایج: خیلی‌ها فکر می‌کنند «شیطان‌مؤنث (Demoness)» را می‌شود با یک برچسب کوتاه شناخت.",
-    "طبق گزارش‌های تازه‌ی منابع سینمایی، سریال لرد آو د میستریز فعلاً روی پلتفرم‌های استریم این منبع در دسترس نیست و خبری از پخش آن نیست.",
     "یک کارت تاروت طرفدارانه برای امروز: کلاین مورتی. این فقط یک خوانش و شوخی طراحانه‌ی طرفدارانه است و پیش‌گویی رسمی نیست.",
     "یک فهرست کوتاه از نکته‌هایی که درباره‌ی «لئونارد میچل» برایم مهم‌اند:",
     "یک واقعیت: مسیر چرخ بخت با «هیولا» آغاز می‌شود؛ مسیری از شانس، تقدیر، احتمالات و پیچیدگی‌های سرنوشت.",
@@ -536,14 +551,14 @@
     "چرا این قانون کوچک شبیه یک شوخی است که نویسنده جدی گرفته؟",
     "خبرگزاری Anime Corner از انتشار تریلر فصل دوم لرد آو د میستریز با عنوان «مرد بی‌چهره» و پخش آن در ژانویه ۲۰۲۷ روی کرانچی‌رول خبر داده.",
     "کدوم گزینه درست است؟ یک سؤال سریع و یک توضیح کوتاه",
-    "(گفت‌وگوی طرفدارانه و ساختگی — نه نقل‌قول رسمی داستان)"
+    "(گفت‌وگوی طرفدارانه و ساختگی — نه نقل‌قول رسمی داستان)",
+    "افسانه‌ی رایج: خیلی‌ها فکر می‌کنند «آمون» را می‌شود با یک برچسب کوتاه شناخت.",
+    "یک رتبه‌بندی سلیقه‌ای و صادقانه درباره‌ی «در (Door)» (نه حکم رسمی داستان):",
+    "کدوم دو شخصیت بیشترین شباهت پنهان را به لومیان لی دارن؟",
+    "(داستانک طرفدارانه — ساخته‌ی ذهن یک طرفدار، نه رویداد رسمی)",
+    "«مسیر ورطه با «مجرم» شروع می‌شود؛ مسیری تاریک از گناه، فساد، خشونت و قدرت‌های شیطانی.»"
   ],
   "recent_closings": [
-    "برداشت من: مسیر غول گرگ‌ومیش با «جنگجو» شروع می‌شود؛ مسیری از نبرد، قدرت بدنی، شجاعت و مقاومت در برابر آسیب.",
-    "جواب را با حدس اولت انتخاب کن؛ بعد از رأی‌گیری توضیح کوتاه را می‌بینی.",
-    "اگر جای آلگر ویلسون بودی، چه انتخابی می‌کردی؟",
-    "تو کدام برداشت را از شیطان‌مؤنث (Demoness) داری؟",
-    "البته این یک رتبه‌بندی کاملاً غیررسمی و صرفاً از روی بی‌حوصلگی است! راستش صبر کردن برای این دنیا طوری است که انگار کلاین با بدشانسی تمام، کلید پلتفرم را گم کرده و خودش هم نمی‌داند کجاست.",
     "به یاد بیاورید که مه خاکستری فضایی مرموز است که کلاین مورتی از همان روزهای اول با آن ارتباط دارد و بعدها به بخشی کلیدی از داستان تبدیل می‌شود. او هم مثل کسی که در مه‌ی تینگن قدم می‌زند، قدم‌به‌قدم جلو می‌رفت و تا مدت‌ها از خیلی از رازها بی‌",
     "جزئیات کوچک لئونارد میچل را باید آرام‌آرام کشف کرد، نه با عجله.",
     "نظر من: سه چیزی که چرخ بخت (Wheel of Fortune) را از بقیه‌ی مسیرها عجیب‌تر می‌کند",
@@ -553,14 +568,14 @@
     "برداشت من: در این جهان، سکانس ۹ پایین‌ترین و سکانس ۰ بالاترین جایگاه است.…",
     "کلاین مورتی قراره با چهره‌ای تازه برگرده؛ فقط امیدوارم این دفعه بدشانسی‌هاش کمتر توی دردسر بندازتش!",
     "جواب را با حدس اولت انتخاب کن؛ بعد از رأی‌گیری توضیح کوتاه را می‌بینی.",
-    "این برداشت شخصی کانال است و می‌شود راحت با آن مخالفت کرد."
+    "این برداشت شخصی کانال است و می‌شود راحت با آن مخالفت کرد.",
+    "کدام جزئیات آمون برایت تازه بود؟",
+    "اگر جای در (Door) بودی، چه انتخابی می‌کردی؟",
+    "رأی‌ات را بزن یا دلیلت را کوتاه بنویس.",
+    "جزئیات کوچک این نکته را باید آرام‌آرام کشف کرد، نه با عجله.",
+    "و این دقیقاً همان جایی است که ورطه (Abyss) جذاب می‌شود."
   ],
   "recent_opening_sigs": [
-    "question:رأی بده کدام گزینه:d578f3ff",
-    "number:یک سؤال که جوابش:1a4ae68f",
-    "statement:مه روی خیابان های:34e57451",
-    "myth:افسانه ی رایج خیلی:ce034968",
-    "statement:طبق گزارش های تازه:71780ae9",
     "number:یک کارت تاروت طرفدارانه:f3daea01",
     "number:یک فهرست کوتاه از:c26fce3b",
     "number:یک واقعیت مسیر چرخ:0f789c9f",
@@ -570,14 +585,14 @@
     "question:چرا این قانون کوچک:763c8fae",
     "statement:خبرگزاری anime corner از:3472e542",
     "question:کدوم گزینه درست است؟:74ece463",
-    "question:گفت وگوی طرفدارانه و:7c55a351"
+    "question:گفت وگوی طرفدارانه و:7c55a351",
+    "myth:افسانه ی رایج خیلی:ce034968",
+    "number:یک رتبه بندی سلیقه:2caa7928",
+    "question:کدوم دو شخصیت بیشترین:86f9c177",
+    "statement:داستانک طرفدارانه ساخته ی:cbf64c07",
+    "statement:مسیر ورطه با مجرم:689a29c9"
   ],
   "recent_closing_sigs": [
-    "statement:مقاومت در برابر آسیب:98070589",
-    "statement:کوتاه را می بینی:13417d12",
-    "question:چه انتخابی می کردی؟:c12d16c7",
-    "question:شیطان مؤنث demoness داری؟:f34f064d",
-    "statement:هم نمی داند کجاست:4cc053e3",
     "statement:دیگر جای خود دارد:f30c0bb0",
     "statement:کرد، نه با عجله:2d43df60",
     "statement:عجیب تر می کند:227e21d5",
@@ -587,15 +602,15 @@
     "statement:۰ بالاترین جایگاه است:814df034",
     "statement:کمتر توی دردسر بندازتش:966a197a",
     "statement:کوتاه را می بینی:13417d12",
-    "statement:با آن مخالفت کرد:95a46f09"
+    "statement:با آن مخالفت کرد:95a46f09",
+    "question:آمون برایت تازه بود؟:c86187d7",
+    "question:چه انتخابی می کردی؟:99554357",
+    "statement:دلیلت را کوتاه بنویس:9daee65a",
+    "statement:کرد، نه با عجله:5f426f9c",
+    "statement:abyss جذاب می شود:36c0f0e1"
   ],
   "recent_emoji_sets": [],
   "recent_templates": [
-    "question_first",
-    "three_lines",
-    "story_first",
-    "myth_vs_truth",
-    "ranking",
     "tarot_card",
     "listicle",
     "fact_hot_take",
@@ -605,7 +620,12 @@
     "question_first",
     "quote_paraphrase",
     "three_lines",
-    "dialogue"
+    "dialogue",
+    "myth_vs_truth",
+    "ranking",
+    "poll_prompt",
+    "mini_story",
+    "quote_paraphrase"
   ],
   "entity_cooldowns": {
     "klein moretti": "2026-12-16",
@@ -620,10 +640,14 @@
     "خطا (error)": "2026-12-17",
     "امیلین وایت": "2026-12-18",
     "ستمگر (tyrant)": "2026-12-18",
-    "این نکته": "2026-12-18",
+    "این نکته": "2026-12-19",
     "lord of mysteries season 2: faceless arc reveals new trailer, january 2027 release on crunchyroll": "2026-12-18",
     "دریک برگ": "2026-12-18",
-    "ملیسا مورتی": "2026-12-18"
+    "ملیسا مورتی": "2026-12-18",
+    "آمون": "2026-12-19",
+    "در (door)": "2026-12-19",
+    "لومیان لی": "2026-12-19",
+    "ورطه (abyss)": "2026-12-19"
   },
   "angle_usage": {
     "news-07": "2026-12-16",
@@ -641,7 +665,12 @@
     "trivia-12": "2026-12-18",
     "news-06": "2026-12-18",
     "quiz-07": "2026-12-18",
-    "character-07": "2026-12-18"
+    "character-07": "2026-12-18",
+    "character-06": "2026-12-19",
+    "pathway-06": "2026-12-19",
+    "character-10": "2026-12-19",
+    "trivia-10": "2026-12-19",
+    "pathway-04": "2026-12-19"
   },
   "proposed_angles": [
     {
@@ -703,6 +732,36 @@
       "type": "mini_discussion",
       "text": "اگر {entity} مجبور می‌شد بین فقر مطلق و خیانت به باورهاش یکی رو انتخاب کنه، کدوم رو ترجیح میداد؟",
       "proposed_at": "2026-12-18T05:37:35+00:00"
+    },
+    {
+      "type": "lore_pathway",
+      "text": "بررسی تفاوت‌های ظریف و پنهان میان قدرت‌های مسیر بینش (Visionary) و دروازه (Door) که کمتر کسی به آن توجه کرده است",
+      "proposed_at": "2026-12-19T05:27:59+00:00"
+    },
+    {
+      "type": "lore_character",
+      "text": "تحلیل تکان‌دهنده‌ای از آخرین لبخند کلین مورتی قبل از خواب طولانی‌اش و معنایی که برای آینده تاروت کلاب داشت",
+      "proposed_at": "2026-12-19T05:27:59+00:00"
+    },
+    {
+      "type": "trivia",
+      "text": "کدام گندم‌زار یا شهر متروکه در انیمه یا رمان بیشترین شباهت را به اتفاقات اولیه سن لوئیس دارد؟",
+      "proposed_at": "2026-12-19T05:27:59+00:00"
+    },
+    {
+      "type": "discussion",
+      "text": "اگر فرشته مرگ (Death) قرار بود در دنیای مدرن امروز یک شرکت تجاری تاسیس کند، آن شرکت چه کاربری‌ای داشت؟",
+      "proposed_at": "2026-12-19T05:27:59+00:00"
+    },
+    {
+      "type": "mini_discussion",
+      "text": "چرا آدام در طول داستان همیشه از مانیپولیشن‌های روانی ظریف به جای درگیری مستقیم استفاده می‌کند؟",
+      "proposed_at": "2026-12-19T05:27:59+00:00"
+    },
+    {
+      "type": "quiz",
+      "text": "تست سریع از جزئیات فراموش‌شده‌ی آیین‌های مخفی در جلد سوم لرد آو د میستریز؛ آیا زنده می‌مانید؟",
+      "proposed_at": "2026-12-19T05:27:59+00:00"
     }
   ],
   "published_history": [
@@ -1058,6 +1117,46 @@
       "before": 6,
       "after": 6,
       "pre_filter_drops": {}
+    },
+    "2026-12-19": {
+      "applied": true,
+      "skipped": "",
+      "provider": "gemini:gemini-3.5-flash-lite",
+      "drops": [
+        {
+          "id": "2026-12-19-news-20c28f1d",
+          "reason": "off_angle and robotic: using an obscure Indian YouTube review to force a fictional fan letter feels artificial and lacks strong engagement value for the main…"
+        }
+      ],
+      "dropped": [
+        {
+          "id": "2026-12-19-news-20c28f1d",
+          "reason": "off_angle and robotic: using an obscure Indian YouTube review to force a fictional fan letter feels artificial and lacks strong engagement value for the main…"
+        }
+      ],
+      "order": [
+        "2026-12-19-top5-amon-6f33",
+        "2026-12-19-if_liked-door-e711",
+        "2026-12-19-versus-lumian-aefc",
+        "2026-12-19-trivia-potion-a584",
+        "2026-12-19-sequence_ladder-abyss-a3d1"
+      ],
+      "flags": [
+        {
+          "id": "2026-12-19-trivia-potion-a584",
+          "flags": [
+            "robotic"
+          ],
+          "reason": "the mini_story opening feels slightly generated with placeholders like 'این نکته'."
+        }
+      ],
+      "notes": [
+        "پست مربوط به ویدیو یوتیوب حذف شد چون زاویه دید آن رباتیک و نامرتبط با روند اصلی کانال بود.",
+        "ترتیب انتشار طوری تنظیم شد که تحلیل شخصیت آمون و مسیرهای قدرت به خوبی با نظرسنجی و مطالب سلیقه‌ای ترکیب شوند تا تنوع حفظ شود."
+      ],
+      "before": 6,
+      "after": 5,
+      "pre_filter_drops": {}
     }
   },
   "variety_log": {
@@ -1144,61 +1243,23 @@
         "short": 3
       },
       "adjacency_conflicts": 0
-    }
-  },
-  "content_plan": {
-    "date": "2026-12-18",
-    "theme": "هوای مه‌گرفته و خاطرات تینگن در روزمرگی‌های کلاین",
-    "focus_kinds": [
-      "news",
-      "lore_pathway",
-      "lore_character",
-      "discussion",
-      "mini_discussion",
-      "poll"
-    ],
-    "mix": {
-      "news": 1,
-      "discussion": 1,
-      "mini_discussion": 1,
-      "lore_pathway": 1,
-      "lore_character": 1,
-      "poll": 1
     },
-    "slot_notes": {
-      "morning": "شروع آرام با یک خبر و حال‌وهوای سبک صبحگاهی در مه.",
-      "evening": "نظرسنجی درباره انتخاب مسیر یا تصمیم تاروت در عصر.",
-      "night": "لور عمیق مسیر و شخصیت در سکوت شب و مه‌گرفتگی."
-    },
-    "reasoning": "ترکیبی از محتوای سبک در صبح، نظرسنجی عصرگاهی و لور عمیق شبانه با رعایت کامل محدودیت‌های تکرار هفته‌ی گذشته.",
-    "avoid": [
-      "lore_pathway:fool",
-      "lore_character:klein",
-      "trivia:acting_method",
-      "trivia:tarot_club",
-      "lore_pathway:mother",
-      "lore_pathway:red_priest"
-    ],
-    "target": 6,
-    "created_at": "2026-12-18T05:37:12+00:00",
-    "variety": {
-      "score": 95.0,
-      "total": 6,
+    "2026-12-19": {
+      "score": 100.0,
+      "total": 5,
       "types": {
         "top5": 1,
         "if_liked": 1,
+        "versus": 1,
         "trivia": 1,
-        "news": 1,
-        "quiz": 1,
-        "versus": 1
+        "sequence_ladder": 1
       },
       "type_distribution": {
-        "top5": 16.7,
-        "if_liked": 16.7,
-        "trivia": 16.7,
-        "news": 16.7,
-        "quiz": 16.7,
-        "versus": 16.7
+        "top5": 20.0,
+        "if_liked": 20.0,
+        "versus": 20.0,
+        "trivia": 20.0,
+        "sequence_ladder": 20.0
       },
       "repeated_entities": {},
       "repeated_entities_week": {},
@@ -1206,13 +1267,75 @@
       "wiki_ratio_limit": 20.0,
       "lengths": {
         "medium": 3,
-        "short": 3
+        "short": 2
+      },
+      "adjacency_conflicts": 0
+    }
+  },
+  "content_plan": {
+    "date": "2026-12-19",
+    "theme": "هوای مه گرفته تینگن و کارت‌های گمشده‌ی باشگاه تاروت",
+    "focus_kinds": [
+      "news",
+      "mini_discussion",
+      "meme_art",
+      "lore_pathway",
+      "lore_character",
+      "poll"
+    ],
+    "mix": {
+      "news": 1,
+      "mini_discussion": 1,
+      "meme_art": 1,
+      "lore_pathway": 1,
+      "lore_character": 1,
+      "poll": 1
+    },
+    "slot_notes": {
+      "morning": "شروع سبک روز با یک نگاه کوتاه و دوستانه به خبر یا دنیای مه",
+      "evening": "نظرسنجی تعاملی حول محور انتخاب‌های سخت باشگاه تاروت",
+      "night": "بررسی عمیق‌تر یک مسیر یا شخصیت پنهان در لور داستان در سکوت شب"
+    },
+    "reasoning": "امروز با حفظ تعادل پست‌ها و دوری از تکرار موارد هفته‌ی گذشته، روی طنز ملایم مه و فضای کارتی باشگاه تمرکز می‌کنیم.",
+    "avoid": [
+      "lore_pathway:fool",
+      "lore_character:klein",
+      "lore_character:amon",
+      "lore_character:leonard",
+      "lore_pathway:door"
+    ],
+    "target": 6,
+    "created_at": "2026-12-19T05:27:30+00:00",
+    "variety": {
+      "score": 100.0,
+      "total": 5,
+      "types": {
+        "top5": 1,
+        "if_liked": 1,
+        "versus": 1,
+        "trivia": 1,
+        "sequence_ladder": 1
+      },
+      "type_distribution": {
+        "top5": 20.0,
+        "if_liked": 20.0,
+        "versus": 20.0,
+        "trivia": 20.0,
+        "sequence_ladder": 20.0
+      },
+      "repeated_entities": {},
+      "repeated_entities_week": {},
+      "wiki_share": 0.0,
+      "wiki_ratio_limit": 20.0,
+      "lengths": {
+        "medium": 3,
+        "short": 2
       },
       "adjacency_conflicts": 0
     },
     "image_sources": {
-      "none": 4,
-      "needs_image": 2
+      "none": 2,
+      "needs_image": 3
     }
   },
   "feedback": {
@@ -1246,7 +1369,10 @@
     "28": "2026-12-17-news-887edb80",
     "29": "2026-12-17-if_liked-wheel_of_fortune-64f2",
     "31": "2026-12-18-if_liked-tyrant-b67a",
-    "32": "2026-12-18-versus-melissa-13fc"
+    "32": "2026-12-18-versus-melissa-13fc",
+    "34": "2026-12-19-if_liked-door-e711",
+    "35": "2026-12-19-versus-lumian-aefc",
+    "36": "2026-12-19-sequence_ladder-abyss-a3d1"
   },
   "approvals": {},
   "channel_username": "LordOfMysteriesHub",
@@ -1320,6 +1446,21 @@
       "fetched_at": "2026-12-18T05:37:36+00:00",
       "text": "Melissa Moretti is the youngest Moretti sibling and a civilian. She does not believe in the occult and is unaware of her brother Klein's activity as a Beyonder and Nighthawk, until she became a Mid-Sequence Beyonder. She loves her two brothers, both very much and tries hard to save money.\n\nAppearance\nHer face was thin and slightly pale, and her skin remained lustrous as it exuded the vibes of a young girl.\n\nIn the year 1352, her face no longer had that adolescent look on it. There was more meat to her face, making her no longer look so skinny. \n\nIn 1360 Trier, she was a woman with black hair and brown eyes, delicate features, and wearing dark pants and a skirt. \n\nAfter time skip at the last chapter of the Book 1, her hair tied up and she wore glasses. \n\nPersonality\nMelissa is frugal and highly rational. She is an aspiring mechanical engineer and is very self-conscious about the sacrifices her eldest brother Benson has made in order to support her studies. She frequently skips on small comforts like taking the bus or eating at restaurants in order to save the pocket change. This sometimes leads to friction with Klein, who is more inclined to spend freely and enjoy life as it comes. Klein must constantly convince her of the importance of keeping up appearances as they move upwards into middle-class society.\n\nShe is very observant.\n\nMelissa is a follower of the Goddess, like her siblings, but claims she doesn't believe in the supernatural. She is convinced that there is a logical and scientific explanation behind every phenomenon.\n\nHistory\nLord of Mysteries\nIn July 1348, fifteen-year-old Melissa passed the entrance examinations and fulfilled her dream of enrolling in the Steam and Machinery Department of Tingen Technical School. \n\nShe briefly became suspicious of Klein’s occupation after his unusual behavior at her friend Selena’s birthday party, where Klein was secretly forced to perform an impromptu exorcism. However, she eventually accepted his explanations.\n\nIn the Donghua adaptation, Melissa is attacked by a possessed Selena Wood, leading Klein to believe that the further she stays away from the supernatural, the better. \n\nKlein later invited Melissa and Benson to watch the play The Return of the Count at the theater, convincing her to attend by claiming that the most popular supporting actor portrayed a genius mechanic. In the Donghua adaptation, however, Melissa is the one who secretly purchases the tickets in an attempt to cheer up Klein, who is emotionally strained following the death of Old Neil. \n\nAfter Klein's death, the Church and the police department compensated the Moretti family with 6,000 pounds as a bereavement payment, allowing them to live a stable middle-class life. \n\nIn early 1350, Melissa moved to Backlund with Benson, who was preparing for his civil service examinations. She transferred to a local technical school and later enrolled at the Backlund University of Technology and Industry. Gifted in mechanics, she worked as an assistant in the workshop of Chancellor Portland Moment, from whom she later received the Savant potion. By 1352, she had advanced to become a Sequence 9 Beyonder. \n\nCircle of Inevitability\nAfter The Apocalypse, she appeared in Trier because she was sent to study at a research institute under the Church of the God of Steam and Machinery. She is now a competent Beyonder, fully digested her potion and finally learned of Klein's divine status. In Trier, her meeting with Franca Roland gave her a chance to travel to another planet or join Daoism. \n\nTrivia\n*She loves Mrs. Smyrin’s Bakery. \n\nNotes\nTranslations\nSite Navigation\nCategory:Book One Characters\nCategory:Book Two Characters\nCategory:Characters in Loen Kingdom\nCategory:Backlund\nCategory:Tingen City\nCategory:Book One Low Sequence\nCategory:Book Two Mid Sequence\nCategory:Melissa Moretti\nCategory:Moretti Family\nzh:梅丽莎·莫雷蒂",
       "image_url": null
+    },
+    "Door": {
+      "fetched_at": "2026-12-19T05:27:59+00:00",
+      "text": "",
+      "image_url": null
+    },
+    "Lumian Lee": {
+      "fetched_at": "2026-12-19T05:27:59+00:00",
+      "text": "Lumian Lee is the main protagonist of Circle of Inevitability. \n\nHe was a Major Arcana of the Tarot Club codenamed The Chariot. He was formerly a Minor Arcana under The Magician, with the code name Seven of Wands.\n\n \n\nHonorific Name\nAppearance\nLumian Lee ( ): A strapping lad in his late teens, with long limbs and chiseled features. He has short, jet-black hair and bright, blue eyes. He looks aesthetically pleasing. \n\n \n\nOther identities\n \nPersonality\nLumian Lee exhibits a mischievous attitude. His words are often regarded as lies or satire by others. He is playful. He is also protective of his sister and feels a sense of responsibility towards her. He has no qualms about lying and deceiving others to achieve his goals. He inwardly criticizes others for even the smallest of flaws. His close friends think of him as knowledgeable. He is very decisive as he is always trying to utilize his resources as swiftly and efficiently as possible, though he prefers to rely on his own intelligence rather than on divination alone. \n\nHe can't stand exploiting others if it only causes them harm.\n\nHis favorite drink is absinthe. According to Jenna, those who enjoy absinthe either use it to pretend they are experienced or use it to reminisce about their experiences. \n\nBackground\nWhen he was young, his family had been well-off, but his father was a philanderer and later a gambling addict. His mother died from grief-induced illness, and his grandfather went bankrupt. They lived together in the slums until his grandfather's death a few years later. Lumian became a tramp and orphan.\n\nAt the age of 12, Lumian met a dying old man and found a bluish-black symbol on the man's corpse. From that point on, he began having strange dreams and his luck took a turn for the worse. \n\nFive years before the start of the novel, Lumian met Aurore Lee, who was kind enough to give him some food. He decided to follow and help her with various tasks, and eventually, Aurore brought him back to Cordu Village and gave him a new name. They are inseparable and indistinguishable like real siblings. \n\nLumian claims to have no memory of his name before Aurore gave him a new one. In reality, he had lied to Ryan and the others, he simply wanted to avoid mentioning or remembering it. \n\nMysterious Symbols\nA symbol that looked like thorns, black as night seemed to grow from Lumian's heart and extend out of his body, connecting one after another like chains. Above these thorns were patterns resembling an eye and worm-like distorted lines, all bluish-black. \n\nThe pattern resembling an eye and worm like distorted lines is not part of the Thorn Symbol but rather a seal placed on it by The Fool. Through this seal Lumian is able to trick the Thorn Symbol and the existence behind it in to bestowing him with the power of the Eternal Aeon Pathway. \n\nIt is later revealed that the thorn symbol and the corruption sealed in Lumian's body is, in essence, the angel Termiboros under the Outer Deity Circle of Inevitability. \n\nContracted Creatures\nSince Lumian Lee became a Sequence 7 that has the ability to use special contracts to obtain different powers from various creatures such as spirits.\n \n----\nThe messenger that belongs to Lumian Lee is named \"Baynfel\".\n\nIt was a tall, human-like being dressed in deep-black robes reminiscent of the Eternal Blazing Sun Church clergy. However, his exposed face and limbs bore the marks of prolonged incineration, leaving only bones and charred flesh. Empty eye sockets glowed with dark flames, while strange, viscous black flames lingered, causing perpetual pain to the spirit.\n \n\nTrivia\n*After the destruction of Cordu Village, Lumian Lee had a bounty of as a survivor of a sacrificial ritual to an evil god that destroyed a village, severely corrupted by the evil god. \n*He also has a bounty of under the alias Ciel Dubois as a member of the Savoie Mob. \n*His alias Ciel was adopted from the male lead's name in one of Aurore's novels. \n*Lumian earned the nickname Lion within the Savoie Mob. It was Jenna who first called him, and it quickly became widespread and known by everyone thanks to Charlie. \n**In Intis, the lion was often used to describe alluring men due to their radiant mane, akin to the sun. \n*Among literature, Lumian's favorite is novels. \n*Lumian Lee is a devoted reader of The Adventurer series. While disguised as Louis Berry, he even imitated the behavior of his idol, Gehrman Sparrow. \n*There are very few people Lumian truly admires, and Emperor Roselle is one of them. \n*Anderson Hood's title as the Strongest Hunter of the Fog Sea was later disputed, with Louis Berry having quite a few supporters. \n* When Madam Magician asked him to draw his Major Arcana card, Lumian initially drew The World card. But, as the position has been filled, Madam Magician asked him to draw again, which after, Lumian drew two cards. On his left, representing the male card is The Chariot, and on his right, representing the female card is The Empress. In the end, Lumian chose the left card. \n*His relationship with his Major Arcana is very relaxed. Though he still respects her, Lumian will sometimes joke about his Major Arcana secretly in his heart and complain about her charlatanic nature and her hobby of weaving horror tales in her letters. His Major Arcana will also sometimes respond to his self-deprecating jokes with jokes of her own. After Lumian became a Major Arcana, his relationship with his former Major Arcana did not change much except that he joked about her more often, although still secretly. \n*After The Apocalypse, one of the reasons he no longer stays on Earth is to minimize contact and proximity with the Amanises to prevent the birth of the Fourth Pillar. \n\nNotes\nTranslations\nSite Navigation\nCategory:Above the Sequence\nCategory:Great Old Ones\nCategory:Males\nCategory:Book Two Characters\nCategory:Human\nCategory:Boon Recipients\nCategory:Multiple Pathways Beyonders\nCategory:Switched Pathways Beyonders\nCategory:Characters in Intis Republic\nCategory:Cordu Village\nCategory:Lumian Lee\nCategory:Trier\nCategory:Tarot Club\nCategory:Curly-Haired Baboons Research Society\nCategory:Iron and Blood Cross Order\nCategory:Sick Church\nCategory:Aurora Order\nzh:卢米安.李\nCategory:Females\nCategory:Gods\nCategory:Calamity of Destruction",
+      "image_url": null
+    },
+    "Abyss": {
+      "fetched_at": "2026-12-19T05:28:00+00:00",
+      "text": "The Abyss (深渊, Shēnyuān), also referred to as 'Source of Evil', 'Land of Corruption', and 'Home of Devils', is the Dark Side of the Universe where even True Gods can be corroded. It's said to be a place said to be separated from the real world. It is the source of all corruption, even capable of corrupting True Gods. The evil god, Devil Monarch Farbauti (also known as the Dark Side of the Universe) resides in the Abyss. \n\nThe concept of the Abyss holds two dimensions. The first is physical, one in the Sunken Continent of the real world. The second is in the mind, with an entrance nestled deep within everyone's hearts, in their propensity to degenerate. \n\nThe Abyss' entrance is not far from the Primitive Island in Fog Sea. \n\nThe Abyss is also the general name of the Divine Kingdom of , with the specific name depending on the Sequence 0. \n\nAppearance\nThrough the doorway in Amon Family's Underground Tomb:\n \n\nThe Abyss' entrance:\n \n\nHistory\nIn the Second Epoch, the Abyss was known as the Island of Beginning (初始岛, Chūshǐ dǎo). In the Dawn Era of the Second Epoch, the Devil Monarch Farbauti sacrificed the majority of the demon race and \"His\" own power to convert the Island of Beginning into the Abyss, sealing it away from the outside world to evade the radiance of The Omniscience and Omnipotence. \n\nAfter the Second Epoch, the Abyss had never revealed itself to the world again. According to his diary, Roselle found an entrance to the Abyss hidden somewhere in the Fog Sea. \n\nAmon seemed to be very familiar with the Abyss, \"He\" can use some of its characteristics to go anywhere. The Amon Family's Underground Tomb had a doorway through the Abyss, but this doorway was destroyed by Horamick Haydn. \n\nBy the Fifth Epoch, the corrupting and degenerative properties of the Abyss had evolved in a way that most Devils are unable to survive. This corruption came from the Mother Tree of Desire, the originator of the .\n\nIn Klein's Apotheosis Ritual, Amon threw the First Blasphemy Slate into the Fog Sea and placed it near the Abyss' entrance, to prevent the interference of the Mother Goddess of Depravity and Mother Tree of Desire in the subsequent battle. \n\nAfter The Apocalypse, Angels already can inhabit the original Abyss on Earth. The and corresponding characteristics were placed on Lumian's planet, creating a new Abyss. Beyonders who took the and committed crimes would \"ascend\" to that planet after reaching mid-to-low Sequences—to kill themselves and play among themselves. \n\nSee also\n*Abyss Pathway\n\nTrivia\n* The Abyss was originally the Australian continent. \n\n \n\nSite Navigation\nCategory:Terminology\nCategory:Divine Kingdoms\nCategory:Realms",
+      "image_url": null
     }
   },
   "history": [],
@@ -1383,6 +1524,20 @@
         "gemini": 1
       },
       "report": {
+        "gemini": 1
+      }
+    },
+    "2026-12-19": {
+      "planning": {
+        "gemini": 2
+      },
+      "writing": {
+        "gemini": 1
+      },
+      "qc": {
+        "gemini": 1
+      },
+      "editor": {
         "gemini": 1
       }
     }
