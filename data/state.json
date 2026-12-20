@@ -27,20 +27,22 @@
     "news:bing:26a1033a9c": "2026-12-17T06:06:02+00:00",
     "url:26a1033a9c": "2026-12-17T06:06:02+00:00",
     "news:google:7bbaaeb964": "2026-12-18T05:37:01+00:00",
-    "url:7bbaaeb964": "2026-12-18T05:37:01+00:00"
+    "url:7bbaaeb964": "2026-12-18T05:37:01+00:00",
+    "news:bing:2393e02698": "2026-12-20T05:17:34+00:00",
+    "url:2393e02698": "2026-12-20T05:17:34+00:00"
   },
   "used_topics": {
     "lore_pathway:mother": "2026-12-15",
     "lore_pathway:red_priest": "2026-12-15",
-    "lore_character:leonard": "2026-12-17",
+    "lore_character:leonard": "2026-12-20",
     "lore_character:audrey": "2026-12-15",
-    "trivia:acting_method": "2026-12-15",
+    "trivia:acting_method": "2026-12-20",
     "trivia:potion": "2026-12-19",
     "quiz:audrey_pathway": "2026-12-15",
     "lore_pathway:hanged_man": "2026-12-15",
     "lore_pathway:justiciar": "2026-12-15",
     "lore_character:melissa": "2026-12-18",
-    "lore_character:cattleya": "2026-12-15",
+    "lore_character:cattleya": "2026-12-20",
     "trivia:tarot_club": "2026-12-15",
     "trivia:author": "2026-12-15",
     "quiz:loen_capital": "2026-12-15",
@@ -53,7 +55,7 @@
     "trivia:sefirah": "2026-12-16",
     "quiz:emlyn_species": "2026-12-15",
     "lore_pathway:paragon": "2026-12-15",
-    "lore_character:dunn": "2026-12-15",
+    "lore_character:dunn": "2026-12-20",
     "trivia:sequences": "2026-12-18",
     "quiz:sun_sequence": "2026-12-15",
     "lore_pathway:visionary": "2026-12-15",
@@ -68,8 +70,8 @@
     "lore_character:amon": "2026-12-19",
     "trivia:glossary": "2026-12-15",
     "quiz:acting_method_quiz": "2026-12-15",
-    "lore_pathway:white_tower": "2026-12-15",
-    "lore_character:lumian": "2026-12-19",
+    "lore_pathway:white_tower": "2026-12-20",
+    "lore_character:lumian": "2026-12-20",
     "trivia:gray_fog": "2026-12-17",
     "lore_pathway:chained": "2026-12-16",
     "lore_pathway:darkness": "2026-12-16",
@@ -82,16 +84,14 @@
     "quiz:cattleya_name": "2026-12-16",
     "lore_pathway:demoness": "2026-12-16",
     "quiz:amon_pathway": "2026-12-17",
-    "lore_pathway:wheel_of_fortune": "2026-12-17",
+    "lore_pathway:wheel_of_fortune": "2026-12-20",
     "quiz:derrick_home": "2026-12-18",
-    "lore_pathway:tyrant": "2026-12-18",
+    "lore_pathway:tyrant": "2026-12-20",
     "lore_pathway:door": "2026-12-19",
-    "lore_pathway:abyss": "2026-12-19"
+    "lore_pathway:abyss": "2026-12-19",
+    "lore_pathway:error": "2026-12-20"
   },
   "quota": {
-    "2026-12-16": {
-      "gemini": 27
-    },
     "2026-12-17": {
       "gemini": 8
     },
@@ -100,6 +100,9 @@
     },
     "2026-12-19": {
       "gemini": 6
+    },
+    "2026-12-20": {
+      "gemini": 5
     }
   },
   "llm_cache": {
@@ -378,6 +381,24 @@
         "provider": "gemini",
         "model": "gemini-3.5-flash-lite"
       }
+    },
+    "8b08a3d19a779c060f91ea080a2a83fd": {
+      "created_at": "2026-12-20T05:17:48+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "result": {
+        "data": {
+          "hook_title": "اقتباس فصل اول لرد آو د میستریز و تعداد فصل‌های رمان",
+          "body": "طبق خبرهای تازه درباره‌ی فصل اول لرد آو د میستریز، صحبت از این است که رمان چطور به تصویر کشیده می‌شود.\nبه نظر من اگر این خبر دقیق باشد، بزرگ‌ترین نگرانی طرفدارها یعنی شتاب‌زدگی در روایت داستان برطرف می‌شود؛ چون این دنیا به وقت‌گذاتن روی جزئیات مه‌گرفته‌اش…",
+          "spoiler_level": "anime",
+          "spoiler_reason": "Relates to the anime adaptation coverage and early story pacing without late-novel spoilers.",
+          "hashtags": [
+            "#لرد_آو_د_میستریز"
+          ]
+        },
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite"
+      }
     }
   },
   "youtube_channels": [
@@ -427,14 +448,14 @@
     "terms": [],
     "updated_at": null
   },
-  "last_collect": "2026-12-19T05:27:25+00:00",
+  "last_collect": "2026-12-20T05:17:34+00:00",
   "last_publish": "2026-12-19T18:15:22+00:00",
   "stats": {
     "published": 35,
-    "llm_calls": 65,
+    "llm_calls": 70,
     "skipped": 4,
-    "collected": 88,
-    "qc_passed": 15,
+    "collected": 93,
+    "qc_passed": 16,
     "qc_rejected": 0
   },
   "failures": [
@@ -510,43 +531,38 @@
       "ok": true,
       "items": 0,
       "error": "",
-      "elapsed": 0.2,
-      "at": "2026-12-19T05:27:25+00:00"
-    },
-    {
-      "name": "youtube",
-      "ok": true,
-      "items": 0,
-      "error": "",
-      "elapsed": 0.52,
-      "at": "2026-12-19T05:27:25+00:00"
+      "elapsed": 0.4,
+      "at": "2026-12-20T05:17:34+00:00"
     },
     {
       "name": "fandom",
       "ok": true,
       "items": 5,
       "error": "",
-      "elapsed": 0.67,
-      "at": "2026-12-19T05:27:25+00:00"
+      "elapsed": 1.06,
+      "at": "2026-12-20T05:17:34+00:00"
     },
     {
       "name": "news",
       "ok": true,
-      "items": 16,
+      "items": 17,
       "error": "",
-      "elapsed": 3.08,
-      "at": "2026-12-19T05:27:25+00:00"
+      "elapsed": 2.81,
+      "at": "2026-12-20T05:17:34+00:00"
+    },
+    {
+      "name": "youtube",
+      "ok": true,
+      "items": 0,
+      "error": "",
+      "elapsed": 3.97,
+      "at": "2026-12-20T05:17:34+00:00"
     }
   ],
   "admin_offset": 917496216,
   "paused": false,
   "notes": [],
   "recent_openings": [
-    "یک کارت تاروت طرفدارانه برای امروز: کلاین مورتی. این فقط یک خوانش و شوخی طراحانه‌ی طرفدارانه است و پیش‌گویی رسمی نیست.",
-    "یک فهرست کوتاه از نکته‌هایی که درباره‌ی «لئونارد میچل» برایم مهم‌اند:",
-    "یک واقعیت: مسیر چرخ بخت با «هیولا» آغاز می‌شود؛ مسیری از شانس، تقدیر، احتمالات و پیچیدگی‌های سرنوشت.",
-    "کوییز سریع: جزئیاتی که فقط خواننده‌های دقیق یادشان است",
-    "چرا امیلین وایت را باید با ترس‌هایش شناخت، نه فقط با موفقیت‌هایش؟",
     "یک فکر کوتاه: گاهی برای شناختن یک بخش از این داستان، کافی است یک جمله‌ی ساده را جدی بگیریم.",
     "چرا این قانون کوچک شبیه یک شوخی است که نویسنده جدی گرفته؟",
     "خبرگزاری Anime Corner از انتشار تریلر فصل دوم لرد آو د میستریز با عنوان «مرد بی‌چهره» و پخش آن در ژانویه ۲۰۲۷ روی کرانچی‌رول خبر داده.",
@@ -556,14 +572,14 @@
     "یک رتبه‌بندی سلیقه‌ای و صادقانه درباره‌ی «در (Door)» (نه حکم رسمی داستان):",
     "کدوم دو شخصیت بیشترین شباهت پنهان را به لومیان لی دارن؟",
     "(داستانک طرفدارانه — ساخته‌ی ذهن یک طرفدار، نه رویداد رسمی)",
-    "«مسیر ورطه با «مجرم» شروع می‌شود؛ مسیری تاریک از گناه، فساد، خشونت و قدرت‌های شیطانی.»"
+    "«مسیر ورطه با «مجرم» شروع می‌شود؛ مسیری تاریک از گناه، فساد، خشونت و قدرت‌های شیطانی.»",
+    "طبق خبرهای تازه درباره‌ی فصل اول لرد آو د میستریز، صحبت از این است که رمان چطور به تصویر کشیده می‌شود.",
+    "مه روی خیابان‌های سنگ‌فرش‌شده نشسته و سکوت شهر انگار منتظر یک اتفاق کوچک است. در همین حال‌وهوا سراغ «دان اسمیت» می‌رویم: یه صحنه که باید دوباره بخونی: لحظه‌ای که دان اسمیت از خودش جلو زد",
+    "نامه‌ی طرفدارانه (ساختگی، نه متن رسمی داستان):",
+    "اشتباه رایج درباره‌ی کاتلیا که انصاف را ازش می‌گیرد",
+    "افسانه‌ی رایج: خیلی‌ها فکر می‌کنند «برج سفید (White Tower)» را می‌شود با یک برچسب کوتاه شناخت."
   ],
   "recent_closings": [
-    "به یاد بیاورید که مه خاکستری فضایی مرموز است که کلاین مورتی از همان روزهای اول با آن ارتباط دارد و بعدها به بخشی کلیدی از داستان تبدیل می‌شود. او هم مثل کسی که در مه‌ی تینگن قدم می‌زند، قدم‌به‌قدم جلو می‌رفت و تا مدت‌ها از خیلی از رازها بی‌",
-    "جزئیات کوچک لئونارد میچل را باید آرام‌آرام کشف کرد، نه با عجله.",
-    "نظر من: سه چیزی که چرخ بخت (Wheel of Fortune) را از بقیه‌ی مسیرها عجیب‌تر می‌کند",
-    "جواب را با حدس اولت انتخاب کن؛ بعد از رأی‌گیری توضیح کوتاه را می‌بینی.",
-    "این برداشت شخصی کانال است و می‌شود راحت با آن مخالفت کرد.",
     "کدام جزئیات ستمگر (Tyrant) برایت تازه بود؟",
     "برداشت من: در این جهان، سکانس ۹ پایین‌ترین و سکانس ۰ بالاترین جایگاه است.…",
     "کلاین مورتی قراره با چهره‌ای تازه برگرده؛ فقط امیدوارم این دفعه بدشانسی‌هاش کمتر توی دردسر بندازتش!",
@@ -573,14 +589,14 @@
     "اگر جای در (Door) بودی، چه انتخابی می‌کردی؟",
     "رأی‌ات را بزن یا دلیلت را کوتاه بنویس.",
     "جزئیات کوچک این نکته را باید آرام‌آرام کشف کرد، نه با عجله.",
-    "و این دقیقاً همان جایی است که ورطه (Abyss) جذاب می‌شود."
+    "و این دقیقاً همان جایی است که ورطه (Abyss) جذاب می‌شود.",
+    "به نظر من اگر این خبر دقیق باشد، بزرگ‌ترین نگرانی طرفدارها یعنی شتاب‌زدگی در روایت داستان برطرف می‌شود؛ چون این دنیا به وقت‌گذاتن روی جزئیات مه‌گرفته‌اش…",
+    "کدام جزئیات دان اسمیت برایت تازه بود؟",
+    "این برداشت شخصی کانال است و می‌شود راحت با آن مخالفت کرد.",
+    "یک نکته: کاتلیا بانویی مرموز و دانشمند است که در مسیر زاهد قرار دارد و کتابخانه‌ای از دانش پنهان گردآوری کرده است.",
+    "اگر جای برج سفید (White Tower) بودی، چه انتخابی می‌کردی؟"
   ],
   "recent_opening_sigs": [
-    "number:یک کارت تاروت طرفدارانه:f3daea01",
-    "number:یک فهرست کوتاه از:c26fce3b",
-    "number:یک واقعیت مسیر چرخ:0f789c9f",
-    "statement:کوییز سریع جزئیاتی که:ad6faaf9",
-    "question:چرا امیلین وایت را:46ce4cac",
     "number:یک فکر کوتاه گاهی:3020df40",
     "question:چرا این قانون کوچک:763c8fae",
     "statement:خبرگزاری anime corner از:3472e542",
@@ -590,14 +606,14 @@
     "number:یک رتبه بندی سلیقه:2caa7928",
     "question:کدوم دو شخصیت بیشترین:86f9c177",
     "statement:داستانک طرفدارانه ساخته ی:cbf64c07",
-    "statement:مسیر ورطه با مجرم:689a29c9"
+    "statement:مسیر ورطه با مجرم:689a29c9",
+    "statement:طبق خبرهای تازه درباره:039ed644",
+    "statement:مه روی خیابان های:34e57451",
+    "question:نامه ی طرفدارانه ساختگی،:6f3834a0",
+    "statement:اشتباه رایج درباره ی:4b4e1a2c",
+    "myth:افسانه ی رایج خیلی:ce034968"
   ],
   "recent_closing_sigs": [
-    "statement:دیگر جای خود دارد:f30c0bb0",
-    "statement:کرد، نه با عجله:2d43df60",
-    "statement:عجیب تر می کند:227e21d5",
-    "statement:کوتاه را می بینی:13417d12",
-    "statement:با آن مخالفت کرد:95a46f09",
     "question:tyrant برایت تازه بود؟:93f014c0",
     "statement:۰ بالاترین جایگاه است:814df034",
     "statement:کمتر توی دردسر بندازتش:966a197a",
@@ -607,15 +623,15 @@
     "question:چه انتخابی می کردی؟:99554357",
     "statement:دلیلت را کوتاه بنویس:9daee65a",
     "statement:کرد، نه با عجله:5f426f9c",
-    "statement:abyss جذاب می شود:36c0f0e1"
+    "statement:abyss جذاب می شود:36c0f0e1",
+    "statement:جزئیات مه گرفته اش:e5e919d8",
+    "question:اسمیت برایت تازه بود؟:ee790163",
+    "statement:با آن مخالفت کرد:95a46f09",
+    "statement:پنهان گردآوری کرده است:43b36577",
+    "question:چه انتخابی می کردی؟:4c876067"
   ],
   "recent_emoji_sets": [],
   "recent_templates": [
-    "tarot_card",
-    "listicle",
-    "fact_hot_take",
-    "poll_prompt",
-    "question_first",
     "quote_paraphrase",
     "question_first",
     "quote_paraphrase",
@@ -625,7 +641,12 @@
     "ranking",
     "poll_prompt",
     "mini_story",
-    "quote_paraphrase"
+    "quote_paraphrase",
+    "fact_hot_take",
+    "story_first",
+    "letter",
+    "three_lines",
+    "myth_vs_truth"
   ],
   "entity_cooldowns": {
     "klein moretti": "2026-12-16",
@@ -640,14 +661,18 @@
     "خطا (error)": "2026-12-17",
     "امیلین وایت": "2026-12-18",
     "ستمگر (tyrant)": "2026-12-18",
-    "این نکته": "2026-12-19",
+    "این نکته": "2026-12-20",
     "lord of mysteries season 2: faceless arc reveals new trailer, january 2027 release on crunchyroll": "2026-12-18",
     "دریک برگ": "2026-12-18",
     "ملیسا مورتی": "2026-12-18",
     "آمون": "2026-12-19",
     "در (door)": "2026-12-19",
     "لومیان لی": "2026-12-19",
-    "ورطه (abyss)": "2026-12-19"
+    "ورطه (abyss)": "2026-12-19",
+    "how many chapters of the novel will ‘lord of the mysteries’ season 1 cover?": "2026-12-20",
+    "دان اسمیت": "2026-12-20",
+    "کاتلیا": "2026-12-20",
+    "برج سفید (white tower)": "2026-12-20"
   },
   "angle_usage": {
     "news-07": "2026-12-16",
@@ -670,7 +695,12 @@
     "pathway-06": "2026-12-19",
     "character-10": "2026-12-19",
     "trivia-10": "2026-12-19",
-    "pathway-04": "2026-12-19"
+    "pathway-04": "2026-12-19",
+    "news-09": "2026-12-20",
+    "character-03": "2026-12-20",
+    "trivia-05": "2026-12-20",
+    "character-01": "2026-12-20",
+    "pathway-10": "2026-12-20"
   },
   "proposed_angles": [
     {
@@ -762,6 +792,36 @@
       "type": "quiz",
       "text": "تست سریع از جزئیات فراموش‌شده‌ی آیین‌های مخفی در جلد سوم لرد آو د میستریز؛ آیا زنده می‌مانید؟",
       "proposed_at": "2026-12-19T05:27:59+00:00"
+    },
+    {
+      "type": "discussion",
+      "text": "تحلیل روان‌شناختیِ لحظه‌ای که کلین مورتی در برج مهتابی تصمیم گرفت نقشش را تا انتها بازی کند.",
+      "proposed_at": "2026-12-20T05:18:10+00:00"
+    },
+    {
+      "type": "lore_pathway",
+      "text": "مقایسهٔ میزان خطرناک بودنِ توهماتِ مسیر بینش (Visionary) با پتانسیلِ آشوب‌گریِ مسیر تماشاگر (Spectator).",
+      "proposed_at": "2026-12-20T05:18:10+00:00"
+    },
+    {
+      "type": "lore_character",
+      "text": "بررسی تاثیرات پنهانِ آدام روی سرنوشتِ ملکه میسترال؛ آیا او فقط یک مهره بود؟",
+      "proposed_at": "2026-12-20T05:18:10+00:00"
+    },
+    {
+      "type": "trivia",
+      "text": "چند نفر از شما متوجه ادغامِ ظریفِ قدرت‌های طمع و هوس در مبارزاتِ بندر بین‌المللی شدید؟",
+      "proposed_at": "2026-12-20T05:18:10+00:00"
+    },
+    {
+      "type": "mini_discussion",
+      "text": "اگر می‌توانستید فقط یک روز از زندگیِ ادام را با تمامِ مسئولیت‌هایش تجربه کنید، ترجیح می‌دادید کجا باشید؟",
+      "proposed_at": "2026-12-20T05:18:10+00:00"
+    },
+    {
+      "type": "meme_art",
+      "text": "تصویرسازی ذهنی از لحظه‌ای که لئونارد میچل درگیرِ چتِ ذهنیِ مداوم با پاله گراس شد.",
+      "proposed_at": "2026-12-20T05:18:10+00:00"
     }
   ],
   "published_history": [
@@ -1237,6 +1297,44 @@
       "before": 6,
       "after": 5,
       "pre_filter_drops": {}
+    },
+    "2026-12-20": {
+      "applied": true,
+      "skipped": "",
+      "provider": "gemini:gemini-3.5-flash-lite",
+      "drops": [],
+      "dropped": [],
+      "order": [
+        "2026-12-20-news-7244471b",
+        "2026-12-20-top5-dunn-b5d5",
+        "2026-12-20-trivia-acting_method-5844",
+        "2026-12-20-versus-cattleya-0a06",
+        "2026-12-20-sequence_ladder-white_tower-4d98"
+      ],
+      "flags": [
+        {
+          "id": "2026-12-20-trivia-acting_method-5844",
+          "flags": [
+            "robotic",
+            "off_angle"
+          ],
+          "reason": "عنوان و زاویه دید (کافه و منو) با متن نامه به شکل عجیبی قاطی شده و رباتیک به نظر می‌رسد."
+        },
+        {
+          "id": "2026-12-20-sequence_ladder-white_tower-4d98",
+          "flags": [
+            "off_angle"
+          ],
+          "reason": "استفاده از تمپلیت کافه برای نردبان سکانس برج سفید کمی بی‌ربط و اجباری شده است."
+        }
+      ],
+      "notes": [
+        "ترتیب انتشار طوری تنظیم شد که پست‌های خبری، شخصیتی و تحلیل سکانس کنار هم تکراری به نظر نرسند.",
+        "برخی قالب‌ها مثل تمپلیت کافه نیاز به ویرایش انسانی دارند تا طبیعی‌تر خوانده شوند."
+      ],
+      "before": 5,
+      "after": 5,
+      "pre_filter_drops": {}
     }
   },
   "variety_log": {
@@ -1350,72 +1448,101 @@
         "short": 2
       },
       "adjacency_conflicts": 0
+    },
+    "2026-12-20": {
+      "score": 100.0,
+      "total": 5,
+      "types": {
+        "news": 1,
+        "top5": 1,
+        "trivia": 1,
+        "versus": 1,
+        "sequence_ladder": 1
+      },
+      "type_distribution": {
+        "news": 20.0,
+        "top5": 20.0,
+        "trivia": 20.0,
+        "versus": 20.0,
+        "sequence_ladder": 20.0
+      },
+      "repeated_entities": {},
+      "repeated_entities_week": {
+        "این نکته": 2
+      },
+      "wiki_share": 0.0,
+      "wiki_ratio_limit": 20.0,
+      "lengths": {
+        "short": 2,
+        "medium": 2,
+        "long": 1
+      },
+      "adjacency_conflicts": 0
     }
   },
   "content_plan": {
-    "date": "2026-12-19",
-    "theme": "هوای مه گرفته تینگن و کارت‌های گمشده‌ی باشگاه تاروت",
+    "date": "2026-12-20",
+    "theme": "هوای مه گرفته و کارت‌های باشگاه تاروت",
     "focus_kinds": [
       "news",
-      "mini_discussion",
-      "meme_art",
-      "lore_pathway",
-      "lore_character",
-      "poll"
+      "poll",
+      "lore_pathway"
     ],
     "mix": {
       "news": 1,
+      "discussion": 1,
       "mini_discussion": 1,
-      "meme_art": 1,
+      "poll": 1,
       "lore_pathway": 1,
-      "lore_character": 1,
-      "poll": 1
+      "meme_art": 1
     },
     "slot_notes": {
-      "morning": "شروع سبک روز با یک نگاه کوتاه و دوستانه به خبر یا دنیای مه",
-      "evening": "نظرسنجی تعاملی حول محور انتخاب‌های سخت باشگاه تاروت",
-      "night": "بررسی عمیق‌تر یک مسیر یا شخصیت پنهان در لور داستان در سکوت شب"
+      "morning": "شروع سبُک با یک خبر کوتاه و لحن ملایم",
+      "evening": "نظرسنجی و بحث درباره جزئیات دنیا",
+      "night": "لور عمیق و فضایی مه‌گرفته برای پایان روز"
     },
-    "reasoning": "امروز با حفظ تعادل پست‌ها و دوری از تکرار موارد هفته‌ی گذشته، روی طنز ملایم مه و فضای کارتی باشگاه تمرکز می‌کنیم.",
+    "reasoning": "با توجه به تاریخ و قوانین، ترکیب متعادلی از اخبار و مطالب لور تازه انتخاب شد تا تکراری نباشد.",
     "avoid": [
       "lore_pathway:fool",
       "lore_character:klein",
-      "lore_character:amon",
-      "lore_character:leonard",
-      "lore_pathway:door"
+      "trivia:acting_method",
+      "quiz:seer_name"
     ],
     "target": 6,
-    "created_at": "2026-12-19T05:27:30+00:00",
+    "created_at": "2026-12-20T05:17:41+00:00",
     "variety": {
       "score": 100.0,
       "total": 5,
       "types": {
+        "news": 1,
         "top5": 1,
-        "if_liked": 1,
-        "versus": 1,
         "trivia": 1,
+        "versus": 1,
         "sequence_ladder": 1
       },
       "type_distribution": {
+        "news": 20.0,
         "top5": 20.0,
-        "if_liked": 20.0,
-        "versus": 20.0,
         "trivia": 20.0,
+        "versus": 20.0,
         "sequence_ladder": 20.0
       },
       "repeated_entities": {},
-      "repeated_entities_week": {},
+      "repeated_entities_week": {
+        "این نکته": 2
+      },
       "wiki_share": 0.0,
       "wiki_ratio_limit": 20.0,
       "lengths": {
-        "medium": 3,
-        "short": 2
+        "short": 2,
+        "medium": 2,
+        "long": 1
       },
       "adjacency_conflicts": 0
     },
     "image_sources": {
-      "none": 2,
-      "needs_image": 3
+      "none": 4,
+      "needs_image": 1
     }
   },
   "feedback": {
@@ -1452,7 +1579,8 @@
     "32": "2026-12-18-versus-melissa-13fc",
     "34": "2026-12-19-if_liked-door-e711",
     "35": "2026-12-19-versus-lumian-aefc",
-    "36": "2026-12-19-sequence_ladder-abyss-a3d1"
+    "36": "2026-12-19-sequence_ladder-abyss-a3d1",
+    "38": "2026-12-20-sequence_ladder-white_tower-4d98"
   },
   "approvals": {},
   "channel_username": "LordOfMysteriesHub",
@@ -1541,17 +1669,22 @@
       "fetched_at": "2026-12-19T05:28:00+00:00",
       "text": "The Abyss (深渊, Shēnyuān), also referred to as 'Source of Evil', 'Land of Corruption', and 'Home of Devils', is the Dark Side of the Universe where even True Gods can be corroded. It's said to be a place said to be separated from the real world. It is the source of all corruption, even capable of corrupting True Gods. The evil god, Devil Monarch Farbauti (also known as the Dark Side of the Universe) resides in the Abyss. \n\nThe concept of the Abyss holds two dimensions. The first is physical, one in the Sunken Continent of the real world. The second is in the mind, with an entrance nestled deep within everyone's hearts, in their propensity to degenerate. \n\nThe Abyss' entrance is not far from the Primitive Island in Fog Sea. \n\nThe Abyss is also the general name of the Divine Kingdom of , with the specific name depending on the Sequence 0. \n\nAppearance\nThrough the doorway in Amon Family's Underground Tomb:\n \n\nThe Abyss' entrance:\n \n\nHistory\nIn the Second Epoch, the Abyss was known as the Island of Beginning (初始岛, Chūshǐ dǎo). In the Dawn Era of the Second Epoch, the Devil Monarch Farbauti sacrificed the majority of the demon race and \"His\" own power to convert the Island of Beginning into the Abyss, sealing it away from the outside world to evade the radiance of The Omniscience and Omnipotence. \n\nAfter the Second Epoch, the Abyss had never revealed itself to the world again. According to his diary, Roselle found an entrance to the Abyss hidden somewhere in the Fog Sea. \n\nAmon seemed to be very familiar with the Abyss, \"He\" can use some of its characteristics to go anywhere. The Amon Family's Underground Tomb had a doorway through the Abyss, but this doorway was destroyed by Horamick Haydn. \n\nBy the Fifth Epoch, the corrupting and degenerative properties of the Abyss had evolved in a way that most Devils are unable to survive. This corruption came from the Mother Tree of Desire, the originator of the .\n\nIn Klein's Apotheosis Ritual, Amon threw the First Blasphemy Slate into the Fog Sea and placed it near the Abyss' entrance, to prevent the interference of the Mother Goddess of Depravity and Mother Tree of Desire in the subsequent battle. \n\nAfter The Apocalypse, Angels already can inhabit the original Abyss on Earth. The and corresponding characteristics were placed on Lumian's planet, creating a new Abyss. Beyonders who took the and committed crimes would \"ascend\" to that planet after reaching mid-to-low Sequences—to kill themselves and play among themselves. \n\nSee also\n*Abyss Pathway\n\nTrivia\n* The Abyss was originally the Australian continent. \n\n \n\nSite Navigation\nCategory:Terminology\nCategory:Divine Kingdoms\nCategory:Realms",
       "image_url": null
+    },
+    "White Tower": {
+      "fetched_at": "2026-12-20T05:18:10+00:00",
+      "text": "",
+      "image_url": null
     }
   },
   "history": [],
   "trending_today": [
     {
       "topic": "Lord of the Mysteries",
-      "score": 6.3,
-      "mentions": 5,
+      "score": 6.9,
+      "mentions": 6,
       "reddit_mentions": 0,
       "reddit_velocity": 0.0,
-      "news_mentions": 5,
+      "news_mentions": 6,
       "youtube_uploads": 0
     }
   ],
@@ -1621,6 +1754,20 @@
         "gemini": 1
       },
       "report": {
+        "gemini": 1
+      }
+    },
+    "2026-12-20": {
+      "planning": {
+        "gemini": 2
+      },
+      "writing": {
+        "gemini": 1
+      },
+      "qc": {
+        "gemini": 1
+      },
+      "editor": {
         "gemini": 1
       }
     }
