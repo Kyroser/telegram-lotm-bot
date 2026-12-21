@@ -29,7 +29,9 @@
     "news:google:7bbaaeb964": "2026-12-18T05:37:01+00:00",
     "url:7bbaaeb964": "2026-12-18T05:37:01+00:00",
     "news:bing:2393e02698": "2026-12-20T05:17:34+00:00",
-    "url:2393e02698": "2026-12-20T05:17:34+00:00"
+    "url:2393e02698": "2026-12-20T05:17:34+00:00",
+    "news:bing:b375498feb": "2026-12-21T05:53:20+00:00",
+    "url:b375498feb": "2026-12-21T05:53:20+00:00"
   },
   "used_topics": {
     "lore_pathway:mother": "2026-12-15",
@@ -48,13 +50,13 @@
     "quiz:loen_capital": "2026-12-15",
     "lore_pathway:sun": "2026-12-15",
     "lore_character:emlyn": "2026-12-18",
-    "trivia:lose_control": "2026-12-15",
+    "trivia:lose_control": "2026-12-21",
     "quiz:coi_hero": "2026-12-15",
-    "lore_pathway:black_emperor": "2026-12-15",
+    "lore_pathway:black_emperor": "2026-12-21",
     "lore_character:alger": "2026-12-16",
     "trivia:sefirah": "2026-12-16",
     "quiz:emlyn_species": "2026-12-15",
-    "lore_pathway:paragon": "2026-12-15",
+    "lore_pathway:paragon": "2026-12-21",
     "lore_character:dunn": "2026-12-20",
     "trivia:sequences": "2026-12-18",
     "quiz:sun_sequence": "2026-12-15",
@@ -66,16 +68,16 @@
     "trivia:circle_of_inevitability": "2026-12-15",
     "trivia:tingen": "2026-12-15",
     "quiz:klein_city": "2026-12-15",
-    "lore_pathway:death": "2026-12-15",
-    "lore_character:amon": "2026-12-19",
+    "lore_pathway:death": "2026-12-21",
+    "lore_character:amon": "2026-12-21",
     "trivia:glossary": "2026-12-15",
     "quiz:acting_method_quiz": "2026-12-15",
     "lore_pathway:white_tower": "2026-12-20",
-    "lore_character:lumian": "2026-12-20",
+    "lore_character:lumian": "2026-12-21",
     "trivia:gray_fog": "2026-12-17",
     "lore_pathway:chained": "2026-12-16",
     "lore_pathway:darkness": "2026-12-16",
-    "lore_character:benson": "2026-12-16",
+    "lore_character:benson": "2026-12-21",
     "lore_character:fors": "2026-12-16",
     "trivia:nighthawks": "2026-12-16",
     "quiz:seer_name": "2026-12-16",
@@ -92,9 +94,6 @@
     "lore_pathway:error": "2026-12-20"
   },
   "quota": {
-    "2026-12-17": {
-      "gemini": 8
-    },
     "2026-12-18": {
       "gemini": 6
     },
@@ -102,6 +101,9 @@
       "gemini": 6
     },
     "2026-12-20": {
+      "gemini": 5
+    },
+    "2026-12-21": {
       "gemini": 5
     }
   },
@@ -399,6 +401,24 @@
         "provider": "gemini",
         "model": "gemini-3.5-flash-lite"
       }
+    },
+    "eaa475af9fbfca19b8317a2a47a5dbbb": {
+      "created_at": "2026-12-21T05:53:35+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "result": {
+        "data": {
+          "hook_title": "فصل دوم لرد آو د میستریز تایید شد",
+          "body": "خبرگزاری‌ها از برنامه‌ی کرانچی‌رول برای پخش فصل دوم لرد آو د میستریز خبر دادن؛ اتفاقی که برای ما طرفدارها هم هیجان‌انگیزه و هم پر از استرس که چطور قراره اون فضای مه‌گرفته رو توی انیمه دربیارن.\n\n- انتشار تریلر جدید از فصل دوم\n- تأیید رسمی پخش توسط کرانچی‌رول\n\nراستش با شناختی که از کلاین و بدشانسی‌هاش داریم، فقط امیدوارم توی انیمه هم به اندازه‌ی کافی به جزئیات دقت کنن و همه‌چیز رو عجله‌ای جلو نبرن.",
+          "spoiler_level": "anime",
+          "spoiler_reason": "News about season 2 of the donghua, safe for anime viewers.",
+          "hashtags": [
+            "#لرد_آو_د_میستریز"
+          ]
+        },
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite"
+      }
     }
   },
   "youtube_channels": [
@@ -448,14 +468,14 @@
     "terms": [],
     "updated_at": null
   },
-  "last_collect": "2026-12-20T05:17:34+00:00",
+  "last_collect": "2026-12-21T05:53:20+00:00",
   "last_publish": "2026-12-20T17:45:27+00:00",
   "stats": {
     "published": 39,
-    "llm_calls": 70,
+    "llm_calls": 75,
     "skipped": 4,
-    "collected": 93,
-    "qc_passed": 16,
+    "collected": 99,
+    "qc_passed": 17,
     "qc_rejected": 0
   },
   "failures": [
@@ -531,44 +551,38 @@
       "ok": true,
       "items": 0,
       "error": "",
-      "elapsed": 0.4,
-      "at": "2026-12-20T05:17:34+00:00"
+      "elapsed": 0.09,
+      "at": "2026-12-21T05:53:20+00:00"
     },
     {
       "name": "fandom",
       "ok": true,
       "items": 5,
       "error": "",
-      "elapsed": 1.06,
-      "at": "2026-12-20T05:17:34+00:00"
-    },
-    {
-      "name": "news",
-      "ok": true,
-      "items": 17,
-      "error": "",
-      "elapsed": 2.81,
-      "at": "2026-12-20T05:17:34+00:00"
+      "elapsed": 0.6,
+      "at": "2026-12-21T05:53:20+00:00"
     },
     {
       "name": "youtube",
       "ok": true,
       "items": 0,
       "error": "",
-      "elapsed": 3.97,
-      "at": "2026-12-20T05:17:34+00:00"
+      "elapsed": 0.73,
+      "at": "2026-12-21T05:53:20+00:00"
+    },
+    {
+      "name": "news",
+      "ok": true,
+      "items": 17,
+      "error": "",
+      "elapsed": 3.36,
+      "at": "2026-12-21T05:53:20+00:00"
     }
   ],
   "admin_offset": 917496216,
   "paused": false,
   "notes": [],
   "recent_openings": [
-    "یک فکر کوتاه: گاهی برای شناختن یک بخش از این داستان، کافی است یک جمله‌ی ساده را جدی بگیریم.",
-    "چرا این قانون کوچک شبیه یک شوخی است که نویسنده جدی گرفته؟",
-    "خبرگزاری Anime Corner از انتشار تریلر فصل دوم لرد آو د میستریز با عنوان «مرد بی‌چهره» و پخش آن در ژانویه ۲۰۲۷ روی کرانچی‌رول خبر داده.",
-    "کدوم گزینه درست است؟ یک سؤال سریع و یک توضیح کوتاه",
-    "(گفت‌وگوی طرفدارانه و ساختگی — نه نقل‌قول رسمی داستان)",
-    "افسانه‌ی رایج: خیلی‌ها فکر می‌کنند «آمون» را می‌شود با یک برچسب کوتاه شناخت.",
     "یک رتبه‌بندی سلیقه‌ای و صادقانه درباره‌ی «در (Door)» (نه حکم رسمی داستان):",
     "کدوم دو شخصیت بیشترین شباهت پنهان را به لومیان لی دارن؟",
     "(داستانک طرفدارانه — ساخته‌ی ذهن یک طرفدار، نه رویداد رسمی)",
@@ -577,15 +591,15 @@
     "مه روی خیابان‌های سنگ‌فرش‌شده نشسته و سکوت شهر انگار منتظر یک اتفاق کوچک است. در همین حال‌وهوا سراغ «دان اسمیت» می‌رویم: یه صحنه که باید دوباره بخونی: لحظه‌ای که دان اسمیت از خودش جلو زد",
     "نامه‌ی طرفدارانه (ساختگی، نه متن رسمی داستان):",
     "اشتباه رایج درباره‌ی کاتلیا که انصاف را ازش می‌گیرد",
-    "افسانه‌ی رایج: خیلی‌ها فکر می‌کنند «برج سفید (White Tower)» را می‌شود با یک برچسب کوتاه شناخت."
+    "افسانه‌ی رایج: خیلی‌ها فکر می‌کنند «برج سفید (White Tower)» را می‌شود با یک برچسب کوتاه شناخت.",
+    "یک فهرست کوتاه از نکته‌هایی که درباره‌ی «امپراتور سیاه (Black Emperor)» برایم مهم‌اند:",
+    "یک کارت تاروت طرفدارانه برای امروز: «این نکته».",
+    "افسانه‌ی رایج: خیلی‌ها فکر می‌کنند «بنسون مورتی» را می‌شود با یک برچسب کوتاه شناخت.",
+    "خبرگزاری‌ها از برنامه‌ی کرانچی‌رول برای پخش فصل دوم لرد آو د میستریز خبر دادن؛ اتفاقی که برای ما طرفدارها هم هیجان‌انگیزه و هم پر از استرس که چطور قراره اون فضای مه‌گرفته رو توی انیمه دربیارن.",
+    "«مسیر مرگ با «گورکن» آغاز می‌شود و به ارواح، مردگان و مرز میان زندگی و مرگ مربوط است.…»",
+    "یک واقعیت: مسیر نمونه‌ی کامل با «دانشمند» شروع می‌شود؛ مسیری از اختراع، مهندسی، مکانیک و دانش کاربردی."
   ],
   "recent_closings": [
-    "کدام جزئیات ستمگر (Tyrant) برایت تازه بود؟",
-    "برداشت من: در این جهان، سکانس ۹ پایین‌ترین و سکانس ۰ بالاترین جایگاه است.…",
-    "کلاین مورتی قراره با چهره‌ای تازه برگرده؛ فقط امیدوارم این دفعه بدشانسی‌هاش کمتر توی دردسر بندازتش!",
-    "جواب را با حدس اولت انتخاب کن؛ بعد از رأی‌گیری توضیح کوتاه را می‌بینی.",
-    "این برداشت شخصی کانال است و می‌شود راحت با آن مخالفت کرد.",
-    "کدام جزئیات آمون برایت تازه بود؟",
     "اگر جای در (Door) بودی، چه انتخابی می‌کردی؟",
     "رأی‌ات را بزن یا دلیلت را کوتاه بنویس.",
     "جزئیات کوچک این نکته را باید آرام‌آرام کشف کرد، نه با عجله.",
@@ -594,15 +608,15 @@
     "کدام جزئیات دان اسمیت برایت تازه بود؟",
     "این برداشت شخصی کانال است و می‌شود راحت با آن مخالفت کرد.",
     "یک نکته: کاتلیا بانویی مرموز و دانشمند است که در مسیر زاهد قرار دارد و کتابخانه‌ای از دانش پنهان گردآوری کرده است.",
-    "اگر جای برج سفید (White Tower) بودی، چه انتخابی می‌کردی؟"
+    "اگر جای برج سفید (White Tower) بودی، چه انتخابی می‌کردی؟",
+    "کدام جزئیات امپراتور سیاه (Black Emperor) برایت تازه بود؟",
+    "تو کدام برداشت را از این نکته داری؟",
+    "تا اینجا فقط لبه‌ی ماجرای بنسون مورتی را دیدیم؛ بقیه‌اش با خودت.",
+    "راستش با شناختی که از کلاین و بدشانسی‌هاش داریم، فقط امیدوارم توی انیمه هم به اندازه‌ی کافی به جزئیات دقت کنن و همه‌چیز رو عجله‌ای جلو نبرن.",
+    "و این دقیقاً همان جایی است که مرگ (Death) جذاب می‌شود.",
+    "نظر من: یک باور غلط درباره‌ی نمونه‌ی کامل (Paragon) که بهتره همین حالا اصلاحش کنیم"
   ],
   "recent_opening_sigs": [
-    "number:یک فکر کوتاه گاهی:3020df40",
-    "question:چرا این قانون کوچک:763c8fae",
-    "statement:خبرگزاری anime corner از:3472e542",
-    "question:کدوم گزینه درست است؟:74ece463",
-    "question:گفت وگوی طرفدارانه و:7c55a351",
-    "myth:افسانه ی رایج خیلی:ce034968",
     "number:یک رتبه بندی سلیقه:2caa7928",
     "question:کدوم دو شخصیت بیشترین:86f9c177",
     "statement:داستانک طرفدارانه ساخته ی:cbf64c07",
@@ -611,15 +625,15 @@
     "statement:مه روی خیابان های:34e57451",
     "question:نامه ی طرفدارانه ساختگی،:6f3834a0",
     "statement:اشتباه رایج درباره ی:4b4e1a2c",
-    "myth:افسانه ی رایج خیلی:ce034968"
+    "myth:افسانه ی رایج خیلی:ce034968",
+    "number:یک فهرست کوتاه از:c26fce3b",
+    "number:یک کارت تاروت طرفدارانه:f931f0bc",
+    "myth:افسانه ی رایج خیلی:ce034968",
+    "statement:خبرگزاری ها از برنامه:b91240e4",
+    "statement:مسیر مرگ با گورکن:dba1b646",
+    "number:یک واقعیت مسیر نمونه:9f7fa7af"
   ],
   "recent_closing_sigs": [
-    "question:tyrant برایت تازه بود؟:93f014c0",
-    "statement:۰ بالاترین جایگاه است:814df034",
-    "statement:کمتر توی دردسر بندازتش:966a197a",
-    "statement:کوتاه را می بینی:13417d12",
-    "statement:با آن مخالفت کرد:95a46f09",
-    "question:آمون برایت تازه بود؟:c86187d7",
     "question:چه انتخابی می کردی؟:99554357",
     "statement:دلیلت را کوتاه بنویس:9daee65a",
     "statement:کرد، نه با عجله:5f426f9c",
@@ -628,16 +642,16 @@
     "question:اسمیت برایت تازه بود؟:ee790163",
     "statement:با آن مخالفت کرد:95a46f09",
     "statement:پنهان گردآوری کرده است:43b36577",
-    "question:چه انتخابی می کردی؟:4c876067"
+    "question:چه انتخابی می کردی؟:4c876067",
+    "question:emperor برایت تازه بود؟:32751a91",
+    "question:از این نکته داری؟:db3d66fc",
+    "statement:بقیه اش با خودت:816690af",
+    "statement:عجله ای جلو نبرن:9c23f1ae",
+    "statement:death جذاب می شود:dc6951b9",
+    "statement:همین حالا اصلاحش کنیم:e323e20f"
   ],
   "recent_emoji_sets": [],
   "recent_templates": [
-    "quote_paraphrase",
-    "question_first",
-    "quote_paraphrase",
-    "three_lines",
-    "dialogue",
-    "myth_vs_truth",
     "ranking",
     "poll_prompt",
     "mini_story",
@@ -646,7 +660,13 @@
     "story_first",
     "letter",
     "three_lines",
-    "myth_vs_truth"
+    "myth_vs_truth",
+    "listicle",
+    "tarot_card",
+    "myth_vs_truth",
+    "listicle",
+    "quote_paraphrase",
+    "fact_hot_take"
   ],
   "entity_cooldowns": {
     "klein moretti": "2026-12-16",
@@ -661,7 +681,7 @@
     "خطا (error)": "2026-12-17",
     "امیلین وایت": "2026-12-18",
     "ستمگر (tyrant)": "2026-12-18",
-    "این نکته": "2026-12-20",
+    "این نکته": "2026-12-21",
     "lord of mysteries season 2: faceless arc reveals new trailer, january 2027 release on crunchyroll": "2026-12-18",
     "دریک برگ": "2026-12-18",
     "ملیسا مورتی": "2026-12-18",
@@ -672,7 +692,12 @@
     "how many chapters of the novel will ‘lord of the mysteries’ season 1 cover?": "2026-12-20",
     "دان اسمیت": "2026-12-20",
     "کاتلیا": "2026-12-20",
-    "برج سفید (white tower)": "2026-12-20"
+    "برج سفید (white tower)": "2026-12-20",
+    "امپراتور سیاه (black emperor)": "2026-12-21",
+    "بنسون مورتی": "2026-12-21",
+    "lord of mysteries will have season 2 on crunchyroll: all the details": "2026-12-21",
+    "مرگ (death)": "2026-12-21",
+    "نمونه‌ی کامل (paragon)": "2026-12-21"
   },
   "angle_usage": {
     "news-07": "2026-12-16",
@@ -700,7 +725,13 @@
     "character-03": "2026-12-20",
     "trivia-05": "2026-12-20",
     "character-01": "2026-12-20",
-    "pathway-10": "2026-12-20"
+    "pathway-10": "2026-12-20",
+    "pathway-03": "2026-12-21",
+    "trivia-04": "2026-12-21",
+    "character-02": "2026-12-21",
+    "news-01": "2026-12-21",
+    "pathway-09": "2026-12-21",
+    "pathway-07": "2026-12-21"
   },
   "proposed_angles": [
     {
@@ -822,6 +853,36 @@
       "type": "meme_art",
       "text": "تصویرسازی ذهنی از لحظه‌ای که لئونارد میچل درگیرِ چتِ ذهنیِ مداوم با پاله گراس شد.",
       "proposed_at": "2026-12-20T05:18:10+00:00"
+    },
+    {
+      "type": "mini_discussion",
+      "text": "کدوم ویژگی مسیر بینش‌گر (Seer) از همه بیشتر توی زندگی واقعی به درد می‌خوره؟",
+      "proposed_at": "2026-12-21T05:53:56+00:00"
+    },
+    {
+      "type": "lore_character",
+      "text": "تحلیل رفتار روزمن (Roselle) قبل و بعد از رسیدن به قدرت مطلق",
+      "proposed_at": "2026-12-21T05:53:56+00:00"
+    },
+    {
+      "type": "quiz",
+      "text": "حدس بزنید این یادداشت مرموز توی کدوم جلد از لرد آو د میستریز گم شده بود؟",
+      "proposed_at": "2026-12-21T05:53:56+00:00"
+    },
+    {
+      "type": "lore_pathway",
+      "text": "چرا مسیر احمق (Fool) و مسیر در (Door) اینقدر به هم گره خوردن؟",
+      "proposed_at": "2026-12-21T05:53:56+00:00"
+    },
+    {
+      "type": "discussion",
+      "text": "بزرگترین دروغی که کلیسای طوفان به مردم شهر تونس گفت چی بود؟",
+      "proposed_at": "2026-12-21T05:53:56+00:00"
+    },
+    {
+      "type": "trivia",
+      "text": "نکته‌ای مخفی درباره قدرت‌های فراتر از تصور آدام که کمتر کسی بهش دقت کرده",
+      "proposed_at": "2026-12-21T05:53:56+00:00"
     }
   ],
   "published_history": [
@@ -1399,6 +1460,37 @@
       "before": 5,
       "after": 5,
       "pre_filter_drops": {}
+    },
+    "2026-12-21": {
+      "applied": true,
+      "skipped": "",
+      "provider": "gemini:gemini-3.5-flash-lite",
+      "drops": [],
+      "dropped": [],
+      "order": [
+        "2026-12-21-news-2541f4e6",
+        "2026-12-21-if_liked-black_emperor-6bf6",
+        "2026-12-21-trivia-lose_control-0bf1",
+        "2026-12-21-versus-benson-9668",
+        "2026-12-21-if_liked-paragon-bcea",
+        "2026-12-21-sequence_ladder-death-6375"
+      ],
+      "flags": [
+        {
+          "id": "2026-12-21-if_liked-paragon-bcea",
+          "flags": [
+            "repetitive"
+          ],
+          "reason": "عنوان و لحن مشابه پست‌های دیگر if_liked دارد."
+        }
+      ],
+      "notes": [
+        "ترتیب انتشار طوری تنظیم شد که پست‌های if_liked پشت سر هم قرار نگیرند.",
+        "خبر فصل دوم کرانچی‌رول بهترین گزینه برای شروع روز است تا تعامل بالا برود."
+      ],
+      "before": 6,
+      "after": 6,
+      "pre_filter_drops": {}
     }
   },
   "variety_log": {
@@ -1542,71 +1634,106 @@
         "long": 1
       },
       "adjacency_conflicts": 0
+    },
+    "2026-12-21": {
+      "score": 95.0,
+      "total": 6,
+      "types": {
+        "if_liked": 2,
+        "trivia": 1,
+        "versus": 1,
+        "news": 1,
+        "sequence_ladder": 1
+      },
+      "type_distribution": {
+        "if_liked": 33.3,
+        "trivia": 16.7,
+        "versus": 16.7,
+        "news": 16.7,
+        "sequence_ladder": 16.7
+      },
+      "repeated_entities": {},
+      "repeated_entities_week": {
+        "این نکته": 3
+      },
+      "wiki_share": 0.0,
+      "wiki_ratio_limit": 20.0,
+      "lengths": {
+        "medium": 3,
+        "long": 1,
+        "short": 2
+      },
+      "adjacency_conflicts": 0
     }
   },
   "content_plan": {
-    "date": "2026-12-20",
-    "theme": "هوای مه گرفته و کارت‌های باشگاه تاروت",
+    "date": "2026-12-21",
+    "theme": "هوای مه گرفته تینگن و کارت‌های تاروت توی جیب پالتو",
     "focus_kinds": [
       "news",
-      "poll",
-      "lore_pathway"
+      "discussion",
+      "mini_discussion",
+      "meme_art",
+      "lore_pathway",
+      "lore_character"
     ],
     "mix": {
       "news": 1,
       "discussion": 1,
       "mini_discussion": 1,
-      "poll": 1,
+      "meme_art": 1,
       "lore_pathway": 1,
-      "meme_art": 1
+      "lore_character": 1
     },
     "slot_notes": {
-      "morning": "شروع سبُک با یک خبر کوتاه و لحن ملایم",
-      "evening": "نظرسنجی و بحث درباره جزئیات دنیا",
-      "night": "لور عمیق و فضایی مه‌گرفته برای پایان روز"
+      "morning": "شروع آروم روز با یک خبر کوتاه و حال‌وهوای سبک مه‌آلود",
+      "evening": "بحث و تبادل نظر درباره‌ی جزئیات دنیا و یک نظرسنجی سبک",
+      "night": "لور عمیق‌تر از مسیرها و شخصیت‌ها زیر نور مه خاکستری"
     },
-    "reasoning": "با توجه به تاریخ و قوانین، ترکیب متعادلی از اخبار و مطالب لور تازه انتخاب شد تا تکراری نباشد.",
+    "reasoning": "ترکیبی متعادل از اخبار و بحث‌های جامعه با لور تمیز و دور از تکرار برای یک روز آرام در باشگاه تاروت.",
     "avoid": [
       "lore_pathway:fool",
+      "lore_pathway:error",
+      "lore_pathway:door",
       "lore_character:klein",
-      "trivia:acting_method",
-      "quiz:seer_name"
+      "lore_character:amon",
+      "lore_character:audrey"
     ],
     "target": 6,
-    "created_at": "2026-12-20T05:17:41+00:00",
+    "created_at": "2026-12-21T05:53:26+00:00",
     "variety": {
-      "score": 100.0,
-      "total": 5,
+      "score": 95.0,
+      "total": 6,
       "types": {
-        "news": 1,
-        "top5": 1,
+        "if_liked": 2,
         "trivia": 1,
         "versus": 1,
+        "news": 1,
         "sequence_ladder": 1
       },
       "type_distribution": {
-        "news": 20.0,
-        "top5": 20.0,
-        "trivia": 20.0,
-        "versus": 20.0,
-        "sequence_ladder": 20.0
+        "if_liked": 33.3,
+        "trivia": 16.7,
+        "versus": 16.7,
+        "news": 16.7,
+        "sequence_ladder": 16.7
       },
       "repeated_entities": {},
       "repeated_entities_week": {
-        "این نکته": 2
+        "این نکته": 3
       },
       "wiki_share": 0.0,
       "wiki_ratio_limit": 20.0,
       "lengths": {
-        "short": 2,
-        "medium": 2,
-        "long": 1
+        "medium": 3,
+        "long": 1,
+        "short": 2
       },
       "adjacency_conflicts": 0
     },
     "image_sources": {
-      "none": 4,
-      "needs_image": 1
+      "needs_image": 4,
+      "none": 2
     }
   },
   "feedback": {
@@ -1644,7 +1771,11 @@
     "34": "2026-12-19-if_liked-door-e711",
     "35": "2026-12-19-versus-lumian-aefc",
     "36": "2026-12-19-sequence_ladder-abyss-a3d1",
-    "38": "2026-12-20-sequence_ladder-white_tower-4d98"
+    "38": "2026-12-20-sequence_ladder-white_tower-4d98",
+    "39": "2026-12-21-if_liked-black_emperor-6bf6",
+    "40": "2026-12-21-versus-benson-9668",
+    "41": "2026-12-21-sequence_ladder-death-6375",
+    "42": "2026-12-21-if_liked-paragon-bcea"
   },
   "approvals": {},
   "channel_username": "LordOfMysteriesHub",
@@ -1738,17 +1869,32 @@
       "fetched_at": "2026-12-20T05:18:10+00:00",
       "text": "",
       "image_url": null
+    },
+    "Black Emperor": {
+      "fetched_at": "2026-12-21T05:53:56+00:00",
+      "text": "The Black Emperor, also known as Black Emperor Solomon, was a Sequence 0 of the Black Emperor Pathway. \"He\" ascended in the Warring Era of the Fourth Epoch and ruled over the Solomon Empire.\n\nAppearance\nA mature middle-aged-looking man with black hair and black eyes. \"He\" gave off an aura of strictness and authority. \n\nHistory\nThird Epoch\nUnlike Bethel Abraham, who received the Ancient Sun God's favour early after being born, Solomon was only given a certain level of tolerance, but wasn't actively supported until the True Creator rose in the Fourth Epoch. \n\nWarring Era\n\"He\" had seen the Second Blasphemy Slate when it appeared in the Fourth Epoch, along with Abraham, Zaratul, Tudor, Trunsoest, Augustus, Einhorn, Sauron, Castiya, Zoroast, Stiano, Constantine, and company before Adam took the Slate away. These were families who reigned over all the Beyonders in the Fourth Epoch. \n\nIn the Warring Era, \"He\" had helped Zoroast Family keep the Beyonder Characteristic when their first Angel perished before \"He\" became a God. \n\nThe First Solomon Empire\nAfter the Warring Era, Solomon became a Sequence 0 of the Black Emperor Pathway. \"He\" established the Solomon Empire, and ruled over the Northern Continent. \"He\" was supported by multiple Angel Families, Rose Redemption and the True Creator. \n\n*The Zoroast Family, the Abraham Family, the Zaratul Family were the families with Dukes. In addition, although the Medici Family and Ouroboros didn’t have any aristocratic titles, their standing wasn’t worse than the major aristocratic families \n*Although Tudor and Trunsoest were the most loyal angels under \"Him\", they were still ranked beneath the Dukes. They were on par with Augustus and Castiya. \n*The rules set by 'Him\" have a key point—disharmony. If all the aristocratic families have the same style, \"He\" definitely wouldn’t be satisfied. \n*All the aristocrats in the Empire believe in \"Him.\" Other than Medici and Ouroboros, they believe in the True Creator. Also, Duke Bethel Abraham might just be faking it. According to some rumours, \"He\" only believes in \"Himself.\"\n\nAll living creatures submitted to \"Him\". Even deities acknowledged \"His\" rule in order to fight against opposing factions. This made \"Them\" unable to cooperate in a stable fashion, thus being unable to form an alliance to fight the Black Emperor and the True Creator. And for the sake of balance, \"He\" didn’t attack the Southern Continent, and allowed Death to unite the plains and the ancient forest to build the Balam Empire. \n\nUltimately, the six deities came to an agreement, and the Black Emperor perished. In the process, Alista Tudor and Trunsoest advanced to Sequence 1 of the Black Emperor Pathway. They established the Tudor-Trunsoest United Empire. Its double consul ruled over the Northern Continent. Angel Families mostly turned to support \"Them\", except the Zaratul Family and Zoroast Family which still faithfully believed in the Black Emperor.\n\nThe Second Solomon Empire\nWith Solomon's imminent revival, the Six Deities supported Trunsoest to transfer to Sequence 0 of Justiciar Pathway. Trunsoest also gained the support of the Sanguines through \"His\" marriage with the Blood Moon Queen Auernia. \n\nAlista Tudor met a dead end with no other choice. With the aid from Adam and Amon, \"He\" entrapped and killed all 3 Sequence 1 Angels of the Red Priest Pathway, switched \"His\" pathway and became Sequence 0 , but went mad as the cost of switching to a non-neighboring pathway. \n\nSolomon managed to completely resurrect and supposedly rebuild the Solomon Empire.\n\nWar of the Four Emperors\nThe Black Emperor, the Blood Emperor, and the Night Emperor all perished in the war one after another.\n\nTrivia\n*The King of the Five Seas Nast Solomon is rumored to be \"His\" descendant.\n\n \n\nSite Navigation\nCategory:Book One Characters\n\nCategory:Gods\n\nCategory:Deceased\nCategory:Human\n\nCategory:Solomon Family\nCategory:Four Emperors\nCategory:Book Two Characters",
+      "image_url": null
+    },
+    "Death": {
+      "fetched_at": "2026-12-21T05:53:57+00:00",
+      "text": "Salinger or Death was a Sequence 0 God of the Death Pathway. \"He\" was a Subsidiary God of the Annihilation Demonic Wolf Flegrea and later the Phoenix Ancestor Gregrace, known as the God of the Dead in the Second Epoch. \"He\" then founded and controlled the Balam Empire and was known as the Underworld Emperor. \"He\" later used the River of Eternal Darkness distributary to fuse with the Red Priest Pathway Uniqueness to create a brand new Great Old One path. This led to \"Him\" becoming a Half Great Old One, although \"He\" went mad as a result. \n\nSalinger perished at the end of the Pale Era of the Fourth Epoch, at the hands of the Seven Orthodox Gods.\n\nHonorific Name\nSymbol\n\"His\" symbol is the Inverted Mausoleum.\n\nAppearance\nIn the Rose Redemption Mural: A middle-aged man with facial features resembling the natives of the Southern Continent. \n\nPersonality\nAntigonus found Salinger to be gloomy and solitary, exuding a rotting and disgusting aura. \n\nBecause \"He\" was originally a Subsidiary God with mixed characteristics ( Sequence 2 + Sequence 2), even after expelling the characteristic, there would still be severe aftereffects. \"His\" mental state was never particularly good. \n\nHistory\nSecond Epoch\nIn the Second Epoch, \"He\" was known as the God of the Dead Salinger and was a Subsidiary God of the Annihilation Demonic Wolf Flegrea, but after Flegrea's death, \"He\" turned to the Phoenix Ancestor Gregrace. \"He\" was initially a mix of and . \n\nWhen Gregrace perished, \"She\" turned into fragments scattered across the Southern Continent. When Salinger acquired the characteristic, it had already changed hands twice, roughly around the year 24xx, which was over a hundred years before the end of the Second Epoch. \n\nThird Epoch\nIn the Third Epoch, \"He\" joined Rose Redemption as a Kings of Angels of the Subsidiary Gods faction under the Evernight Goddess, which eventually caused Ancient Sun God's death. \n\nFourth Epoch\nDuring the beginning of the Fourth Epoch, \"He\" advanced to Sequence 0 and became known as Death. At that time, all deities had \"Their\" own countries in poorer places and acknowledged the first Solomon Empire and the Black Emperor Solomon's rule over the Northern Continent in order to fight against opposing factions. Death had a conflict with the Evernight Goddess and the God of Combat. For the sake of balance, the Black Emperor also didn't attack the Southern Continent, and allowed Death to unite the plains and the ancient forest to build the Balam Empire. \n\n\"He\", along with the Black Emperor Solomon, Night Emperor Trunsoest, and Blood Emperor Tudor, participated in the War of the Four Emperors. In Tudor's last moment, \"He\" wanted to forcibly complete the merger with the Mirrored Original Creator, using this to pull all other Sefirot from the Western Continent, dragging the entire world to die, waiting for the Creator's symbolic manifestation in death. The Primordial Demoness decided to let \"Him\" die for a while, and then resurrect \"Him\" later. \"She\" dealt Tudor the critical blow, while Death completed \"His\" life's culling, sending \"His\" soul into the River of Eternal Darkness. After the War of the Four Emperors, Death was said to have benefited the most from the war, gaining the . \n\nDuring the Conflicts of the Seven Gods, Death relied on a distributary of the River of Eternal Darkness to forcibly accommodate the to create a brand new Great Old One path. This has the influence of the True Creator, as well as the Celestial Worthy of Heaven and Earth for Blessings who had once accommodated the River of Eternal Darkness which included the Death Pathway. After over a century of \"digestion\", \"He\" went mad, but also became a lot stronger, even stronger than the War of the Four Emperors era's True Creator. \"He\" wasn't able to resist the desire for converging with the Twilight and Evernight pathways, and then wanting to devour a certain few gods from among the Seven Gods. \n\nIn the middle of this era, the Primordial Demoness approached Death for an alliance. \"She\" wanted to manipulate the half-mad Death to collect the Blood Emperor's corpse in Fourth Epoch Trier, merge it with \"Himself\", and manipulate \"Him\" to touch the Special Mirror Worlds to resurrect the Blood Emperor. However, Death's forced accommodation of the caused an aberration in the Mirrored Original Creator, producing a certain self-awareness, which negatively affected \"Her\" state. \n* The reason for the Celestial Worthy's influence which eventually led to this aberration was to prevent the Primordial Demoness' plan regarding the Mirrored Original Creator. This is because if there were no mutation, and \"She\" continued down the path, succeeding would make \"Her\" the Mirrored Original Creator; failing would still birth the Mirrored Original Creator. With the aberration, now both sides have formed a certain balance until The Apocalypse, leading to new changes. \n\nSome time after Death went mad, \"He\" interacted with the Underworld Daoist, who guarded the River of Eternal Darkness and the Blood Emperor's afterimage. For some reason, \"He\" agreed to Naboredisleys request for help, causing \"His\" corpse to slumber in a special dream. Therefore, be it the Underworld Daoist or Naboredisley's corpse, even if they only had their instincts left, they would still treat the Eggers Family's bloodline specially. \n\nIn the Pale Era, Death and the Primordial Demoness joined forces to wreak havoc and create a catastrophe on the Northern Continent. The Seven Gods were defeated and retreated at every turn, until \"They\" eventually joined hands again. After a carefully schemed war with cataclysmic consequences, Death fell, the ocean between the Northern Continent and Southern Continent was widened by one fold, becoming the Berserk Sea that's perpetually engulfed by turbulent waves and storms, separating the North and South. \n\nFifth Epoch\nResurrection Plan\nThe Eggers Family are the descendants of Death, including Azik Eggers, the son of Death. Before \"He\" perished, Death left a piece of \"His\" soul in Azik in order to resurrect in the future. Numinous Episcopate had also been trying to revive Death by creating an Artificial Death from the . However, the Evernight Goddess eventually retrieved the . \n\nWhen Roselle created the Pale Death mask, \"He\" sensed that Death might not have completely perished, and might have left behind hidden means of revival involving the River of Eternal Darkness. It was later revealed that \"His\" death imprint was left wandering around the River. If another being accommodated the , and if Death couldn't use that opportunity to revive in \"Their\" body, \"His\" imprint would sink into the water of the River of Eternal Darkness and would further melt away. \n\n \nTranslations\nSite Navigation\nCategory:Gods\nCategory:Book One Characters\nCategory:Eggers Family\nCategory:Above the Sequence\nCategory:Book Two Characters\nCategory:Four Emperors\nCategory:Rose Redemption",
+      "image_url": null
+    },
+    "Paragon": {
+      "fetched_at": "2026-12-21T05:53:57+00:00",
+      "text": "",
+      "image_url": null
     }
   },
   "history": [],
   "trending_today": [
     {
       "topic": "Lord of the Mysteries",
-      "score": 6.9,
-      "mentions": 6,
+      "score": 5.5,
+      "mentions": 5,
       "reddit_mentions": 0,
       "reddit_velocity": 0.0,
-      "news_mentions": 6,
+      "news_mentions": 5,
       "youtube_uploads": 0
     }
   ],
@@ -1822,6 +1968,20 @@
       }
     },
     "2026-12-20": {
+      "planning": {
+        "gemini": 2
+      },
+      "writing": {
+        "gemini": 1
+      },
+      "qc": {
+        "gemini": 1
+      },
+      "editor": {
+        "gemini": 1
+      }
+    },
+    "2026-12-21": {
       "planning": {
         "gemini": 2
       },
