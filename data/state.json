@@ -35,68 +35,65 @@
   },
   "used_topics": {
     "lore_pathway:mother": "2026-12-15",
-    "lore_pathway:red_priest": "2026-12-15",
-    "lore_character:leonard": "2026-12-20",
+    "lore_pathway:red_priest": "2026-12-22",
+    "lore_character:leonard": "2026-12-22",
     "lore_character:audrey": "2026-12-15",
     "trivia:acting_method": "2026-12-20",
     "trivia:potion": "2026-12-19",
     "quiz:audrey_pathway": "2026-12-15",
     "lore_pathway:hanged_man": "2026-12-15",
     "lore_pathway:justiciar": "2026-12-15",
-    "lore_character:melissa": "2026-12-18",
-    "lore_character:cattleya": "2026-12-20",
+    "lore_character:melissa": "2026-12-22",
+    "lore_character:cattleya": "2026-12-22",
     "trivia:tarot_club": "2026-12-15",
     "trivia:author": "2026-12-15",
     "quiz:loen_capital": "2026-12-15",
     "lore_pathway:sun": "2026-12-15",
-    "lore_character:emlyn": "2026-12-18",
+    "lore_character:emlyn": "2026-12-22",
     "trivia:lose_control": "2026-12-21",
     "quiz:coi_hero": "2026-12-15",
     "lore_pathway:black_emperor": "2026-12-21",
-    "lore_character:alger": "2026-12-16",
+    "lore_character:alger": "2026-12-22",
     "trivia:sefirah": "2026-12-16",
     "quiz:emlyn_species": "2026-12-15",
-    "lore_pathway:paragon": "2026-12-21",
+    "lore_pathway:paragon": "2026-12-22",
     "lore_character:dunn": "2026-12-20",
     "trivia:sequences": "2026-12-18",
     "quiz:sun_sequence": "2026-12-15",
-    "lore_pathway:visionary": "2026-12-15",
-    "lore_pathway:hermit": "2026-12-15",
+    "lore_pathway:visionary": "2026-12-22",
+    "lore_pathway:hermit": "2026-12-22",
     "lore_pathway:fool": "2026-12-15",
     "lore_character:derrick": "2026-12-16",
-    "lore_character:klein": "2026-12-15",
+    "lore_character:klein": "2026-12-22",
     "trivia:circle_of_inevitability": "2026-12-15",
     "trivia:tingen": "2026-12-15",
     "quiz:klein_city": "2026-12-15",
-    "lore_pathway:death": "2026-12-21",
-    "lore_character:amon": "2026-12-21",
+    "lore_pathway:death": "2026-12-22",
+    "lore_character:amon": "2026-12-22",
     "trivia:glossary": "2026-12-15",
     "quiz:acting_method_quiz": "2026-12-15",
     "lore_pathway:white_tower": "2026-12-20",
-    "lore_character:lumian": "2026-12-21",
+    "lore_character:lumian": "2026-12-22",
     "trivia:gray_fog": "2026-12-17",
-    "lore_pathway:chained": "2026-12-16",
+    "lore_pathway:chained": "2026-12-22",
     "lore_pathway:darkness": "2026-12-16",
     "lore_character:benson": "2026-12-21",
     "lore_character:fors": "2026-12-16",
-    "trivia:nighthawks": "2026-12-16",
+    "trivia:nighthawks": "2026-12-22",
     "quiz:seer_name": "2026-12-16",
-    "lore_pathway:moon": "2026-12-16",
-    "lore_pathway:twilight_giant": "2026-12-16",
+    "lore_pathway:moon": "2026-12-22",
+    "lore_pathway:twilight_giant": "2026-12-22",
     "quiz:cattleya_name": "2026-12-16",
-    "lore_pathway:demoness": "2026-12-16",
+    "lore_pathway:demoness": "2026-12-22",
     "quiz:amon_pathway": "2026-12-17",
     "lore_pathway:wheel_of_fortune": "2026-12-20",
     "quiz:derrick_home": "2026-12-18",
-    "lore_pathway:tyrant": "2026-12-20",
+    "lore_pathway:tyrant": "2026-12-22",
     "lore_pathway:door": "2026-12-19",
     "lore_pathway:abyss": "2026-12-19",
     "lore_pathway:error": "2026-12-20"
   },
   "quota": {
-    "2026-12-18": {
-      "gemini": 6
-    },
     "2026-12-19": {
       "gemini": 6
     },
@@ -105,6 +102,9 @@
     },
     "2026-12-21": {
       "gemini": 5
+    },
+    "2026-12-22": {
+      "gemini": 3
     }
   },
   "llm_cache": {
@@ -468,13 +468,13 @@
     "terms": [],
     "updated_at": null
   },
-  "last_collect": "2026-12-21T05:53:20+00:00",
+  "last_collect": "2026-12-22T06:50:44+00:00",
   "last_publish": "2026-12-21T15:16:19+00:00",
   "stats": {
     "published": 41,
-    "llm_calls": 75,
-    "skipped": 4,
-    "collected": 99,
+    "llm_calls": 78,
+    "skipped": 5,
+    "collected": 105,
     "qc_passed": 17,
     "qc_rejected": 0
   },
@@ -551,44 +551,38 @@
       "ok": true,
       "items": 0,
       "error": "",
-      "elapsed": 0.09,
-      "at": "2026-12-21T05:53:20+00:00"
+      "elapsed": 0.26,
+      "at": "2026-12-22T06:50:44+00:00"
     },
     {
       "name": "fandom",
       "ok": true,
       "items": 5,
       "error": "",
-      "elapsed": 0.6,
-      "at": "2026-12-21T05:53:20+00:00"
+      "elapsed": 1.04,
+      "at": "2026-12-22T06:50:44+00:00"
     },
     {
       "name": "youtube",
       "ok": true,
       "items": 0,
       "error": "",
-      "elapsed": 0.73,
-      "at": "2026-12-21T05:53:20+00:00"
+      "elapsed": 1.82,
+      "at": "2026-12-22T06:50:44+00:00"
     },
     {
       "name": "news",
       "ok": true,
-      "items": 17,
+      "items": 8,
       "error": "",
-      "elapsed": 3.36,
-      "at": "2026-12-21T05:53:20+00:00"
+      "elapsed": 2.98,
+      "at": "2026-12-22T06:50:44+00:00"
     }
   ],
   "admin_offset": 917496216,
   "paused": false,
   "notes": [],
   "recent_openings": [
-    "یک رتبه‌بندی سلیقه‌ای و صادقانه درباره‌ی «در (Door)» (نه حکم رسمی داستان):",
-    "کدوم دو شخصیت بیشترین شباهت پنهان را به لومیان لی دارن؟",
-    "(داستانک طرفدارانه — ساخته‌ی ذهن یک طرفدار، نه رویداد رسمی)",
-    "«مسیر ورطه با «مجرم» شروع می‌شود؛ مسیری تاریک از گناه، فساد، خشونت و قدرت‌های شیطانی.»",
-    "طبق خبرهای تازه درباره‌ی فصل اول لرد آو د میستریز، صحبت از این است که رمان چطور به تصویر کشیده می‌شود.",
-    "مه روی خیابان‌های سنگ‌فرش‌شده نشسته و سکوت شهر انگار منتظر یک اتفاق کوچک است. در همین حال‌وهوا سراغ «دان اسمیت» می‌رویم: یه صحنه که باید دوباره بخونی: لحظه‌ای که دان اسمیت از خودش جلو زد",
     "نامه‌ی طرفدارانه (ساختگی، نه متن رسمی داستان):",
     "اشتباه رایج درباره‌ی کاتلیا که انصاف را ازش می‌گیرد",
     "افسانه‌ی رایج: خیلی‌ها فکر می‌کنند «برج سفید (White Tower)» را می‌شود با یک برچسب کوتاه شناخت.",
@@ -597,15 +591,15 @@
     "افسانه‌ی رایج: خیلی‌ها فکر می‌کنند «بنسون مورتی» را می‌شود با یک برچسب کوتاه شناخت.",
     "خبرگزاری‌ها از برنامه‌ی کرانچی‌رول برای پخش فصل دوم لرد آو د میستریز خبر دادن؛ اتفاقی که برای ما طرفدارها هم هیجان‌انگیزه و هم پر از استرس که چطور قراره اون فضای مه‌گرفته رو توی انیمه دربیارن.",
     "«مسیر مرگ با «گورکن» آغاز می‌شود و به ارواح، مردگان و مرز میان زندگی و مرگ مربوط است.…»",
-    "یک واقعیت: مسیر نمونه‌ی کامل با «دانشمند» شروع می‌شود؛ مسیری از اختراع، مهندسی، مکانیک و دانش کاربردی."
+    "یک واقعیت: مسیر نمونه‌ی کامل با «دانشمند» شروع می‌شود؛ مسیری از اختراع، مهندسی، مکانیک و دانش کاربردی.",
+    "نکته‌ای که اگر اول داستان می‌دانستی، همه‌چیز عوض می‌شد",
+    "یک فکر کوتاه: گاهی برای شناختن یک بخش از این داستان، کافی است یک جمله‌ی ساده را جدی بگیریم.",
+    "یک واقعیت: مسیر زنجیرشده با «زندانی» آغاز می‌شود؛ مسیری از محدودیت، رنج، مقاومت و رهایی.",
+    "(گفت‌وگوی طرفدارانه و ساختگی — نه نقل‌قول رسمی داستان)",
+    "افسانه‌ی رایج: خیلی‌ها فکر می‌کنند «رویابین (Visionary)» را می‌شود با یک برچسب کوتاه شناخت.",
+    "سه چیزی که ماه (Moon) را از بقیه‌ی مسیرها عجیب‌تر می‌کند؟"
   ],
   "recent_closings": [
-    "اگر جای در (Door) بودی، چه انتخابی می‌کردی؟",
-    "رأی‌ات را بزن یا دلیلت را کوتاه بنویس.",
-    "جزئیات کوچک این نکته را باید آرام‌آرام کشف کرد، نه با عجله.",
-    "و این دقیقاً همان جایی است که ورطه (Abyss) جذاب می‌شود.",
-    "به نظر من اگر این خبر دقیق باشد، بزرگ‌ترین نگرانی طرفدارها یعنی شتاب‌زدگی در روایت داستان برطرف می‌شود؛ چون این دنیا به وقت‌گذاتن روی جزئیات مه‌گرفته‌اش…",
-    "کدام جزئیات دان اسمیت برایت تازه بود؟",
     "این برداشت شخصی کانال است و می‌شود راحت با آن مخالفت کرد.",
     "یک نکته: کاتلیا بانویی مرموز و دانشمند است که در مسیر زاهد قرار دارد و کتابخانه‌ای از دانش پنهان گردآوری کرده است.",
     "اگر جای برج سفید (White Tower) بودی، چه انتخابی می‌کردی؟",
@@ -614,15 +608,15 @@
     "تا اینجا فقط لبه‌ی ماجرای بنسون مورتی را دیدیم؛ بقیه‌اش با خودت.",
     "راستش با شناختی که از کلاین و بدشانسی‌هاش داریم، فقط امیدوارم توی انیمه هم به اندازه‌ی کافی به جزئیات دقت کنن و همه‌چیز رو عجله‌ای جلو نبرن.",
     "و این دقیقاً همان جایی است که مرگ (Death) جذاب می‌شود.",
-    "نظر من: یک باور غلط درباره‌ی نمونه‌ی کامل (Paragon) که بهتره همین حالا اصلاحش کنیم"
+    "نظر من: یک باور غلط درباره‌ی نمونه‌ی کامل (Paragon) که بهتره همین حالا اصلاحش کنیم",
+    "برداشت من: شاهین‌های شب (Nighthawks) سازمانی برای مقابله با بیدلیورهای خطرناک و موجودات فراطبیعی هستند؛ کلاین در تینگن…",
+    "تا اینجا فقط لبه‌ی ماجرای کشیش سرخ (Red Priest) را دیدیم؛ بقیه‌اش با خودت.",
+    "نظر من: نامه‌ای خیالی از یک بیدلیور تازه‌کارِ زنجیرشده (Chained) به خودش در شب اول",
+    "جزئیات کوچک غول گرگ‌ومیش (Twilight Giant) را باید آرام‌آرام کشف کرد، نه با عجله.",
+    "این برداشت شخصی کانال است و می‌شود راحت با آن مخالفت کرد.",
+    "به نظر من ماه (Moon) هنوز جای حرف‌های زیادی دارد؛ همین حدس‌ها بخش قشنگ ماجراست."
   ],
   "recent_opening_sigs": [
-    "number:یک رتبه بندی سلیقه:2caa7928",
-    "question:کدوم دو شخصیت بیشترین:86f9c177",
-    "statement:داستانک طرفدارانه ساخته ی:cbf64c07",
-    "statement:مسیر ورطه با مجرم:689a29c9",
-    "statement:طبق خبرهای تازه درباره:039ed644",
-    "statement:مه روی خیابان های:34e57451",
     "question:نامه ی طرفدارانه ساختگی،:6f3834a0",
     "statement:اشتباه رایج درباره ی:4b4e1a2c",
     "myth:افسانه ی رایج خیلی:ce034968",
@@ -631,15 +625,15 @@
     "myth:افسانه ی رایج خیلی:ce034968",
     "statement:خبرگزاری ها از برنامه:b91240e4",
     "statement:مسیر مرگ با گورکن:dba1b646",
-    "number:یک واقعیت مسیر نمونه:9f7fa7af"
+    "number:یک واقعیت مسیر نمونه:9f7fa7af",
+    "statement:نکته ای که اگر:67379990",
+    "number:یک فکر کوتاه گاهی:3020df40",
+    "number:یک واقعیت مسیر زنجیرشده:cd07ac09",
+    "question:گفت وگوی طرفدارانه و:7c55a351",
+    "myth:افسانه ی رایج خیلی:ce034968",
+    "question:سه چیزی که ماه:6df5ef5d"
   ],
   "recent_closing_sigs": [
-    "question:چه انتخابی می کردی؟:99554357",
-    "statement:دلیلت را کوتاه بنویس:9daee65a",
-    "statement:کرد، نه با عجله:5f426f9c",
-    "statement:abyss جذاب می شود:36c0f0e1",
-    "statement:جزئیات مه گرفته اش:e5e919d8",
-    "question:اسمیت برایت تازه بود؟:ee790163",
     "statement:با آن مخالفت کرد:95a46f09",
     "statement:پنهان گردآوری کرده است:43b36577",
     "question:چه انتخابی می کردی؟:4c876067",
@@ -648,16 +642,16 @@
     "statement:بقیه اش با خودت:816690af",
     "statement:عجله ای جلو نبرن:9c23f1ae",
     "statement:death جذاب می شود:dc6951b9",
-    "statement:همین حالا اصلاحش کنیم:e323e20f"
+    "statement:همین حالا اصلاحش کنیم:e323e20f",
+    "statement:هستند؛ کلاین در تینگن:354e22a1",
+    "statement:بقیه اش با خودت:2a7b3e64",
+    "statement:خودش در شب اول:3c2ad128",
+    "statement:کرد، نه با عجله:48cb945c",
+    "statement:با آن مخالفت کرد:95a46f09",
+    "statement:ها بخش قشنگ ماجراست:05d4a9b2"
   ],
   "recent_emoji_sets": [],
   "recent_templates": [
-    "ranking",
-    "poll_prompt",
-    "mini_story",
-    "quote_paraphrase",
-    "fact_hot_take",
-    "story_first",
     "letter",
     "three_lines",
     "myth_vs_truth",
@@ -666,7 +660,13 @@
     "myth_vs_truth",
     "listicle",
     "quote_paraphrase",
-    "fact_hot_take"
+    "fact_hot_take",
+    "question_first",
+    "quote_paraphrase",
+    "fact_hot_take",
+    "dialogue",
+    "myth_vs_truth",
+    "question_first"
   ],
   "entity_cooldowns": {
     "klein moretti": "2026-12-16",
@@ -681,7 +681,7 @@
     "خطا (error)": "2026-12-17",
     "امیلین وایت": "2026-12-18",
     "ستمگر (tyrant)": "2026-12-18",
-    "این نکته": "2026-12-21",
+    "این نکته": "2026-12-22",
     "lord of mysteries season 2: faceless arc reveals new trailer, january 2027 release on crunchyroll": "2026-12-18",
     "دریک برگ": "2026-12-18",
     "ملیسا مورتی": "2026-12-18",
@@ -697,7 +697,12 @@
     "بنسون مورتی": "2026-12-21",
     "lord of mysteries will have season 2 on crunchyroll: all the details": "2026-12-21",
     "مرگ (death)": "2026-12-21",
-    "نمونه‌ی کامل (paragon)": "2026-12-21"
+    "نمونه‌ی کامل (paragon)": "2026-12-21",
+    "کشیش سرخ (red priest)": "2026-12-22",
+    "زنجیرشده (chained)": "2026-12-22",
+    "غول گرگ‌ومیش (twilight giant)": "2026-12-22",
+    "رویابین (visionary)": "2026-12-22",
+    "ماه (moon)": "2026-12-22"
   },
   "angle_usage": {
     "news-07": "2026-12-16",
@@ -708,7 +713,7 @@
     "news-03": "2026-12-17",
     "trivia-07": "2026-12-17",
     "character-05": "2026-12-17",
-    "pathway-11": "2026-12-17",
+    "pathway-11": "2026-12-22",
     "quiz-01": "2026-12-17",
     "character-12": "2026-12-18",
     "pathway-02": "2026-12-18",
@@ -720,18 +725,20 @@
     "pathway-06": "2026-12-19",
     "character-10": "2026-12-19",
     "trivia-10": "2026-12-19",
-    "pathway-04": "2026-12-19",
+    "pathway-04": "2026-12-22",
     "news-09": "2026-12-20",
     "character-03": "2026-12-20",
     "trivia-05": "2026-12-20",
     "character-01": "2026-12-20",
     "pathway-10": "2026-12-20",
-    "pathway-03": "2026-12-21",
+    "pathway-03": "2026-12-22",
     "trivia-04": "2026-12-21",
     "character-02": "2026-12-21",
     "news-01": "2026-12-21",
-    "pathway-09": "2026-12-21",
-    "pathway-07": "2026-12-21"
+    "pathway-09": "2026-12-22",
+    "pathway-07": "2026-12-21",
+    "trivia-09": "2026-12-22",
+    "pathway-08": "2026-12-22"
   },
   "proposed_angles": [
     {
@@ -883,6 +890,36 @@
       "type": "trivia",
       "text": "نکته‌ای مخفی درباره قدرت‌های فراتر از تصور آدام که کمتر کسی بهش دقت کرده",
       "proposed_at": "2026-12-21T05:53:56+00:00"
+    },
+    {
+      "type": "lore_pathway",
+      "text": "بررسی اینکه چرا مسیر بینش‌گر (Visionary) بیش از هر مسیر دیگه‌ای به دستکاری روانی وابسته است و نه قدرت تخریبی مستقیم.",
+      "proposed_at": "2026-12-22T06:51:22+00:00"
+    },
+    {
+      "type": "lore_character",
+      "text": "نگاهی به تراژدی پنهان پشت انتخاب‌های {entity} و اینکه چطور سرنوشتش از قبل توسط مهره‌های بالاتر تعیین شده بود.",
+      "proposed_at": "2026-12-22T06:51:22+00:00"
+    },
+    {
+      "type": "discussion",
+      "text": "کدوم راز تو لرد آو د میستریز هست که حتی بعد از خوندن کل رمان هنوز هم مبهم و حل‌نشده باقی مونده؟",
+      "proposed_at": "2026-12-22T06:51:22+00:00"
+    },
+    {
+      "type": "trivia",
+      "text": "جزئیات مخفی و عجیبی درباره ارباب ارواح (Spirit World) که توی روایت‌های اصلی کمتر بهشون پرداخته شده.",
+      "proposed_at": "2026-12-22T06:51:22+00:00"
+    },
+    {
+      "type": "mini_discussion",
+      "text": "اگر قرار بود فقط یکی از آرتیفکت‌های مهر و موم شده (Sealed Artifacts) رو توی دنیای واقعی همراه خودت داشته باشی، کدوم رو انتخاب می‌کردی؟",
+      "proposed_at": "2026-12-22T06:51:22+00:00"
+    },
+    {
+      "type": "quiz",
+      "text": "تست شناخت: آیا می‌تونی حدس بزنی کدوم نقل‌قول معروف مربوط به کدامین فرشته (Angel) در طول تاریخ کلیسای شب است؟",
+      "proposed_at": "2026-12-22T06:51:22+00:00"
     }
   ],
   "published_history": [
@@ -1523,6 +1560,37 @@
       "before": 6,
       "after": 6,
       "pre_filter_drops": {}
+    },
+    "2026-12-22": {
+      "applied": true,
+      "skipped": "",
+      "provider": "gemini:gemini-3.5-flash-lite",
+      "drops": [],
+      "dropped": [],
+      "order": [
+        "2026-12-22-trivia-nighthawks-c0b3",
+        "2026-12-22-if_liked-red_priest-2929",
+        "2026-12-22-sequence_ladder-chained-81cc",
+        "2026-12-22-lore_pathway-twilight_giant-299f",
+        "2026-12-22-if_liked-visionary-d5a8",
+        "2026-12-22-sequence_ladder-moon-39fb"
+      ],
+      "flags": [
+        {
+          "id": "2026-12-22-sequence_ladder-chained-81cc",
+          "flags": [
+            "robotic"
+          ],
+          "reason": "مقدمه ترکیبی واقعیت و نظر کمی کلیشه‌ای است و نیاز به بازنویسی دارد."
+        }
+      ],
+      "notes": [
+        "تنوع مسیرها و قالب‌ها بسیار خوب و متوازن است.",
+        "ترتیب انتشار به گونه‌ای تنظیم شده که مطالب مشابه پشت سر هم قرار نگیرند."
+      ],
+      "before": 6,
+      "after": 6,
+      "pre_filter_drops": {}
     }
   },
   "variety_log": {
@@ -1696,11 +1764,39 @@
         "short": 2
       },
       "adjacency_conflicts": 0
+    },
+    "2026-12-22": {
+      "score": 90.0,
+      "total": 6,
+      "types": {
+        "trivia": 1,
+        "if_liked": 2,
+        "sequence_ladder": 2,
+        "lore_pathway": 1
+      },
+      "type_distribution": {
+        "trivia": 16.7,
+        "if_liked": 33.3,
+        "sequence_ladder": 33.3,
+        "lore_pathway": 16.7
+      },
+      "repeated_entities": {},
+      "repeated_entities_week": {
+        "این نکته": 4
+      },
+      "wiki_share": 0.0,
+      "wiki_ratio_limit": 20.0,
+      "lengths": {
+        "short": 2,
+        "long": 1,
+        "medium": 3
+      },
+      "adjacency_conflicts": 0
     }
   },
   "content_plan": {
-    "date": "2026-12-21",
-    "theme": "هوای مه گرفته تینگن و کارت‌های تاروت توی جیب پالتو",
+    "date": "2026-12-22",
+    "theme": "سکوت مه آلود و زمستانی تینگن",
     "focus_kinds": [
       "news",
       "discussion",
@@ -1718,54 +1814,51 @@
       "lore_character": 1
     },
     "slot_notes": {
-      "morning": "شروع آروم روز با یک خبر کوتاه و حال‌وهوای سبک مه‌آلود",
-      "evening": "بحث و تبادل نظر درباره‌ی جزئیات دنیا و یک نظرسنجی سبک",
-      "night": "لور عمیق‌تر از مسیرها و شخصیت‌ها زیر نور مه خاکستری"
+      "morning": "شروع روز با یک خبر سبک و یک میم ملایم از بدشانسی کلاین.",
+      "evening": "بحث درباره جزئیات دنیا و یک نظرسنجی کوتاه در باشگاه تاروت.",
+      "night": "لور عمیق و خلوت شبانه با مه خاکستری."
     },
-    "reasoning": "ترکیبی متعادل از اخبار و بحث‌های جامعه با لور تمیز و دور از تکرار برای یک روز آرام در باشگاه تاروت.",
+    "reasoning": "فضای سرد و مه‌آلود زمستان تینگن با روحیات طرفدارانه کانال همخوانی دارد و از تکرار موارد اخیر پرهیز شده است.",
     "avoid": [
       "lore_pathway:fool",
-      "lore_pathway:error",
-      "lore_pathway:door",
       "lore_character:klein",
       "lore_character:amon",
-      "lore_character:audrey"
+      "lore_pathway:door",
+      "lore_pathway:error"
     ],
     "target": 6,
-    "created_at": "2026-12-21T05:53:26+00:00",
+    "created_at": "2026-12-22T06:50:55+00:00",
     "variety": {
-      "score": 95.0,
+      "score": 90.0,
       "total": 6,
       "types": {
-        "if_liked": 2,
         "trivia": 1,
-        "versus": 1,
-        "news": 1,
-        "sequence_ladder": 1
+        "if_liked": 2,
+        "sequence_ladder": 2,
+        "lore_pathway": 1
       },
       "type_distribution": {
-        "if_liked": 33.3,
         "trivia": 16.7,
-        "versus": 16.7,
-        "news": 16.7,
-        "sequence_ladder": 16.7
+        "if_liked": 33.3,
+        "sequence_ladder": 33.3,
+        "lore_pathway": 16.7
       },
       "repeated_entities": {},
       "repeated_entities_week": {
-        "این نکته": 3
+        "این نکته": 4
       },
       "wiki_share": 0.0,
       "wiki_ratio_limit": 20.0,
       "lengths": {
-        "medium": 3,
+        "short": 2,
         "long": 1,
-        "short": 2
+        "medium": 3
       },
       "adjacency_conflicts": 0
     },
     "image_sources": {
-      "needs_image": 4,
-      "none": 2
+      "none": 1,
+      "needs_image": 5
     }
   },
   "feedback": {
@@ -1807,7 +1900,12 @@
     "39": "2026-12-21-if_liked-black_emperor-6bf6",
     "40": "2026-12-21-versus-benson-9668",
     "41": "2026-12-21-sequence_ladder-death-6375",
-    "42": "2026-12-21-if_liked-paragon-bcea"
+    "42": "2026-12-21-if_liked-paragon-bcea",
+    "43": "2026-12-22-if_liked-red_priest-2929",
+    "44": "2026-12-22-sequence_ladder-chained-81cc",
+    "45": "2026-12-22-lore_pathway-twilight_giant-299f",
+    "46": "2026-12-22-if_liked-visionary-d5a8",
+    "47": "2026-12-22-sequence_ladder-moon-39fb"
   },
   "approvals": {},
   "channel_username": "LordOfMysteriesHub",
@@ -1916,6 +2014,16 @@
       "fetched_at": "2026-12-21T05:53:57+00:00",
       "text": "",
       "image_url": null
+    },
+    "Red Priest": {
+      "fetched_at": "2026-12-22T06:51:23+00:00",
+      "text": "Overview\nThe Red Priest Pathway contains war-related abilities. The Red represents War and Priest represents the \"ritualist of strength.\" They are experts with fire, traps, have enhanced strength and agility, can find and attack weaknesses, they are good at plotting conspiracies, and can provoke others into losing control.\n\nAt High-Sequences, they can transform into a blazing meteor to travel quickly, control the weather and turn fire into steel to manipulate it by will. They also have various crowd control skills and can unleash the true strength of an army, and conquering everything creating their own army from countless soldiers, and they become bishops and priests of the Essence of War. Their authority represents War and Destruction and this pathway also symbolises the masculine side of the Original Creator. \n\nThe Above the Sequence of the is the , and the corresponding Sefirah is the .\n\nSequence Levels\nPathway Symbol\n120px|leftThe official symbol of the . \n \n\nCorresponding Tarot Card\nCorresponding Ingredients\nMythical Creature Form\nFlaming Calamity Giant \n\nA giant, a representation of calamity, crafted from flames and various symbolic elements. \n\nA horrifying charred giant, engulfed in blazing purple flames, continuously emanating illusory symbols—lightning, hail, fog—the majestic purple flames and the iron-black metal body held inscrutable knowledge, representing countless real phenomena. \n\nNeighboring and Compatible Pathways\n Neighboring Pathways to the include:\n*Other Pathways under the :\n** \n*Pathways under the : \n** \n\n Compatible Pathways to the include, but might not be limited to, the following:\n*Pathways under the : \n** \n*Pathways under the : \n** \n*Pathways under the : \n** \n*Pathways under the : \n** \nNote:\n \n\nTrivia\n* In the Cosmos, besides the Red Priest Pathway, there are other Outer Deities' Pathways representing male/masculinity. \n* Throughout history, the Hunter Pathway Beyonders have always been the group with the highest injury rate, most of the damage they receive comes from their fellow Beyonders of the same sequence. \n* The True God of this pathway are titled 'God of War' and 'War Overlord'. \n\n \nSite Navigation\nCategory:Standard Pathways\nzh:猎人途径",
+      "image_url": null
+    },
+    "Visionary": {
+      "fetched_at": "2026-12-22T06:51:25+00:00",
+      "text": "",
+      "image_url": null
     }
   },
   "history": [],
@@ -2022,6 +2130,14 @@
       },
       "qc": {
         "gemini": 1
+      },
+      "editor": {
+        "gemini": 1
+      }
+    },
+    "2026-12-22": {
+      "planning": {
+        "gemini": 2
       },
       "editor": {
         "gemini": 1
