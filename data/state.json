@@ -34,21 +34,21 @@
     "url:b375498feb": "2026-12-21T05:53:20+00:00"
   },
   "used_topics": {
-    "lore_pathway:mother": "2026-12-23",
+    "lore_pathway:mother": "2026-12-24",
     "lore_pathway:red_priest": "2026-12-23",
     "lore_character:leonard": "2026-12-23",
     "lore_character:audrey": "2026-12-15",
     "trivia:acting_method": "2026-12-20",
     "trivia:potion": "2026-12-23",
     "quiz:audrey_pathway": "2026-12-15",
-    "lore_pathway:hanged_man": "2026-12-23",
+    "lore_pathway:hanged_man": "2026-12-24",
     "lore_pathway:justiciar": "2026-12-15",
-    "lore_character:melissa": "2026-12-23",
-    "lore_character:cattleya": "2026-12-23",
+    "lore_character:melissa": "2026-12-24",
+    "lore_character:cattleya": "2026-12-24",
     "trivia:tarot_club": "2026-12-15",
     "trivia:author": "2026-12-15",
     "quiz:loen_capital": "2026-12-15",
-    "lore_pathway:sun": "2026-12-15",
+    "lore_pathway:sun": "2026-12-24",
     "lore_character:emlyn": "2026-12-22",
     "trivia:lose_control": "2026-12-21",
     "quiz:coi_hero": "2026-12-15",
@@ -64,22 +64,22 @@
     "lore_pathway:hermit": "2026-12-22",
     "lore_pathway:fool": "2026-12-23",
     "lore_character:derrick": "2026-12-23",
-    "lore_character:klein": "2026-12-22",
+    "lore_character:klein": "2026-12-24",
     "trivia:circle_of_inevitability": "2026-12-15",
     "trivia:tingen": "2026-12-15",
     "quiz:klein_city": "2026-12-15",
     "lore_pathway:death": "2026-12-23",
-    "lore_character:amon": "2026-12-22",
+    "lore_character:amon": "2026-12-24",
     "trivia:glossary": "2026-12-15",
     "quiz:acting_method_quiz": "2026-12-15",
-    "lore_pathway:white_tower": "2026-12-20",
+    "lore_pathway:white_tower": "2026-12-24",
     "lore_character:lumian": "2026-12-23",
     "trivia:gray_fog": "2026-12-17",
     "lore_pathway:chained": "2026-12-23",
     "lore_pathway:darkness": "2026-12-16",
     "lore_character:benson": "2026-12-23",
-    "lore_character:fors": "2026-12-23",
-    "trivia:nighthawks": "2026-12-22",
+    "lore_character:fors": "2026-12-24",
+    "trivia:nighthawks": "2026-12-24",
     "quiz:seer_name": "2026-12-16",
     "lore_pathway:moon": "2026-12-22",
     "lore_pathway:twilight_giant": "2026-12-23",
@@ -90,13 +90,10 @@
     "quiz:derrick_home": "2026-12-18",
     "lore_pathway:tyrant": "2026-12-22",
     "lore_pathway:door": "2026-12-23",
-    "lore_pathway:abyss": "2026-12-23",
+    "lore_pathway:abyss": "2026-12-24",
     "lore_pathway:error": "2026-12-20"
   },
   "quota": {
-    "2026-12-20": {
-      "gemini": 5
-    },
     "2026-12-21": {
       "gemini": 5
     },
@@ -105,6 +102,9 @@
     },
     "2026-12-23": {
       "gemini": 3
+    },
+    "2026-12-24": {
+      "gemini": 5
     }
   },
   "llm_cache": {
@@ -468,14 +468,14 @@
     "terms": [],
     "updated_at": null
   },
-  "last_collect": "2026-12-23T06:15:01+00:00",
+  "last_collect": "2026-12-24T06:22:44+00:00",
   "last_publish": "2026-12-23T16:53:20+00:00",
   "stats": {
     "published": 46,
-    "llm_calls": 81,
+    "llm_calls": 86,
     "skipped": 6,
-    "collected": 110,
-    "qc_passed": 17,
+    "collected": 112,
+    "qc_passed": 18,
     "qc_rejected": 0
   },
   "failures": [
@@ -551,40 +551,38 @@
       "ok": true,
       "items": 0,
       "error": "",
-      "elapsed": 0.34,
-      "at": "2026-12-23T06:15:01+00:00"
+      "elapsed": 0.41,
+      "at": "2026-12-24T06:22:44+00:00"
     },
     {
       "name": "youtube",
       "ok": true,
       "items": 0,
       "error": "",
-      "elapsed": 0.45,
-      "at": "2026-12-23T06:15:01+00:00"
+      "elapsed": 0.72,
+      "at": "2026-12-24T06:22:44+00:00"
     },
     {
       "name": "fandom",
       "ok": true,
       "items": 5,
       "error": "",
-      "elapsed": 0.76,
-      "at": "2026-12-23T06:15:01+00:00"
+      "elapsed": 0.93,
+      "at": "2026-12-24T06:22:44+00:00"
     },
     {
       "name": "news",
       "ok": true,
       "items": 6,
       "error": "",
-      "elapsed": 3.04,
-      "at": "2026-12-23T06:15:01+00:00"
+      "elapsed": 3.01,
+      "at": "2026-12-24T06:22:44+00:00"
     }
   ],
   "admin_offset": 917496216,
   "paused": false,
   "notes": [],
   "recent_openings": [
-    "افسانه‌ی رایج: خیلی‌ها فکر می‌کنند «بنسون مورتی» را می‌شود با یک برچسب کوتاه شناخت.",
-    "خبرگزاری‌ها از برنامه‌ی کرانچی‌رول برای پخش فصل دوم لرد آو د میستریز خبر دادن؛ اتفاقی که برای ما طرفدارها هم هیجان‌انگیزه و هم پر از استرس که چطور قراره اون فضای مه‌گرفته رو توی انیمه دربیارن.",
     "«مسیر مرگ با «گورکن» آغاز می‌شود و به ارواح، مردگان و مرز میان زندگی و مرگ مربوط است.…»",
     "یک واقعیت: مسیر نمونه‌ی کامل با «دانشمند» شروع می‌شود؛ مسیری از اختراع، مهندسی، مکانیک و دانش کاربردی.",
     "نکته‌ای که اگر اول داستان می‌دانستی، همه‌چیز عوض می‌شد",
@@ -597,11 +595,11 @@
     "اشتباه رایج درباره‌ی قوانین مه و پوتین‌ها",
     "کوچک‌ترین جزئیات رفتاری فورس وال که کل شخصیتش را لو می‌دهد",
     "یک رتبه‌بندی سلیقه‌ای و صادقانه درباره‌ی «مادر (Mother)» (نه حکم رسمی داستان):",
-    "مه روی خیابان‌های سنگ‌فرش‌شده نشسته و سکوت شهر انگار منتظر یک اتفاق کوچک است. در همین حال‌وهوا سراغ «احمق (Fool)» می‌رویم: اشتباه رایج درباره‌ی احمق (Fool) که تازه بعد از چند فصل معلوم می‌شود"
+    "مه روی خیابان‌های سنگ‌فرش‌شده نشسته و سکوت شهر انگار منتظر یک اتفاق کوچک است. در همین حال‌وهوا سراغ «احمق (Fool)» می‌رویم: اشتباه رایج درباره‌ی احمق (Fool) که تازه بعد از چند فصل معلوم می‌شود",
+    "کارت تاروت امروز برای ما افتاده رو به «خورشید (Sun)». بگذار یک بار دیگر تأکید کنم؛ این فقط یک خوانش طرفدارانه و ذهنیت شخصی‌ است، نه یک پیش‌بینی رسمی از کتاب.",
+    "«شاهین‌های شب (Nighthawks) سازمانی برای مقابله با بیدلیورهای خطرناک و موجودات فراطبیعی هستند؛ کلاین در تینگن…»"
   ],
   "recent_closings": [
-    "تا اینجا فقط لبه‌ی ماجرای بنسون مورتی را دیدیم؛ بقیه‌اش با خودت.",
-    "راستش با شناختی که از کلاین و بدشانسی‌هاش داریم، فقط امیدوارم توی انیمه هم به اندازه‌ی کافی به جزئیات دقت کنن و همه‌چیز رو عجله‌ای جلو نبرن.",
     "و این دقیقاً همان جایی است که مرگ (Death) جذاب می‌شود.",
     "نظر من: یک باور غلط درباره‌ی نمونه‌ی کامل (Paragon) که بهتره همین حالا اصلاحش کنیم",
     "برداشت من: شاهین‌های شب (Nighthawks) سازمانی برای مقابله با بیدلیورهای خطرناک و موجودات فراطبیعی هستند؛ کلاین در تینگن…",
@@ -614,11 +612,11 @@
     "یک نکته: برای ساخت پوتین به ماده‌ی اصلی، مواد کمکی و ویژگی بیدلیور نیاز است؛ همین موضوع باعث می‌شود ارتقا در سکانس‌ها هم گران…",
     "برداشت من: فورس وال نویسنده‌ای جوان و کمی تنبل است که برای فرار از بدهی و ماجراجویی، مسیر در را انتخاب می‌کند.",
     "تو کدام برداشت را از مادر (Mother) داری؟",
-    "این برداشت شخصی کانال است و می‌شود راحت با آن مخالفت کرد."
+    "این برداشت شخصی کانال است و می‌شود راحت با آن مخالفت کرد.",
+    "برداشت من این است و می‌شود راحت با آن مخالفت کرد.",
+    "و این دقیقاً همان جایی است که این نکته جذاب می‌شود."
   ],
   "recent_opening_sigs": [
-    "myth:افسانه ی رایج خیلی:ce034968",
-    "statement:خبرگزاری ها از برنامه:b91240e4",
     "statement:مسیر مرگ با گورکن:dba1b646",
     "number:یک واقعیت مسیر نمونه:9f7fa7af",
     "statement:نکته ای که اگر:67379990",
@@ -631,11 +629,11 @@
     "statement:اشتباه رایج درباره ی:19092654",
     "statement:کوچک ترین جزئیات رفتاری:8d4c2840",
     "number:یک رتبه بندی سلیقه:2caa7928",
-    "statement:مه روی خیابان های:34e57451"
+    "statement:مه روی خیابان های:34e57451",
+    "statement:کارت تاروت امروز برای:40cc84f3",
+    "statement:شاهین های شب nighthawks:0b32fcaf"
   ],
   "recent_closing_sigs": [
-    "statement:بقیه اش با خودت:816690af",
-    "statement:عجله ای جلو نبرن:9c23f1ae",
     "statement:death جذاب می شود:dc6951b9",
     "statement:همین حالا اصلاحش کنیم:e323e20f",
     "statement:هستند؛ کلاین در تینگن:354e22a1",
@@ -648,12 +646,12 @@
     "statement:سکانس ها هم گران:51f50abb",
     "statement:را انتخاب می کند:d6add09a",
     "question:از مادر mother داری؟:4d888257",
-    "statement:با آن مخالفت کرد:95a46f09"
+    "statement:با آن مخالفت کرد:95a46f09",
+    "statement:با آن مخالفت کرد:b4cde56c",
+    "statement:نکته جذاب می شود:b098998d"
   ],
   "recent_emoji_sets": [],
   "recent_templates": [
-    "myth_vs_truth",
-    "listicle",
     "quote_paraphrase",
     "fact_hot_take",
     "question_first",
@@ -666,7 +664,9 @@
     "three_lines",
     "question_first",
     "ranking",
-    "story_first"
+    "story_first",
+    "tarot_card",
+    "quote_paraphrase"
   ],
   "entity_cooldowns": {
     "klein moretti": "2026-12-16",
@@ -681,7 +681,7 @@
     "خطا (error)": "2026-12-17",
     "امیلین وایت": "2026-12-18",
     "ستمگر (tyrant)": "2026-12-18",
-    "این نکته": "2026-12-23",
+    "این نکته": "2026-12-24",
     "lord of mysteries season 2: faceless arc reveals new trailer, january 2027 release on crunchyroll": "2026-12-18",
     "دریک برگ": "2026-12-18",
     "ملیسا مورتی": "2026-12-18",
@@ -706,7 +706,8 @@
     "مرد به‌دارآویخته (hanged man)": "2026-12-23",
     "فورس وال": "2026-12-23",
     "مادر (mother)": "2026-12-23",
-    "احمق (fool)": "2026-12-23"
+    "احمق (fool)": "2026-12-23",
+    "خورشید (sun)": "2026-12-24"
   },
   "angle_usage": {
     "news-07": "2026-12-16",
@@ -743,7 +744,9 @@
     "pathway-07": "2026-12-21",
     "trivia-09": "2026-12-22",
     "pathway-08": "2026-12-23",
-    "trivia-03": "2026-12-23"
+    "trivia-03": "2026-12-23",
+    "pathway-12": "2026-12-24",
+    "trivia-02": "2026-12-24"
   },
   "proposed_angles": [
     {
@@ -955,6 +958,36 @@
       "type": "lore_pathway",
       "text": "چرا مسیر دردار (Door) بیشتر از اینکه درباره‌ی سفر باشه، درباره‌ی قفل کردن بقیه است؟",
       "proposed_at": "2026-12-23T06:15:24+00:00"
+    },
+    {
+      "type": "lore_pathway",
+      "text": "تحلیل قدرت‌های پنهان مسیر بینش‌ور (Spectator) و شباهت‌های آن به روان‌کاوی مدرن در لرد آو د میستریز",
+      "proposed_at": "2026-12-24T06:23:21+00:00"
+    },
+    {
+      "type": "trivia",
+      "text": "بررسی ریشه‌های اسطوره‌ای و تاریخی لقب «احمق» (The Fool) در تاروت و ارتباط آن با تصمیمات کلین مورتی",
+      "proposed_at": "2026-12-24T06:23:21+00:00"
+    },
+    {
+      "type": "discussion",
+      "text": "کدام Artifact مهروموم‌شده (Sealed Artifact) در داستان بیشترین پتانسیل خطر را برای کاربرش دارد؟",
+      "proposed_at": "2026-12-24T06:23:21+00:00"
+    },
+    {
+      "type": "lore_character",
+      "text": "نگاهی به تراژدی پنهان پشت سرگذشت آمون (Amon) و تاثیر کودکی بر شکل‌گیری شخصیت او",
+      "proposed_at": "2026-12-24T06:23:21+00:00"
+    },
+    {
+      "type": "quiz",
+      "text": "چالش تشخیص نقل‌قول: این جمله معروف درباره قوانین جهان‌های فرعی را کدام کاراکتر بیان کرده است؟",
+      "proposed_at": "2026-12-24T06:23:21+00:00"
+    },
+    {
+      "type": "meme_art",
+      "text": "ترند مقایسه وضعیت روحی کلین مورتی در آغاز هفته با پایان هفته و مواجهه با پالادیوم",
+      "proposed_at": "2026-12-24T06:23:21+00:00"
     }
   ],
   "published_history": [
@@ -1736,6 +1769,34 @@
       "before": 5,
       "after": 5,
       "pre_filter_drops": {}
+    },
+    "2026-12-24": {
+      "applied": true,
+      "skipped": "",
+      "provider": "gemini:gemini-3.5-flash-lite",
+      "drops": [],
+      "dropped": [],
+      "order": [
+        "2026-12-24-lore_pathway-sun-b760",
+        "2026-12-24-trivia-nighthawks-8b75"
+      ],
+      "flags": [
+        {
+          "id": "2026-12-24-trivia-nighthawks-8b75",
+          "flags": [
+            "weak_hook",
+            "robotic"
+          ],
+          "reason": "عنوان و خط اول بسیار گنگ و کلیشه‌ای هستند و جذابیت کافی ندارند."
+        }
+      ],
+      "notes": [
+        "تنوع موضوعی بین پت‌وی خورشید و تریویا برقرار است.",
+        "پست دوم نیاز به بازنویسی قلاب (hook) دارد تا تاثیرگذارتر شود."
+      ],
+      "before": 2,
+      "after": 2,
+      "pre_filter_drops": {}
     }
   },
   "variety_log": {
@@ -1964,14 +2025,39 @@
         "short": 2
       },
       "adjacency_conflicts": 0
+    },
+    "2026-12-24": {
+      "score": 100.0,
+      "total": 2,
+      "types": {
+        "lore_pathway": 1,
+        "trivia": 1
+      },
+      "type_distribution": {
+        "lore_pathway": 50.0,
+        "trivia": 50.0
+      },
+      "repeated_entities": {},
+      "repeated_entities_week": {
+        "این نکته": 6
+      },
+      "wiki_share": 0.0,
+      "wiki_ratio_limit": 20.0,
+      "lengths": {
+        "medium": 1,
+        "short": 1
+      },
+      "adjacency_conflicts": 0
     }
   },
   "content_plan": {
-    "date": "2026-12-23",
-    "theme": "سکوت مه و راه طولانی پوتین‌ها",
+    "date": "2026-12-24",
+    "theme": "هوای مه گرفته و پوتین‌های سخت زمستانی در تینگن",
     "focus_kinds": [
       "news",
       "discussion",
+      "mini_discussion",
+      "meme_art",
       "lore_pathway",
       "lore_character"
     ],
@@ -1984,53 +2070,48 @@
       "lore_character": 1
     },
     "slot_notes": {
-      "morning": "یک خبر کوتاه و خلوت از حواشی داستان با لحنی آرام.",
-      "evening": "یک بحث باز و صمیمی درباره انتخاب‌های سخت مسیرها و یک نظرسنجی سبک.",
-      "night": "بررسی عمیق و خلوت یک مسیر و یک چهره دور از تکرار."
+      "morning": "شروع آرام و سبک روز با یک میم یا هنر طنز درباره بدشانسی‌های کلاین و هوای مه‌آلود.",
+      "evening": "بحث و تبادل نظر پیرامون دنیای داستان و یک نظرخواهی کوچک درباره انتخاب‌های سخت مسیرها.",
+      "night": "لور عمیق و خلوت شبانه درباره یک مسیر و شخصیت تازه که تکراری نباشد."
     },
-    "reasoning": "امروز روی تعادل بین محتوای اجتماعی و لور بکر تمرکز داریم و از تکرار موارد هفتۀ قبل پرهیز می‌کنیم.",
+    "reasoning": "امروز با حفظ تعادل ترکیب پایه، از تکرار مسیرها و شخصیت‌های روزهای قبل پرهیز می‌کنیم تا فضا تازه بماند.",
     "avoid": [
-      "lore_pathway:red_priest",
-      "lore_character:leonard",
-      "lore_character:melissa",
+      "lore_pathway:fool",
+      "lore_pathway:door",
+      "lore_pathway:error",
       "lore_character:klein",
       "lore_character:amon",
-      "lore_pathway:visionary",
-      "lore_pathway:door",
-      "lore_pathway:error"
+      "lore_character:melissa",
+      "lore_character:leonard"
     ],
     "target": 6,
-    "created_at": "2026-12-23T06:15:08+00:00",
+    "created_at": "2026-12-24T06:22:50+00:00",
     "variety": {
-      "score": 94.0,
-      "total": 5,
+      "score": 100.0,
+      "total": 2,
       "types": {
-        "if_liked": 2,
-        "trivia": 1,
-        "lore_character": 1,
-        "sequence_ladder": 1
+        "lore_pathway": 1,
+        "trivia": 1
       },
       "type_distribution": {
-        "if_liked": 40.0,
-        "trivia": 20.0,
-        "lore_character": 20.0,
-        "sequence_ladder": 20.0
+        "lore_pathway": 50.0,
+        "trivia": 50.0
       },
       "repeated_entities": {},
       "repeated_entities_week": {
-        "این نکته": 5
+        "این نکته": 6
       },
       "wiki_share": 0.0,
       "wiki_ratio_limit": 20.0,
       "lengths": {
-        "medium": 3,
-        "short": 2
+        "medium": 1,
+        "short": 1
       },
       "adjacency_conflicts": 0
     },
     "image_sources": {
-      "needs_image": 3,
-      "none": 2
+      "needs_image": 1,
+      "none": 1
     }
   },
   "feedback": {
@@ -2080,7 +2161,8 @@
     "47": "2026-12-22-sequence_ladder-moon-39fb",
     "48": "2026-12-23-if_liked-hanged_man-2ef3",
     "49": "2026-12-23-sequence_ladder-mother-ce7f",
-    "50": "2026-12-23-if_liked-fool-8838"
+    "50": "2026-12-23-if_liked-fool-8838",
+    "51": "2026-12-24-lore_pathway-sun-b760"
   },
   "approvals": {},
   "channel_username": "LordOfMysteriesHub",
@@ -2214,6 +2296,11 @@
       "fetched_at": "2026-12-23T06:15:25+00:00",
       "text": "",
       "image_url": null
+    },
+    "Sun": {
+      "fetched_at": "2026-12-24T06:22:51+00:00",
+      "text": "",
+      "image_url": null
     }
   },
   "history": [],
@@ -2336,6 +2423,20 @@
     "2026-12-23": {
       "planning": {
         "gemini": 2
+      },
+      "editor": {
+        "gemini": 1
+      }
+    },
+    "2026-12-24": {
+      "planning": {
+        "gemini": 2
+      },
+      "writing": {
+        "gemini": 1
+      },
+      "qc": {
+        "gemini": 1
       },
       "editor": {
         "gemini": 1
