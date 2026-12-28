@@ -39,17 +39,19 @@
     "news:bing:76f8957516": "2026-12-26T06:11:49+00:00",
     "url:76f8957516": "2026-12-26T06:11:49+00:00",
     "news:bing:3ee85c2574": "2026-12-27T05:58:52+00:00",
-    "url:3ee85c2574": "2026-12-27T05:58:52+00:00"
+    "url:3ee85c2574": "2026-12-27T05:58:52+00:00",
+    "news:bing:b11cdf1660": "2026-12-28T06:55:59+00:00",
+    "url:b11cdf1660": "2026-12-28T06:55:59+00:00"
   },
   "used_topics": {
     "lore_pathway:mother": "2026-12-24",
     "lore_pathway:red_priest": "2026-12-23",
-    "lore_character:leonard": "2026-12-23",
+    "lore_character:leonard": "2026-12-28",
     "lore_character:audrey": "2026-12-27",
     "trivia:acting_method": "2026-12-20",
     "trivia:potion": "2026-12-23",
     "quiz:audrey_pathway": "2026-12-15",
-    "lore_pathway:hanged_man": "2026-12-24",
+    "lore_pathway:hanged_man": "2026-12-28",
     "lore_pathway:justiciar": "2026-12-25",
     "lore_character:melissa": "2026-12-25",
     "lore_character:cattleya": "2026-12-24",
@@ -57,18 +59,18 @@
     "trivia:author": "2026-12-27",
     "quiz:loen_capital": "2026-12-26",
     "lore_pathway:sun": "2026-12-24",
-    "lore_character:emlyn": "2026-12-27",
+    "lore_character:emlyn": "2026-12-28",
     "trivia:lose_control": "2026-12-21",
     "quiz:coi_hero": "2026-12-15",
-    "lore_pathway:black_emperor": "2026-12-23",
-    "lore_character:alger": "2026-12-26",
+    "lore_pathway:black_emperor": "2026-12-28",
+    "lore_character:alger": "2026-12-28",
     "trivia:sefirah": "2026-12-27",
     "quiz:emlyn_species": "2026-12-25",
-    "lore_pathway:paragon": "2026-12-22",
-    "lore_character:dunn": "2026-12-23",
-    "trivia:sequences": "2026-12-18",
-    "quiz:sun_sequence": "2026-12-15",
-    "lore_pathway:visionary": "2026-12-23",
+    "lore_pathway:paragon": "2026-12-28",
+    "lore_character:dunn": "2026-12-28",
+    "trivia:sequences": "2026-12-28",
+    "quiz:sun_sequence": "2026-12-28",
+    "lore_pathway:visionary": "2026-12-28",
     "lore_pathway:hermit": "2026-12-27",
     "lore_pathway:fool": "2026-12-23",
     "lore_character:derrick": "2026-12-23",
@@ -76,17 +78,17 @@
     "trivia:circle_of_inevitability": "2026-12-26",
     "trivia:tingen": "2026-12-26",
     "quiz:klein_city": "2026-12-15",
-    "lore_pathway:death": "2026-12-23",
-    "lore_character:amon": "2026-12-24",
+    "lore_pathway:death": "2026-12-28",
+    "lore_character:amon": "2026-12-28",
     "trivia:glossary": "2026-12-25",
     "quiz:acting_method_quiz": "2026-12-15",
     "lore_pathway:white_tower": "2026-12-24",
-    "lore_character:lumian": "2026-12-23",
+    "lore_character:lumian": "2026-12-28",
     "trivia:gray_fog": "2026-12-27",
     "lore_pathway:chained": "2026-12-23",
-    "lore_pathway:darkness": "2026-12-26",
-    "lore_character:benson": "2026-12-23",
-    "lore_character:fors": "2026-12-24",
+    "lore_pathway:darkness": "2026-12-28",
+    "lore_character:benson": "2026-12-28",
+    "lore_character:fors": "2026-12-28",
     "trivia:nighthawks": "2026-12-24",
     "quiz:seer_name": "2026-12-16",
     "lore_pathway:moon": "2026-12-27",
@@ -102,9 +104,6 @@
     "lore_pathway:error": "2026-12-20"
   },
   "quota": {
-    "2026-12-24": {
-      "gemini": 5
-    },
     "2026-12-25": {
       "gemini": 7
     },
@@ -112,6 +111,9 @@
       "gemini": 5
     },
     "2026-12-27": {
+      "gemini": 5
+    },
+    "2026-12-28": {
       "gemini": 5
     }
   },
@@ -500,6 +502,24 @@
         "provider": "gemini",
         "model": "gemini-3.5-flash-lite"
       }
+    },
+    "cad0ed3084e9775dde7e84c21679c3f8": {
+      "created_at": "2026-12-28T06:56:26+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "result": {
+        "data": {
+          "hook_title": "بازگشت مه به صفحه نمایش",
+          "body": "خبرهای تازه از بازگشت انیمه لرد آو د میستریز در ژانویه ۲۰۲۷ روی کرانچی‌رول حکایت دارند؛ انتقالی از تینگن به کوچه‌های تاریک باکلند که کلاین مورتی را درگیر توطئه‌های جدید می‌کند.…",
+          "spoiler_level": "anime",
+          "spoiler_reason": "Covers season 2 release news and Backlund transition, safe for donghua viewers.",
+          "hashtags": [
+            "#لرد_آو_د_میستریز"
+          ]
+        },
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite"
+      }
     }
   },
   "youtube_channels": [
@@ -549,14 +569,14 @@
     "terms": [],
     "updated_at": null
   },
-  "last_collect": "2026-12-27T05:58:52+00:00",
+  "last_collect": "2026-12-28T06:55:59+00:00",
   "last_publish": "2026-12-27T19:56:48+00:00",
   "stats": {
     "published": 57,
-    "llm_calls": 103,
+    "llm_calls": 108,
     "skipped": 6,
-    "collected": 127,
-    "qc_passed": 22,
+    "collected": 131,
+    "qc_passed": 23,
     "qc_rejected": 0
   },
   "failures": [
@@ -632,42 +652,38 @@
       "ok": true,
       "items": 0,
       "error": "",
-      "elapsed": 0.56,
-      "at": "2026-12-27T05:58:52+00:00"
+      "elapsed": 0.54,
+      "at": "2026-12-28T06:55:59+00:00"
     },
     {
       "name": "fandom",
       "ok": true,
       "items": 5,
       "error": "",
-      "elapsed": 1.2,
-      "at": "2026-12-27T05:58:52+00:00"
-    },
-    {
-      "name": "news",
-      "ok": true,
-      "items": 12,
-      "error": "",
-      "elapsed": 3.24,
-      "at": "2026-12-27T05:58:52+00:00"
+      "elapsed": 0.86,
+      "at": "2026-12-28T06:55:59+00:00"
     },
     {
       "name": "youtube",
       "ok": true,
       "items": 0,
       "error": "",
-      "elapsed": 3.95,
-      "at": "2026-12-27T05:58:52+00:00"
+      "elapsed": 1.36,
+      "at": "2026-12-28T06:55:59+00:00"
+    },
+    {
+      "name": "news",
+      "ok": true,
+      "items": 10,
+      "error": "",
+      "elapsed": 16.35,
+      "at": "2026-12-28T06:55:59+00:00"
     }
   ],
   "admin_offset": 917496216,
   "paused": false,
   "notes": [],
   "recent_openings": [
-    "طبق خبرهای تازه، فصل دوم لرد آو د میستریز تریلر و تاریخ پخش گرفت. راستش این یعنی کیفیت اقتباس‌ها بالاخره دارد جدی‌تر گرفته می‌شود و مه تینگن قرار است دیدنی‌تر روی صفحه بیاید.",
-    "یک نامه‌ی خیالی و طرفدارانه",
-    "یک فهرست کوتاه از نکته‌هایی که درباره‌ی «آدری هال» برایم مهم‌اند:",
-    "(داستانک طرفدارانه — ساخته‌ی ذهن یک طرفدار، نه رویداد رسمی)",
     "مه روی خیابان‌های سنگ‌فرش‌شده نشسته و سکوت شهر انگار منتظر یک اتفاق کوچک است. در همین حال‌وهوا سراغ «این نکته» می‌رویم: سه خط کوتاه درباره‌ی نکته‌ای که ارزش یادداشت‌کردن دارد",
     "خبرگزاری‌ها از انتشار تریلر جدید فصل دوم انیمه لرد آو د میستریز و تاریخ پخشش در شانزدهم ژانویه ۲۰۲۷ با دوبله انگلیسی خبر داده‌اند.",
     "یک سؤال کوتاه از دنیای LotM؛ حدس اولت را بزن",
@@ -678,13 +694,13 @@
     "خبرگزاری‌ها از انتشار تریلر جدید فصل دوم لرد آو د میستریز و تاریخ پخش آن در شانزدهم ژانویه همراه با دوبله‌ی انگلیسی خبر داده‌اند؛ خبری که بالاخره سکوت طولانی‌ مدت تولید را شکست. راستش این یعنی کار جدی‌تر شده، اما بیا این خبر را از زبان دو ن",
     "کدام گزینه را بیشتر دوست داری؟ نتیجه را با هم ببینیم",
     "افسانه‌ی رایج: خیلی‌ها فکر می‌کنند «زاهد (Hermit)» را می‌شود با یک برچسب کوتاه شناخت.",
-    "چالش کوچک امروز: دانشت را محک بزن"
+    "چالش کوچک امروز: دانشت را محک بزن",
+    "خبرهای تازه از بازگشت انیمه لرد آو د میستریز در ژانویه ۲۰۲۷ روی کرانچی‌رول حکایت دارند؛ انتقالی از تینگن به کوچه‌های تاریک باکلند که کلاین مورتی را درگیر توطئه‌های جدید می‌کند.…",
+    "کوییز امروز: کدوم گزینه به این موضوع نزدیک‌تر است؟",
+    "یک رتبه‌بندی سلیقه‌ای و صادقانه درباره‌ی «لئونارد میچل» (نه حکم رسمی داستان):",
+    "یک کارت تاروت طرفدارانه برای امروز: «امیلین وایت»."
   ],
   "recent_closings": [
-    "طبق خبرهای تازه، فصل دوم لرد آو د میستریز تریلر و تاریخ پخش گرفت. راستش این یعنی کیفیت اقتباس‌ها بالاخره دارد جدی‌تر گرفته می‌شود و مه تینگن قرار است دیدنی‌تر روی صفحه بیاید.",
-    "این یک نامه‌ی کاملاً تخیلی است و ربطی به نامه‌های رسمی داستان ندارد.",
-    "تو کدام برداشت را از آدری هال داری؟",
-    "این برداشت شخصی کانال است و می‌شود راحت با آن مخالفت کرد.",
     "به نظر من این نکته هنوز جای حرف‌های زیادی دارد؛ همین حدس‌ها بخش قشنگ ماجراست.",
     "این فقط یک نگاه احتیاط‌آمیز از طرف کسی است که سال‌هاست داستان را دنبال می‌کند.",
     "جواب را با حدس اولت انتخاب کن؛ بعد از رأی‌گیری توضیح کوتاه را می‌بینی.",
@@ -695,13 +711,13 @@
     "به نظر من این یعنی کیفیت اقتباس‌ها بالاخره دارد جدی‌تر گرفته می‌شود و مه تینگن قرار است دیدنی‌تر روی صفحه بیاید.",
     "برداشت من: مسیر ماه با «داروساز» شروع می‌شود؛ مسیری از خون، ماه، دگرگونی و موجودات شب.…",
     "کدام جزئیات زاهد (Hermit) برایت تازه بود؟",
-    "جواب را با حدس اولت انتخاب کن؛ بعد از رأی‌گیری توضیح کوتاه را می‌بینی."
+    "جواب را با حدس اولت انتخاب کن؛ بعد از رأی‌گیری توضیح کوتاه را می‌بینی.",
+    "خبرهای تازه از بازگشت انیمه لرد آو د میستریز در ژانویه ۲۰۲۷ روی کرانچی‌رول حکایت دارند؛ انتقالی از تینگن به کوچه‌های تاریک باکلند که کلاین مورتی را درگیر توطئه‌های جدید می‌کند.…",
+    "جواب را با حدس اولت انتخاب کن؛ بعد از رأی‌گیری توضیح کوتاه را می‌بینی.",
+    "کدام جزئیات لئونارد میچل برایت تازه بود؟",
+    "تا اینجا فقط لبه‌ی ماجرای امیلین وایت را دیدیم؛ بقیه‌اش با خودت."
   ],
   "recent_opening_sigs": [
-    "statement:طبق خبرهای تازه، فصل:f9d8430b",
-    "number:یک نامه ی خیالی:d8f92807",
-    "number:یک فهرست کوتاه از:c26fce3b",
-    "statement:داستانک طرفدارانه ساخته ی:cbf64c07",
     "statement:مه روی خیابان های:34e57451",
     "statement:خبرگزاری ها از انتشار:495c403f",
     "number:یک سؤال کوتاه از:24beeb11",
@@ -712,13 +728,13 @@
     "statement:خبرگزاری ها از انتشار:495c403f",
     "question:کدام گزینه را بیشتر:29c4f650",
     "myth:افسانه ی رایج خیلی:ce034968",
-    "statement:چالش کوچک امروز دانشت:fbec9d9a"
+    "statement:چالش کوچک امروز دانشت:fbec9d9a",
+    "statement:خبرهای تازه از بازگشت:88c1a80d",
+    "question:کوییز امروز کدوم گزینه:c4c40d85",
+    "number:یک رتبه بندی سلیقه:2caa7928",
+    "number:یک کارت تاروت طرفدارانه:f863d10c"
   ],
   "recent_closing_sigs": [
-    "statement:تر روی صفحه بیاید:3f5c2dc0",
-    "statement:های رسمی داستان ندارد:665cecd9",
-    "question:از آدری هال داری؟:b81b7427",
-    "statement:با آن مخالفت کرد:95a46f09",
     "statement:ها بخش قشنگ ماجراست:05d4a9b2",
     "statement:را دنبال می کند:19948c67",
     "statement:کوتاه را می بینی:13417d12",
@@ -729,14 +745,14 @@
     "statement:تر روی صفحه بیاید:3f5c2dc0",
     "statement:دگرگونی و موجودات شب:26ada45b",
     "question:hermit برایت تازه بود؟:4f51214e",
-    "statement:کوتاه را می بینی:13417d12"
+    "statement:کوتاه را می بینی:13417d12",
+    "statement:های جدید می کند:eea3cf8d",
+    "statement:کوتاه را می بینی:13417d12",
+    "question:میچل برایت تازه بود؟:6960ef7e",
+    "statement:بقیه اش با خودت:16a25939"
   ],
   "recent_emoji_sets": [],
   "recent_templates": [
-    "three_lines",
-    "letter",
-    "listicle",
-    "mini_story",
     "story_first",
     "fact_hot_take",
     "poll_prompt",
@@ -747,20 +763,24 @@
     "dialogue",
     "question_first",
     "myth_vs_truth",
-    "poll_prompt"
+    "poll_prompt",
+    "quote_paraphrase",
+    "question_first",
+    "ranking",
+    "tarot_card"
   ],
   "entity_cooldowns": {
-    "klein moretti": "2026-12-16",
+    "klein moretti": "2026-12-28",
     "نظرسنجی هفته": "2026-12-27",
     "زاهد (hermit)": "2026-12-27",
     "آلگر ویلسون": "2026-12-26",
     "شیطان‌مؤنث (demoness)": "2026-12-16",
     "leider ist lord of the mysteries derzeit bei keinem der auf moviepilot gelisteten anbieter verfügbar.": "2026-12-17",
     "کلاین مورتی": "2026-12-17",
-    "لئونارد میچل": "2026-12-17",
+    "لئونارد میچل": "2026-12-28",
     "چرخ بخت (wheel of fortune)": "2026-12-17",
     "خطا (error)": "2026-12-27",
-    "امیلین وایت": "2026-12-18",
+    "امیلین وایت": "2026-12-28",
     "ستمگر (tyrant)": "2026-12-18",
     "این نکته": "2026-12-26",
     "lord of mysteries season 2: faceless arc reveals new trailer, january 2027 release on crunchyroll": "2026-12-18",
@@ -797,7 +817,8 @@
     "پایتخت پادشاهی لون کدام شهر است؟": "2026-12-26",
     "تاریکی (darkness)": "2026-12-26",
     "lord of the mysteries wiki": "2026-12-26",
-    "lord of mysteries season 2 reveals new trailer, confirms january 16 premiere and simultaneous english dub": "2026-12-27"
+    "lord of mysteries season 2 reveals new trailer, confirms january 16 premiere and simultaneous english dub": "2026-12-27",
+    "مسیر خورشید": "2026-12-28"
   },
   "angle_usage": {
     "news-07": "2026-12-16",
@@ -810,7 +831,7 @@
     "character-05": "2026-12-17",
     "pathway-11": "2026-12-22",
     "quiz-01": "2026-12-17",
-    "character-12": "2026-12-18",
+    "character-12": "2026-12-28",
     "pathway-02": "2026-12-27",
     "trivia-12": "2026-12-18",
     "news-06": "2026-12-18",
@@ -818,7 +839,7 @@
     "character-07": "2026-12-18",
     "character-06": "2026-12-23",
     "pathway-06": "2026-12-19",
-    "character-10": "2026-12-19",
+    "character-10": "2026-12-28",
     "trivia-10": "2026-12-19",
     "pathway-04": "2026-12-22",
     "news-09": "2026-12-20",
@@ -849,14 +870,11 @@
     "discussion-11": "2026-12-26",
     "news-10": "2026-12-27",
     "poll-05": "2026-12-27",
-    "quiz-08": "2026-12-27"
+    "quiz-08": "2026-12-27",
+    "news-05": "2026-12-28",
+    "quiz-03": "2026-12-28"
   },
   "proposed_angles": [
-    {
-      "type": "discussion",
-      "text": "چرا باور غلطِ رایج میان تازه‌کارهای رمان درباره قوانین جهان‌های فرعی انقدر خطرناک است؟",
-      "proposed_at": "2026-12-17T06:06:52+00:00"
-    },
     {
       "type": "lore_character",
       "text": "کالبدشکافی تنهاییِ عمیق لئونارد میچل و پنهان‌کاری‌هایی که او را بیشتر از هر کسی در کلیسای شب منزوی کرده است",
@@ -1151,6 +1169,11 @@
       "type": "lore_pathway",
       "text": "بررسی اینکه چرا مسیر بینش‌ور (Seer) در ارتقا به سکانس‌های بالا، اینقدر به نمادگرایی و نقاب‌های شخصیتی وابسته است",
       "proposed_at": "2026-12-27T05:59:28+00:00"
+    },
+    {
+      "type": "lore_pathway",
+      "text": "بررسی پنهان‌کاری‌های مسیر بینش و اینکه چرا دنبال‌کنندگان این پویایی همیشه در لبه پرتگاه انسداد ذهنی هستند.",
+      "proposed_at": "2026-12-28T06:56:47+00:00"
     }
   ],
   "published_history": [
@@ -2254,6 +2277,45 @@
       "before": 6,
       "after": 4,
       "pre_filter_drops": {}
+    },
+    "2026-12-28": {
+      "applied": true,
+      "skipped": "",
+      "provider": "gemini:gemini-3.5-flash-lite",
+      "drops": [
+        {
+          "id": "2026-12-28-trivia-sequences-1496",
+          "reason": "robotic"
+        }
+      ],
+      "dropped": [
+        {
+          "id": "2026-12-28-trivia-sequences-1496",
+          "reason": "robotic"
+        }
+      ],
+      "order": [
+        "2026-12-28-news-879a0fed",
+        "2026-12-28-quiz-sun_sequence-e116",
+        "2026-12-28-versus-leonard-84d9",
+        "2026-12-28-lore_character-emlyn-93dd"
+      ],
+      "flags": [
+        {
+          "id": "2026-12-28-quiz-sun_sequence-e116",
+          "flags": [
+            "robotic"
+          ],
+          "reason": "متن تکراری در خط اول و عنوان دیده می‌شود."
+        }
+      ],
+      "notes": [
+        "پست تریویا به دلیل متن رباتیک و بی‌کیفیت حذف شد.",
+        "تنوع خوبی بین خبر انیمه، کوییز، مقایسه و لور شخصیت برقرار است."
+      ],
+      "before": 5,
+      "after": 4,
+      "pre_filter_drops": {}
     }
   },
   "variety_log": {
@@ -2594,70 +2656,127 @@
         "short": 2
       },
       "adjacency_conflicts": 0
+    },
+    "2026-12-28": {
+      "score": 100.0,
+      "total": 4,
+      "types": {
+        "news": 1,
+        "quiz": 1,
+        "versus": 1,
+        "lore_character": 1
+      },
+      "type_distribution": {
+        "news": 25.0,
+        "quiz": 25.0,
+        "versus": 25.0,
+        "lore_character": 25.0
+      },
+      "repeated_entities": {},
+      "repeated_entities_week": {
+        "این نکته": 3
+      },
+      "wiki_share": 0.0,
+      "wiki_ratio_limit": 20.0,
+      "lengths": {
+        "short": 2,
+        "medium": 2
+      },
+      "adjacency_conflicts": 0
     }
   },
   "content_plan": {
-    "date": "2026-12-27",
-    "theme": "مه غلیظ و هوای مبهم تینگن، جایی که کارت‌ها حرف می‌زنند و شانس کلاین هنوز مرخصی است.",
+    "date": "2026-12-28",
+    "theme": "هوای مه‌گرفته تینگن و یادگارهای باشگاه تاروت",
     "focus_kinds": [
-      "discussion",
       "news",
-      "quiz"
+      "discussion",
+      "mini_discussion",
+      "meme_art",
+      "lore_pathway",
+      "lore_character"
     ],
     "mix": {
       "news": 1,
       "discussion": 1,
       "mini_discussion": 1,
       "meme_art": 1,
-      "quiz": 1,
-      "poll": 1
+      "lore_pathway": 1,
+      "lore_character": 1
     },
     "slot_notes": {
-      "morning": "شروع آرام روز با یک خبر سبک و بدون شلوغی در هوای مه.",
-      "evening": "پست نظرسنجی و کوئیز برای گرم کردن باشگاه تاروت با کمی چاشنی شوخی.",
-      "night": "بحث عمیق‌تر و گپ‌وگفت شبانه درباره‌ی رازهای کوچک دنیا."
+      "morning": "پست سبک خبری و شروع روز با یک شوخی ملایم درباره بدشانسی کلاین",
+      "evening": "نظرسنجی و بحث درباره جزئیات دنیا و کارت‌های تاروت باشگاه",
+      "night": "لور عمیق و خلوت شبانه با چای داغ و مه سفیرا"
     },
-    "reasoning": "امروز با توجه به محدودیت‌ها و پرهیز از تکرار مسیرها، روی بحث‌های آزاد و کامیو شخصی تمرکز می‌کنیم تا فضا صمیمی بماند.",
+    "reasoning": "بر اساس ترکیب پایه و پرهیز از تکرار موارد ۷ روز گذشته، امروز روی مسیرها و شخصیت‌های تازه تمرکز می‌کنیم تا فضا گرم و متنوع بماند.",
     "avoid": [
+      "lore_pathway:mother",
+      "lore_pathway:red_priest",
+      "lore_character:leonard",
+      "lore_character:audrey",
+      "lore_pathway:hanged_man",
+      "lore_pathway:justiciar",
+      "lore_character:melissa",
+      "lore_character:cattleya",
+      "lore_pathway:sun",
+      "lore_character:emlyn",
+      "lore_pathway:black_emperor",
+      "lore_character:alger",
+      "lore_pathway:paragon",
+      "lore_character:dunn",
+      "lore_pathway:visionary",
+      "lore_pathway:hermit",
       "lore_pathway:fool",
+      "lore_character:derrick",
       "lore_character:klein",
+      "lore_pathway:death",
       "lore_character:amon",
-      "lore_pathway:error",
+      "lore_pathway:white_tower",
+      "lore_character:lumian",
+      "lore_pathway:chained",
+      "lore_pathway:darkness",
+      "lore_character:benson",
+      "lore_character:fors",
+      "lore_pathway:moon",
+      "lore_pathway:twilight_giant",
+      "lore_pathway:demoness",
+      "lore_pathway:wheel_of_fortune",
+      "lore_pathway:tyrant",
       "lore_pathway:door",
-      "trivia:acting_method"
+      "lore_pathway:abyss"
     ],
     "target": 6,
-    "created_at": "2026-12-27T05:59:00+00:00",
+    "created_at": "2026-12-28T06:56:19+00:00",
     "variety": {
       "score": 100.0,
       "total": 4,
       "types": {
         "news": 1,
-        "poll": 1,
-        "lore_pathway": 1,
-        "quiz": 1
+        "quiz": 1,
+        "versus": 1,
+        "lore_character": 1
       },
       "type_distribution": {
         "news": 25.0,
-        "poll": 25.0,
-        "lore_pathway": 25.0,
-        "quiz": 25.0
+        "quiz": 25.0,
+        "versus": 25.0,
+        "lore_character": 25.0
       },
       "repeated_entities": {},
       "repeated_entities_week": {
-        "این نکته": 4
+        "این نکته": 3
       },
       "wiki_share": 0.0,
       "wiki_ratio_limit": 20.0,
       "lengths": {
-        "medium": 2,
-        "short": 2
+        "short": 2,
+        "medium": 2
       },
       "adjacency_conflicts": 0
     },
     "image_sources": {
-      "needs_image": 2,
-      "none": 2
+      "none": 4
     }
   },
   "feedback": {
@@ -3037,6 +3156,20 @@
       }
     },
     "2026-12-27": {
+      "planning": {
+        "gemini": 2
+      },
+      "writing": {
+        "gemini": 1
+      },
+      "qc": {
+        "gemini": 1
+      },
+      "editor": {
+        "gemini": 1
+      }
+    },
+    "2026-12-28": {
       "planning": {
         "gemini": 2
       },
