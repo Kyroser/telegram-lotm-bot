@@ -43,14 +43,16 @@
     "news:bing:b11cdf1660": "2026-12-28T06:55:59+00:00",
     "url:b11cdf1660": "2026-12-28T06:55:59+00:00",
     "news:bing:603c6a1085": "2026-12-29T07:23:16+00:00",
-    "url:603c6a1085": "2026-12-29T07:23:16+00:00"
+    "url:603c6a1085": "2026-12-29T07:23:16+00:00",
+    "news:bing:be6c06f1bb": "2026-12-30T06:48:18+00:00",
+    "url:be6c06f1bb": "2026-12-30T06:48:18+00:00"
   },
   "used_topics": {
     "lore_pathway:mother": "2026-12-24",
     "lore_pathway:red_priest": "2026-12-23",
-    "lore_character:leonard": "2026-12-29",
+    "lore_character:leonard": "2026-12-30",
     "lore_character:audrey": "2026-12-29",
-    "trivia:acting_method": "2026-12-20",
+    "trivia:acting_method": "2026-12-30",
     "trivia:potion": "2026-12-23",
     "quiz:audrey_pathway": "2026-12-15",
     "lore_pathway:hanged_man": "2026-12-28",
@@ -69,23 +71,23 @@
     "trivia:sefirah": "2026-12-27",
     "quiz:emlyn_species": "2026-12-25",
     "lore_pathway:paragon": "2026-12-28",
-    "lore_character:dunn": "2026-12-28",
+    "lore_character:dunn": "2026-12-30",
     "trivia:sequences": "2026-12-28",
     "quiz:sun_sequence": "2026-12-28",
     "lore_pathway:visionary": "2026-12-28",
     "lore_pathway:hermit": "2026-12-27",
     "lore_pathway:fool": "2026-12-23",
     "lore_character:derrick": "2026-12-23",
-    "lore_character:klein": "2026-12-24",
+    "lore_character:klein": "2026-12-30",
     "trivia:circle_of_inevitability": "2026-12-26",
     "trivia:tingen": "2026-12-26",
     "quiz:klein_city": "2026-12-15",
-    "lore_pathway:death": "2026-12-28",
+    "lore_pathway:death": "2026-12-30",
     "lore_character:amon": "2026-12-28",
     "trivia:glossary": "2026-12-25",
     "quiz:acting_method_quiz": "2026-12-29",
     "lore_pathway:white_tower": "2026-12-29",
-    "lore_character:lumian": "2026-12-29",
+    "lore_character:lumian": "2026-12-30",
     "trivia:gray_fog": "2026-12-27",
     "lore_pathway:chained": "2026-12-23",
     "lore_pathway:darkness": "2026-12-28",
@@ -99,16 +101,13 @@
     "lore_pathway:demoness": "2026-12-23",
     "quiz:amon_pathway": "2026-12-27",
     "lore_pathway:wheel_of_fortune": "2026-12-25",
-    "quiz:derrick_home": "2026-12-18",
+    "quiz:derrick_home": "2026-12-30",
     "lore_pathway:tyrant": "2026-12-22",
     "lore_pathway:door": "2026-12-23",
-    "lore_pathway:abyss": "2026-12-29",
-    "lore_pathway:error": "2026-12-20"
+    "lore_pathway:abyss": "2026-12-30",
+    "lore_pathway:error": "2026-12-30"
   },
   "quota": {
-    "2026-12-26": {
-      "gemini": 5
-    },
     "2026-12-27": {
       "gemini": 5
     },
@@ -117,6 +116,9 @@
     },
     "2026-12-29": {
       "gemini": 5
+    },
+    "2026-12-30": {
+      "gemini": 8
     }
   },
   "llm_cache": {
@@ -541,6 +543,22 @@
         "provider": "gemini",
         "model": "gemini-3.5-flash-lite"
       }
+    },
+    "9ff45d4944b188ee53a0c9e8c685d6ea": {
+      "created_at": "2026-12-30T06:49:01+00:00",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "result": {
+        "data": {
+          "hook_title": "میزان اقتباس فصل اول انیمه از رمان",
+          "body": "خبر رسیده که فصل اول انیمه قراره چندتا از فصل‌های رمان رو پوشش بده. برای کسی که فقط دانگهوا رو دیده، این یعنی کم‌کم باید آماده بشه تا گره‌های بزرگ‌تر تینگن رو توی قاب تصویر ببینه.",
+          "spoiler_level": "anime",
+          "spoiler_reason": "Discusses adaptation scope for the first season, safe for donghua viewers.",
+          "hashtags": []
+        },
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite"
+      }
     }
   },
   "youtube_channels": [
@@ -590,14 +608,14 @@
     "terms": [],
     "updated_at": null
   },
-  "last_collect": "2026-12-29T07:23:16+00:00",
+  "last_collect": "2026-12-30T06:48:18+00:00",
   "last_publish": "2026-12-29T12:56:04+00:00",
   "stats": {
     "published": 61,
-    "llm_calls": 113,
+    "llm_calls": 121,
     "skipped": 6,
-    "collected": 136,
-    "qc_passed": 24,
+    "collected": 141,
+    "qc_passed": 26,
     "qc_rejected": 0
   },
   "failures": [
@@ -665,6 +683,11 @@
       "at": "2026-12-16T08:09:11+00:00",
       "context": "llm:gemini",
       "message": "Gemini HTTP 503"
+    },
+    {
+      "at": "2026-12-30T06:48:53+00:00",
+      "context": "llm:gemini",
+      "message": "Gemini HTTP 503"
     }
   ],
   "last_sources": [
@@ -673,43 +696,38 @@
       "ok": true,
       "items": 0,
       "error": "",
-      "elapsed": 0.56,
-      "at": "2026-12-29T07:23:16+00:00"
-    },
-    {
-      "name": "youtube",
-      "ok": true,
-      "items": 0,
-      "error": "",
-      "elapsed": 0.63,
-      "at": "2026-12-29T07:23:16+00:00"
+      "elapsed": 0.13,
+      "at": "2026-12-30T06:48:18+00:00"
     },
     {
       "name": "fandom",
       "ok": true,
       "items": 5,
       "error": "",
-      "elapsed": 1.06,
-      "at": "2026-12-29T07:23:16+00:00"
+      "elapsed": 0.62,
+      "at": "2026-12-30T06:48:18+00:00"
+    },
+    {
+      "name": "youtube",
+      "ok": true,
+      "items": 0,
+      "error": "",
+      "elapsed": 1.48,
+      "at": "2026-12-30T06:48:18+00:00"
     },
     {
       "name": "news",
       "ok": true,
-      "items": 6,
+      "items": 7,
       "error": "",
       "elapsed": 2.89,
-      "at": "2026-12-29T07:23:16+00:00"
+      "at": "2026-12-30T06:48:18+00:00"
     }
   ],
   "admin_offset": 917496216,
   "paused": false,
   "notes": [],
   "recent_openings": [
-    "یک فهرست کوتاه از نکته‌هایی که درباره‌ی «آلگر ویلسون» برایم مهم‌اند:",
-    "(داستانک طرفدارانه — ساخته‌ی ذهن یک طرفدار، نه رویداد رسمی)",
-    "خبرگزاری‌ها از انتشار تریلر جدید فصل دوم لرد آو د میستریز و تاریخ پخش آن در شانزدهم ژانویه همراه با دوبله‌ی انگلیسی خبر داده‌اند؛ خبری که بالاخره سکوت طولانی‌ مدت تولید را شکست. راستش این یعنی کار جدی‌تر شده، اما بیا این خبر را از زبان دو ن",
-    "کدام گزینه را بیشتر دوست داری؟ نتیجه را با هم ببینیم",
-    "افسانه‌ی رایج: خیلی‌ها فکر می‌کنند «زاهد (Hermit)» را می‌شود با یک برچسب کوتاه شناخت.",
     "چالش کوچک امروز: دانشت را محک بزن",
     "خبرهای تازه از بازگشت انیمه لرد آو د میستریز در ژانویه ۲۰۲۷ روی کرانچی‌رول حکایت دارند؛ انتقالی از تینگن به کوچه‌های تاریک باکلند که کلاین مورتی را درگیر توطئه‌های جدید می‌کند.…",
     "کوییز امروز: کدوم گزینه به این موضوع نزدیک‌تر است؟",
@@ -719,14 +737,14 @@
     "خبرگزاری‌ها از انتشار تریلر تازه‌ی فصل دوم لرد آو د میستریز و برنامه‌ریزی برای پخش دو قسمت اول در پانزدهم ژانویه ۲۰۲۷ خبر داده‌اند.",
     "افسانه‌ی رایج: خیلی‌ها فکر می‌کنند «ورطه (Abyss)» را می‌شود با یک برچسب کوتاه شناخت.",
     "(گفت‌وگوی طرفدارانه و ساختگی — نه نقل‌قول رسمی داستان)",
-    "«لومیان لی قهرمان رمان «حلقه‌ی ناگزیری» است؛ جوانی سرسخت از دهکده‌ای کوچک که در مسیر کشیش سرخ قدم می‌گذارد.»"
+    "«لومیان لی قهرمان رمان «حلقه‌ی ناگزیری» است؛ جوانی سرسخت از دهکده‌ای کوچک که در مسیر کشیش سرخ قدم می‌گذارد.»",
+    "خبر رسیده که فصل اول انیمه قراره چندتا از فصل‌های رمان رو پوشش بده. برای کسی که فقط دانگهوا رو دیده، این یعنی کم‌کم باید آماده بشه تا گره‌های بزرگ‌تر تینگن رو توی قاب تصویر ببینه.",
+    "دان اسمیت رئیس شاهین‌های شب تینگن است؛ مردی با موهای کم‌پشت و چشم‌های خاکستری‌ عمیق که حافظه‌اش زیاد یاری نمی‌کند.",
+    "مه روی خیابان‌های سنگ‌فرش‌شده نشسته و سکوت شهر انگار منتظر یک اتفاق کوچک است. در همین حال‌وهوا سراغ «این نکته» می‌رویم: یک نکته‌ی امن و بی‌اسپویلر برای کسی که تازه وارد مه شده",
+    "یک فکر کوتاه: گاهی برای شناختن یک بخش از این داستان، کافی است یک جمله‌ی ساده را جدی بگیریم.",
+    "آزمون کوچک دانش میستریزی؛ بدون اسپویلر سنگین"
   ],
   "recent_closings": [
-    "جزئیات کوچک آلگر ویلسون را باید آرام‌آرام کشف کرد، نه با عجله.",
-    "تا اینجا فقط لبه‌ی ماجرای این نکته را دیدیم؛ بقیه‌اش با خودت.",
-    "به نظر من این یعنی کیفیت اقتباس‌ها بالاخره دارد جدی‌تر گرفته می‌شود و مه تینگن قرار است دیدنی‌تر روی صفحه بیاید.",
-    "برداشت من: مسیر ماه با «داروساز» شروع می‌شود؛ مسیری از خون، ماه، دگرگونی و موجودات شب.…",
-    "کدام جزئیات زاهد (Hermit) برایت تازه بود؟",
     "جواب را با حدس اولت انتخاب کن؛ بعد از رأی‌گیری توضیح کوتاه را می‌بینی.",
     "خبرهای تازه از بازگشت انیمه لرد آو د میستریز در ژانویه ۲۰۲۷ روی کرانچی‌رول حکایت دارند؛ انتقالی از تینگن به کوچه‌های تاریک باکلند که کلاین مورتی را درگیر توطئه‌های جدید می‌کند.…",
     "جواب را با حدس اولت انتخاب کن؛ بعد از رأی‌گیری توضیح کوتاه را می‌بینی.",
@@ -736,14 +754,14 @@
     "راستش برای من که مدت‌هاست منتظر این لحظه‌ام، دیدن تکه‌های جدید پویانمایی هم هیجان‌انگیز است و هم کمی نگران‌کننده؛ امیدوارم جو و حال‌وهوای مرموز رمان روی صفحه خوب دربیاید. تو چقدر برای این برگشتن آماده‌ای؟",
     "تا اینجا فقط لبه‌ی ماجرای ورطه (Abyss) را دیدیم؛ بقیه‌اش با خودت.",
     "جزئیات کوچک این نکته را باید آرام‌آرام کشف کرد، نه با عجله.",
-    "و این دقیقاً همان جایی است که لومیان لی جذاب می‌شود."
+    "و این دقیقاً همان جایی است که لومیان لی جذاب می‌شود.",
+    "خبر رسیده که فصل اول انیمه قراره چندتا از فصل‌های رمان رو پوشش بده. برای کسی که فقط دانگهوا رو دیده، این یعنی کم‌کم باید آماده بشه تا گره‌های بزرگ‌تر تینگن رو توی قاب تصویر ببینه.",
+    "به نظر من اگر بخواهیم دانِ فصل اول را با تصویر ذهنی سنگین‌تری که از او می‌ماند مقایسه کنیم،…",
+    "اگر جای این نکته بودی، چه انتخابی می‌کردی؟",
+    "تا اینجا فقط لبه‌ی ماجرای کلاین مورتی را دیدیم؛ بقیه‌اش با خودت.",
+    "جواب را با حدس اولت انتخاب کن؛ بعد از رأی‌گیری توضیح کوتاه را می‌بینی."
   ],
   "recent_opening_sigs": [
-    "number:یک فهرست کوتاه از:c26fce3b",
-    "statement:داستانک طرفدارانه ساخته ی:cbf64c07",
-    "statement:خبرگزاری ها از انتشار:495c403f",
-    "question:کدام گزینه را بیشتر:29c4f650",
-    "myth:افسانه ی رایج خیلی:ce034968",
     "statement:چالش کوچک امروز دانشت:fbec9d9a",
     "statement:خبرهای تازه از بازگشت:88c1a80d",
     "question:کوییز امروز کدوم گزینه:c4c40d85",
@@ -753,14 +771,14 @@
     "statement:خبرگزاری ها از انتشار:291cabc8",
     "myth:افسانه ی رایج خیلی:ce034968",
     "question:گفت وگوی طرفدارانه و:7c55a351",
-    "statement:لومیان لی قهرمان رمان:741e03fe"
+    "statement:لومیان لی قهرمان رمان:741e03fe",
+    "statement:خبر رسیده که فصل:f28bbad8",
+    "statement:دان اسمیت رئیس شاهین:563828ed",
+    "statement:مه روی خیابان های:34e57451",
+    "number:یک فکر کوتاه گاهی:3020df40",
+    "statement:آزمون کوچک دانش میستریزی؛:082e6718"
   ],
   "recent_closing_sigs": [
-    "statement:کرد، نه با عجله:a8421a79",
-    "statement:بقیه اش با خودت:8598c083",
-    "statement:تر روی صفحه بیاید:3f5c2dc0",
-    "statement:دگرگونی و موجودات شب:26ada45b",
-    "question:hermit برایت تازه بود؟:4f51214e",
     "statement:کوتاه را می بینی:13417d12",
     "statement:های جدید می کند:eea3cf8d",
     "statement:کوتاه را می بینی:13417d12",
@@ -770,15 +788,15 @@
     "question:این برگشتن آماده ای؟:6fa1d769",
     "statement:بقیه اش با خودت:560ab282",
     "statement:کرد، نه با عجله:5f426f9c",
-    "statement:لی جذاب می شود:486a037e"
+    "statement:لی جذاب می شود:486a037e",
+    "statement:توی قاب تصویر ببینه:335b9a35",
+    "statement:می ماند مقایسه کنیم،:e47b80d0",
+    "question:چه انتخابی می کردی؟:6ba8f0e7",
+    "statement:بقیه اش با خودت:b307d94c",
+    "statement:کوتاه را می بینی:13417d12"
   ],
   "recent_emoji_sets": [],
   "recent_templates": [
-    "listicle",
-    "mini_story",
-    "dialogue",
-    "question_first",
-    "myth_vs_truth",
     "poll_prompt",
     "quote_paraphrase",
     "question_first",
@@ -788,7 +806,12 @@
     "letter",
     "myth_vs_truth",
     "dialogue",
-    "quote_paraphrase"
+    "quote_paraphrase",
+    "three_lines",
+    "fact_hot_take",
+    "story_first",
+    "quote_paraphrase",
+    "question_first"
   ],
   "entity_cooldowns": {
     "klein moretti": "2026-12-28",
@@ -797,22 +820,22 @@
     "آلگر ویلسون": "2026-12-26",
     "شیطان‌مؤنث (demoness)": "2026-12-16",
     "leider ist lord of the mysteries derzeit bei keinem der auf moviepilot gelisteten anbieter verfügbar.": "2026-12-17",
-    "کلاین مورتی": "2026-12-17",
+    "کلاین مورتی": "2026-12-30",
     "لئونارد میچل": "2026-12-28",
     "چرخ بخت (wheel of fortune)": "2026-12-17",
     "خطا (error)": "2026-12-27",
     "امیلین وایت": "2026-12-28",
     "ستمگر (tyrant)": "2026-12-18",
-    "این نکته": "2026-12-29",
+    "این نکته": "2026-12-30",
     "lord of mysteries season 2: faceless arc reveals new trailer, january 2027 release on crunchyroll": "2026-12-18",
-    "دریک برگ": "2026-12-18",
+    "دریک برگ": "2026-12-30",
     "ملیسا مورتی": "2026-12-18",
     "آمون": "2026-12-19",
     "در (door)": "2026-12-19",
     "لومیان لی": "2026-12-29",
     "ورطه (abyss)": "2026-12-29",
-    "how many chapters of the novel will ‘lord of the mysteries’ season 1 cover?": "2026-12-20",
-    "دان اسمیت": "2026-12-20",
+    "how many chapters of the novel will ‘lord of the mysteries’ season 1 cover?": "2026-12-30",
+    "دان اسمیت": "2026-12-30",
     "کاتلیا": "2026-12-20",
     "برج سفید (white tower)": "2026-12-20",
     "امپراتور سیاه (black emperor)": "2026-12-21",
@@ -868,7 +891,7 @@
     "news-09": "2026-12-20",
     "character-03": "2026-12-20",
     "trivia-05": "2026-12-20",
-    "character-01": "2026-12-20",
+    "character-01": "2026-12-30",
     "pathway-10": "2026-12-23",
     "pathway-03": "2026-12-22",
     "trivia-04": "2026-12-21",
@@ -883,12 +906,12 @@
     "trivia-02": "2026-12-24",
     "news-08": "2026-12-25",
     "wiki-04": "2026-12-25",
-    "character-09": "2026-12-25",
+    "character-09": "2026-12-30",
     "pathway-01": "2026-12-25",
     "trivia-08": "2026-12-25",
     "news-02": "2026-12-26",
     "quiz-02": "2026-12-26",
-    "trivia-11": "2026-12-26",
+    "trivia-11": "2026-12-30",
     "character-04": "2026-12-26",
     "discussion-11": "2026-12-26",
     "news-10": "2026-12-27",
@@ -897,16 +920,12 @@
     "news-05": "2026-12-28",
     "quiz-03": "2026-12-28",
     "quiz-06": "2026-12-29",
-    "news-04": "2026-12-29",
+    "news-04": "2026-12-30",
     "trivia-06": "2026-12-29",
-    "character-08": "2026-12-29"
+    "character-08": "2026-12-29",
+    "quiz-04": "2026-12-30"
   },
   "proposed_angles": [
-    {
-      "type": "lore_pathway",
-      "text": "مقایسه سه ویژگی مرموز و غیرقابل‌پیش‌بینی مسیر چرخ بخت (Wheel of Fortune) که آن را از سایر مسیرهای رده بالا متمایز می‌کند",
-      "proposed_at": "2026-12-17T06:06:52+00:00"
-    },
     {
       "type": "quiz",
       "text": "کوییز سریع از جزئیات فراموش‌شده‌ی جلدهای اول؛ آیا شما هم این نشانه حیاتی را گم کردید؟",
@@ -1201,6 +1220,11 @@
       "type": "lore_pathway",
       "text": "کدام قدرت از مسیر بینش‌ور (Spectator) می‌تواند خنده‌دارترین پناه‌گاه روانی را برای {entity} بسازد؟",
       "proposed_at": "2026-12-29T07:23:56+00:00"
+    },
+    {
+      "type": "lore_character",
+      "text": "چرا آیزاک در فصل‌های اول بیش از آنچه فکر می‌کنیم روی سرنوشت تاروت تأثیر گذاشت؟",
+      "proposed_at": "2026-12-30T06:49:33+00:00"
     }
   ],
   "published_history": [
@@ -1942,46 +1966,6 @@
     }
   ],
   "editor_log": {
-    "2026-12-16": {
-      "applied": true,
-      "skipped": "",
-      "provider": "gemini:gemini-3.5-flash-lite",
-      "drops": [
-        {
-          "id": "2026-12-16-trivia-sefirah-b55f",
-          "reason": "weak hook and redundant basic fact presentation compared to other content"
-        }
-      ],
-      "dropped": [
-        {
-          "id": "2026-12-16-trivia-sefirah-b55f",
-          "reason": "weak hook and redundant basic fact presentation compared to other content"
-        }
-      ],
-      "order": [
-        "2026-12-16-news-57b90f86",
-        "2026-12-16-poll-twilight_giant-31af",
-        "2026-12-16-quiz-cattleya_name-8a4c",
-        "2026-12-16-top5-alger-bda9",
-        "2026-12-16-if_liked-demoness-f751"
-      ],
-      "flags": [
-        {
-          "id": "2026-12-16-top5-alger-bda9",
-          "flags": [
-            "repetitive"
-          ],
-          "reason": "Title is a bit overloaded with repeated angle phrasing."
-        }
-      ],
-      "notes": [
-        "ترکیب خوبی از اخبار، نظرسنجی و مطالب سرگرم‌کننده داریم.",
-        "پست تریویا به دلیل سطح پایین اطلاعات و جذابیت ضعیف حذف شد تا کیفیت کلی کانال حفظ شود."
-      ],
-      "before": 6,
-      "after": 5,
-      "pre_filter_drops": {}
-    },
     "2026-12-17": {
       "applied": true,
       "skipped": "",
@@ -2429,6 +2413,36 @@
       "before": 5,
       "after": 5,
       "pre_filter_drops": {}
+    },
+    "2026-12-30": {
+      "applied": true,
+      "skipped": "",
+      "provider": "gemini:gemini-3.5-flash-lite",
+      "drops": [],
+      "dropped": [],
+      "order": [
+        "2026-12-30-news-ccde4dc3",
+        "2026-12-30-lore_character-dunn-e866",
+        "2026-12-30-trivia-acting_method-61c6",
+        "2026-12-30-top5-klein-7480",
+        "2026-12-30-quiz-derrick_home-1b91"
+      ],
+      "flags": [
+        {
+          "id": "2026-12-30-top5-klein-7480",
+          "flags": [
+            "weak_hook"
+          ],
+          "reason": "عنوان و خطوط اولیه کمی کلیشه‌ای است اما متن قابل انتشار است."
+        }
+      ],
+      "notes": [
+        "ترکیب خوبی از خبر انیمه، لور کاراکتر و تریویا برقرار است.",
+        "چیدمان طوری تنظیم شد که پست‌های خبری و شخصیتی پشت سر هم قرار نگیرند تا جذابیت کانال حفظ شود."
+      ],
+      "before": 5,
+      "after": 5,
+      "pre_filter_drops": {}
     }
   },
   "variety_log": {
@@ -2825,54 +2839,23 @@
         "medium": 3
       },
       "adjacency_conflicts": 0
-    }
-  },
-  "content_plan": {
-    "date": "2026-12-29",
-    "theme": "هوای مه‌گرفته و کارت‌های پنهان در تاروت",
-    "focus_kinds": [
-      "discussion",
-      "mini_discussion",
-      "poll"
-    ],
-    "mix": {
-      "news": 1,
-      "discussion": 1,
-      "mini_discussion": 1,
-      "meme_art": 1,
-      "poll": 1,
-      "quiz": 1
     },
-    "slot_notes": {
-      "morning": "شروع روز با یک خبر سبک و واکنش خودمانی کانال",
-      "evening": "برگزاری یک نظرسنجی درباره‌ی انتخاب‌های سخت بین مسیرها",
-      "night": "یک بحث عمیق‌تر و لایت در خلوت مه خاکستری"
-    },
-    "reasoning": "با توجه به محدودیت‌های تکرار لورها در ۷ روز گذشته، امروز روی بحث‌های تعاملی و جامعه‌محور تمرکز می‌کنیم تا فضا دوستانه‌تر بماند.",
-    "avoid": [
-      "lore_pathway:mother",
-      "lore_character:klein",
-      "lore_character:amon",
-      "lore_pathway:fool"
-    ],
-    "target": 6,
-    "created_at": "2026-12-29T07:23:28+00:00",
-    "variety": {
+    "2026-12-30": {
       "score": 100.0,
       "total": 5,
       "types": {
-        "quiz": 1,
         "news": 1,
-        "if_liked": 1,
+        "lore_character": 1,
         "trivia": 1,
-        "top5": 1
+        "top5": 1,
+        "quiz": 1
       },
       "type_distribution": {
-        "quiz": 20.0,
         "news": 20.0,
-        "if_liked": 20.0,
+        "lore_character": 20.0,
         "trivia": 20.0,
-        "top5": 20.0
+        "top5": 20.0,
+        "quiz": 20.0
       },
       "repeated_entities": {},
       "repeated_entities_week": {
@@ -2881,14 +2864,105 @@
       "wiki_share": 0.0,
       "wiki_ratio_limit": 20.0,
       "lengths": {
-        "short": 2,
-        "medium": 3
+        "short": 3,
+        "medium": 2
+      },
+      "adjacency_conflicts": 0
+    }
+  },
+  "content_plan": {
+    "date": "2026-12-30",
+    "theme": "هوای مه‌گرفته‌ی تینگن و چای داغ",
+    "focus_kinds": [
+      "news",
+      "discussion",
+      "mini_discussion",
+      "meme_art",
+      "lore_pathway",
+      "lore_character"
+    ],
+    "mix": {
+      "news": 1,
+      "discussion": 1,
+      "mini_discussion": 1,
+      "meme_art": 1,
+      "lore_pathway": 1,
+      "lore_character": 1
+    },
+    "slot_notes": {
+      "morning": "شروع آرام روز با یک خبر کوتاه و حال‌وهوای سبک مه",
+      "evening": "بحث و تبادل نظر صمیمانه پیرامون باشگاه تاروت و چالش‌های مسیر",
+      "night": "لور عمیق و خلوت شبانه با یک شخصیت و مسیر تازه"
+    },
+    "reasoning": "با توجه به پرهیز از موارد تکراری هفته‌ی گذشته، مسیرها و شخصیت‌های جدیدتری انتخاب شده‌اند تا فضا تازه بماند.",
+    "avoid": [
+      "lore_pathway:mother",
+      "lore_pathway:red_priest",
+      "lore_character:leonard",
+      "lore_character:audrey",
+      "lore_pathway:hanged_man",
+      "lore_pathway:justiciar",
+      "lore_character:melissa",
+      "lore_character:cattleya",
+      "lore_pathway:sun",
+      "lore_character:emlyn",
+      "lore_pathway:black_emperor",
+      "lore_character:alger",
+      "lore_pathway:paragon",
+      "lore_character:dunn",
+      "lore_pathway:visionary",
+      "lore_pathway:hermit",
+      "lore_pathway:fool",
+      "lore_character:derrick",
+      "lore_character:klein",
+      "lore_pathway:death",
+      "lore_character:amon",
+      "lore_pathway:white_tower",
+      "lore_character:lumian",
+      "lore_pathway:chained",
+      "lore_pathway:darkness",
+      "lore_character:benson",
+      "lore_character:fors",
+      "lore_pathway:moon",
+      "lore_pathway:twilight_giant",
+      "lore_pathway:demoness",
+      "lore_pathway:wheel_of_fortune",
+      "lore_pathway:door",
+      "lore_pathway:abyss"
+    ],
+    "target": 6,
+    "created_at": "2026-12-30T06:48:24+00:00",
+    "variety": {
+      "score": 100.0,
+      "total": 5,
+      "types": {
+        "news": 1,
+        "lore_character": 1,
+        "trivia": 1,
+        "top5": 1,
+        "quiz": 1
+      },
+      "type_distribution": {
+        "news": 20.0,
+        "lore_character": 20.0,
+        "trivia": 20.0,
+        "top5": 20.0,
+        "quiz": 20.0
+      },
+      "repeated_entities": {},
+      "repeated_entities_week": {
+        "این نکته": 2
+      },
+      "wiki_share": 0.0,
+      "wiki_ratio_limit": 20.0,
+      "lengths": {
+        "short": 3,
+        "medium": 2
       },
       "adjacency_conflicts": 0
     },
     "image_sources": {
-      "none": 3,
-      "needs_image": 2
+      "none": 5
     }
   },
   "feedback": {
@@ -2958,6 +3032,12 @@
       "kind": "fallback",
       "provider": "gemini",
       "message": "angle_proposals: Gemini HTTP 503"
+    },
+    {
+      "at": "2026-12-30T06:48:53+00:00",
+      "kind": "fallback",
+      "provider": "gemini",
+      "message": "post:google:9bd48d99b7: Gemini HTTP 503"
     }
   ],
   "wiki_cache": {
@@ -3099,6 +3179,11 @@
     "Hermit": {
       "fetched_at": "2026-12-27T05:59:29+00:00",
       "text": "",
+      "image_url": null
+    },
+    "Dunn Smith": {
+      "fetched_at": "2026-12-30T06:48:25+00:00",
+      "text": "Dunn Smith was the captain of the Nighthawks, a division under the Church of the Evernight Goddess, in Tingen City diocese.\n\nHe was a Sequence 7 Beyonder of the Sleepless Pathway but had power not too different from a Sequence 6.\n\nAppearance\nDunn Smith looks to be a man in his thirties, with light brown hair, a straight nose, and sharp gray eyes. Klein Moretti described his eyes as \"like a lake in an ancient forest that no one visited, giving him an indescribable sense of depth\". He also has a receding hairline.\n\nPersonality\nDunn Smith is well-known for having a bad memory, often quickly forgetting unimportant matters. He had a mild personality and was experienced in his job. He was also kind, responsible, and always silently concerned about his team members. Later, it was revealed that he dreamed of the many companions he had lost, hoping that they would all stay in his dreams. As a Nightmare, he struggled to differentiate between reality and dreams. \n\nIn the first volume of the series, his bad memory was the source of much humor. He was very reliable when it came to the task.\n\nRelationships\nHe held special feelings for Daly, but was too shy to say it and felt inferior because Daly was younger and promoted very fast. He never had the chance to speak his love before his death.\n\nHistory\nMany years before becoming captain of the Tingen Nighthawks, Dunn and Daly Simone accidentally discovered the Beyonder Laws. He reported it to the Holy Cathedral, which ordered secrecy and offered him two choices: ignore the discovery or gain strength by consuming additional Beyonder Characteristics of the same Pathway. In memory of his fallen teammates, Dunn chose the latter. \n\nIn 1349, the Nighthawks investigated the mysterious suicides of Welch and Naya, with Klein becoming a key suspect. Dunn and Leonard Mitchell, disguised as inspectors, visited his apartment, Eventually recruiting him into the Nighthawks. Their pursuit of the Antigonus Family's Notebook led to the death of Ray Bieber, during which Dunn briefly read the Notebook and was unknowingly tainted. \n\nAfter the Selena Wood's evil magic mirror divination incident, Dunn entered Hanass Vincent’s dream, saw the clear image of the True Creator, and was severely injured, worsening his corruption. Upon learning the Acting Method from Klein, he began acting as a . During one instance, he entered Klein’s dream to stop him from eating supper, which briefly alleviated his condition. \n\nFollowing the death of Member of Parliament John Maynard, the Nighthawks uncovered Madam Sharon’s abnormality. Possessing strength close to a Sequence 6, Dunn decided to take the initiative, but the operation failed. Though they successfully eliminated Sharon, Kenley White was killed by the Sealed Artifact 3-0217. Blaming himself, Dunn consumed Kenley’s Beyonder characteristic as he had done with his previous teammates. However, this time the digestion process was disrupted, further destabilizing his mental state. \n\nKlein witnessed Dunn consume the blood of Kenley and thought it was a sign of him losing control. Later, Dunn told Klein about the ‘Law of Beyonder Characteristics Indestructibility’, and that consuming their Beyonder characteristics enhanced his own power. \n\n \nBecause of the Sealed Artifacts 0-08's arrangement, in order to get rid of the True Creator's Spawn, he made a wrong decision and was forced to sacrifice himself with Saint Selena's Ashes to save Tingen City. \n\nEpitaph\nTrivia\n* Dunn Smith was a Sequence 9 Sleepless for 3 years and a Sequence 8 Midnight Poet for 9 years. He used over 2 weeks to adapt and control his Sequence 7 Nightmare powers. \n* In the side story \"In Modern Day,\" he goes by the name Deng and is the police captain responsible for Zhou Mingrui's neighborhood area. Zhou Mingrui feels inexplicably sad when encountering him. In the side story, Deng and Madam Da have expressed mutual affection, and the two are engaged to be married. \n\n \nTranslations\nSite Navigation\nCategory:Book One Characters\nCategory:Nighthawk\nCategory:Blackthorn Security Company\nCategory:Tingen City\nCategory:Book One Mid Sequence\nCategory:Characters in Loen Kingdom\nCategory:Dunn Smith\nzh:邓恩.史密斯",
       "image_url": null
     }
   },
@@ -3306,6 +3391,20 @@
       },
       "qc": {
         "gemini": 1
+      },
+      "editor": {
+        "gemini": 1
+      }
+    },
+    "2026-12-30": {
+      "planning": {
+        "gemini": 2
+      },
+      "writing": {
+        "gemini": 3
+      },
+      "qc": {
+        "gemini": 2
       },
       "editor": {
         "gemini": 1
