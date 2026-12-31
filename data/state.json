@@ -51,66 +51,63 @@
     "lore_pathway:mother": "2026-12-24",
     "lore_pathway:red_priest": "2026-12-23",
     "lore_character:leonard": "2026-12-30",
-    "lore_character:audrey": "2026-12-29",
+    "lore_character:audrey": "2026-12-31",
     "trivia:acting_method": "2026-12-30",
     "trivia:potion": "2026-12-23",
-    "quiz:audrey_pathway": "2026-12-15",
+    "quiz:audrey_pathway": "2026-12-31",
     "lore_pathway:hanged_man": "2026-12-28",
     "lore_pathway:justiciar": "2026-12-29",
-    "lore_character:melissa": "2026-12-25",
+    "lore_character:melissa": "2026-12-31",
     "lore_character:cattleya": "2026-12-24",
     "trivia:tarot_club": "2026-12-29",
     "trivia:author": "2026-12-27",
     "quiz:loen_capital": "2026-12-26",
-    "lore_pathway:sun": "2026-12-24",
+    "lore_pathway:sun": "2026-12-31",
     "lore_character:emlyn": "2026-12-28",
-    "trivia:lose_control": "2026-12-21",
+    "trivia:lose_control": "2026-12-31",
     "quiz:coi_hero": "2026-12-15",
     "lore_pathway:black_emperor": "2026-12-28",
     "lore_character:alger": "2026-12-28",
     "trivia:sefirah": "2026-12-27",
     "quiz:emlyn_species": "2026-12-25",
     "lore_pathway:paragon": "2026-12-28",
-    "lore_character:dunn": "2026-12-30",
+    "lore_character:dunn": "2026-12-31",
     "trivia:sequences": "2026-12-28",
     "quiz:sun_sequence": "2026-12-28",
-    "lore_pathway:visionary": "2026-12-28",
+    "lore_pathway:visionary": "2026-12-31",
     "lore_pathway:hermit": "2026-12-27",
     "lore_pathway:fool": "2026-12-23",
     "lore_character:derrick": "2026-12-23",
     "lore_character:klein": "2026-12-30",
     "trivia:circle_of_inevitability": "2026-12-26",
     "trivia:tingen": "2026-12-26",
-    "quiz:klein_city": "2026-12-15",
+    "quiz:klein_city": "2026-12-31",
     "lore_pathway:death": "2026-12-30",
-    "lore_character:amon": "2026-12-28",
+    "lore_character:amon": "2026-12-31",
     "trivia:glossary": "2026-12-25",
     "quiz:acting_method_quiz": "2026-12-29",
     "lore_pathway:white_tower": "2026-12-29",
-    "lore_character:lumian": "2026-12-30",
+    "lore_character:lumian": "2026-12-31",
     "trivia:gray_fog": "2026-12-27",
     "lore_pathway:chained": "2026-12-23",
-    "lore_pathway:darkness": "2026-12-28",
+    "lore_pathway:darkness": "2026-12-31",
     "lore_character:benson": "2026-12-28",
     "lore_character:fors": "2026-12-28",
     "trivia:nighthawks": "2026-12-24",
     "quiz:seer_name": "2026-12-16",
     "lore_pathway:moon": "2026-12-27",
     "lore_pathway:twilight_giant": "2026-12-23",
-    "quiz:cattleya_name": "2026-12-16",
+    "quiz:cattleya_name": "2026-12-31",
     "lore_pathway:demoness": "2026-12-23",
     "quiz:amon_pathway": "2026-12-27",
-    "lore_pathway:wheel_of_fortune": "2026-12-25",
+    "lore_pathway:wheel_of_fortune": "2026-12-31",
     "quiz:derrick_home": "2026-12-30",
     "lore_pathway:tyrant": "2026-12-22",
-    "lore_pathway:door": "2026-12-23",
-    "lore_pathway:abyss": "2026-12-30",
+    "lore_pathway:door": "2026-12-31",
+    "lore_pathway:abyss": "2026-12-31",
     "lore_pathway:error": "2026-12-30"
   },
   "quota": {
-    "2026-12-27": {
-      "gemini": 5
-    },
     "2026-12-28": {
       "gemini": 5
     },
@@ -119,6 +116,9 @@
     },
     "2026-12-30": {
       "gemini": 8
+    },
+    "2026-12-31": {
+      "gemini": 5
     }
   },
   "llm_cache": {
@@ -608,14 +608,14 @@
     "terms": [],
     "updated_at": null
   },
-  "last_collect": "2026-12-30T06:48:18+00:00",
+  "last_collect": "2026-12-31T06:48:15+00:00",
   "last_publish": "2026-12-30T16:34:03+00:00",
   "stats": {
     "published": 64,
-    "llm_calls": 121,
+    "llm_calls": 126,
     "skipped": 6,
-    "collected": 141,
-    "qc_passed": 26,
+    "collected": 146,
+    "qc_passed": 27,
     "qc_rejected": 0
   },
   "failures": [
@@ -696,43 +696,38 @@
       "ok": true,
       "items": 0,
       "error": "",
-      "elapsed": 0.13,
-      "at": "2026-12-30T06:48:18+00:00"
+      "elapsed": 0.25,
+      "at": "2026-12-31T06:48:15+00:00"
     },
     {
       "name": "fandom",
       "ok": true,
       "items": 5,
       "error": "",
-      "elapsed": 0.62,
-      "at": "2026-12-30T06:48:18+00:00"
-    },
-    {
-      "name": "youtube",
-      "ok": true,
-      "items": 0,
-      "error": "",
-      "elapsed": 1.48,
-      "at": "2026-12-30T06:48:18+00:00"
+      "elapsed": 0.75,
+      "at": "2026-12-31T06:48:15+00:00"
     },
     {
       "name": "news",
       "ok": true,
       "items": 7,
       "error": "",
-      "elapsed": 2.89,
-      "at": "2026-12-30T06:48:18+00:00"
+      "elapsed": 3.09,
+      "at": "2026-12-31T06:48:15+00:00"
+    },
+    {
+      "name": "youtube",
+      "ok": true,
+      "items": 0,
+      "error": "",
+      "elapsed": 12.84,
+      "at": "2026-12-31T06:48:15+00:00"
     }
   ],
   "admin_offset": 917496216,
   "paused": false,
   "notes": [],
   "recent_openings": [
-    "چالش کوچک امروز: دانشت را محک بزن",
-    "خبرهای تازه از بازگشت انیمه لرد آو د میستریز در ژانویه ۲۰۲۷ روی کرانچی‌رول حکایت دارند؛ انتقالی از تینگن به کوچه‌های تاریک باکلند که کلاین مورتی را درگیر توطئه‌های جدید می‌کند.…",
-    "کوییز امروز: کدوم گزینه به این موضوع نزدیک‌تر است؟",
-    "یک رتبه‌بندی سلیقه‌ای و صادقانه درباره‌ی «لئونارد میچل» (نه حکم رسمی داستان):",
-    "یک کارت تاروت طرفدارانه برای امروز: «امیلین وایت».",
     "کوییز بامزه: اشتباه رایج تازه‌کارها کدوم است؟",
     "خبرگزاری‌ها از انتشار تریلر تازه‌ی فصل دوم لرد آو د میستریز و برنامه‌ریزی برای پخش دو قسمت اول در پانزدهم ژانویه ۲۰۲۷ خبر داده‌اند.",
     "افسانه‌ی رایج: خیلی‌ها فکر می‌کنند «ورطه (Abyss)» را می‌شود با یک برچسب کوتاه شناخت.",
@@ -742,14 +737,14 @@
     "دان اسمیت رئیس شاهین‌های شب تینگن است؛ مردی با موهای کم‌پشت و چشم‌های خاکستری‌ عمیق که حافظه‌اش زیاد یاری نمی‌کند.",
     "مه روی خیابان‌های سنگ‌فرش‌شده نشسته و سکوت شهر انگار منتظر یک اتفاق کوچک است. در همین حال‌وهوا سراغ «این نکته» می‌رویم: یک نکته‌ی امن و بی‌اسپویلر برای کسی که تازه وارد مه شده",
     "یک فکر کوتاه: گاهی برای شناختن یک بخش از این داستان، کافی است یک جمله‌ی ساده را جدی بگیریم.",
-    "آزمون کوچک دانش میستریزی؛ بدون اسپویلر سنگین"
+    "آزمون کوچک دانش میستریزی؛ بدون اسپویلر سنگین",
+    "وقتی به ملیسا مورتی نگاه می‌کنی، مسیر آدم‌های این شهر خاکستری بهتر دستت می‌آید؛ از دختری که توی تینگن حساب پنی‌پنی پول‌هایش را داشت تا آن تصویر سال‌های بعد.",
+    "اگه آمون می‌خواست یک روز مرخصی بگیرد، کجا می‌رفت؟",
+    "(داستانک طرفدارانه — ساخته‌ی ذهن یک طرفدار، نه رویداد رسمی)",
+    "اشتباه رایج درباره‌ی قوانین مه و پوتین‌ها",
+    "یک فهرست کوتاه از نکته‌هایی که درباره‌ی «در (Door)» برایم مهم‌اند:"
   ],
   "recent_closings": [
-    "جواب را با حدس اولت انتخاب کن؛ بعد از رأی‌گیری توضیح کوتاه را می‌بینی.",
-    "خبرهای تازه از بازگشت انیمه لرد آو د میستریز در ژانویه ۲۰۲۷ روی کرانچی‌رول حکایت دارند؛ انتقالی از تینگن به کوچه‌های تاریک باکلند که کلاین مورتی را درگیر توطئه‌های جدید می‌کند.…",
-    "جواب را با حدس اولت انتخاب کن؛ بعد از رأی‌گیری توضیح کوتاه را می‌بینی.",
-    "کدام جزئیات لئونارد میچل برایت تازه بود؟",
-    "تا اینجا فقط لبه‌ی ماجرای امیلین وایت را دیدیم؛ بقیه‌اش با خودت.",
     "جواب را با حدس اولت انتخاب کن؛ بعد از رأی‌گیری توضیح کوتاه را می‌بینی.",
     "راستش برای من که مدت‌هاست منتظر این لحظه‌ام، دیدن تکه‌های جدید پویانمایی هم هیجان‌انگیز است و هم کمی نگران‌کننده؛ امیدوارم جو و حال‌وهوای مرموز رمان روی صفحه خوب دربیاید. تو چقدر برای این برگشتن آماده‌ای؟",
     "تا اینجا فقط لبه‌ی ماجرای ورطه (Abyss) را دیدیم؛ بقیه‌اش با خودت.",
@@ -759,14 +754,14 @@
     "به نظر من اگر بخواهیم دانِ فصل اول را با تصویر ذهنی سنگین‌تری که از او می‌ماند مقایسه کنیم،…",
     "اگر جای این نکته بودی، چه انتخابی می‌کردی؟",
     "تا اینجا فقط لبه‌ی ماجرای کلاین مورتی را دیدیم؛ بقیه‌اش با خودت.",
-    "جواب را با حدس اولت انتخاب کن؛ بعد از رأی‌گیری توضیح کوتاه را می‌بینی."
+    "جواب را با حدس اولت انتخاب کن؛ بعد از رأی‌گیری توضیح کوتاه را می‌بینی.",
+    "این تغییر آرام، بدون سر و صدا و با همان منطق همیشگی‌اش اتفاق افتاد و شاید زیبایی‌اش همین بود که یک‌شبه قهرمان نشد.",
+    "تا اینجا فقط لبه‌ی ماجرای آمون را دیدیم؛ بقیه‌اش با خودت.",
+    "این برداشت شخصی کانال است و می‌شود راحت با آن مخالفت کرد.",
+    "یک نکته: اگر بیدلیور نتواند پوتین را هضم کند یا نقش سکانس را درست بازی نکند،…",
+    "جزئیات کوچک در (Door) را باید آرام‌آرام کشف کرد، نه با عجله."
   ],
   "recent_opening_sigs": [
-    "statement:چالش کوچک امروز دانشت:fbec9d9a",
-    "statement:خبرهای تازه از بازگشت:88c1a80d",
-    "question:کوییز امروز کدوم گزینه:c4c40d85",
-    "number:یک رتبه بندی سلیقه:2caa7928",
-    "number:یک کارت تاروت طرفدارانه:f863d10c",
     "question:کوییز بامزه اشتباه رایج:727f8a98",
     "statement:خبرگزاری ها از انتشار:291cabc8",
     "myth:افسانه ی رایج خیلی:ce034968",
@@ -776,14 +771,14 @@
     "statement:دان اسمیت رئیس شاهین:563828ed",
     "statement:مه روی خیابان های:34e57451",
     "number:یک فکر کوتاه گاهی:3020df40",
-    "statement:آزمون کوچک دانش میستریزی؛:082e6718"
+    "statement:آزمون کوچک دانش میستریزی؛:082e6718",
+    "statement:وقتی به ملیسا مورتی:77fa8782",
+    "question:اگه آمون می خواست:ffa3df7a",
+    "statement:داستانک طرفدارانه ساخته ی:cbf64c07",
+    "statement:اشتباه رایج درباره ی:19092654",
+    "number:یک فهرست کوتاه از:c26fce3b"
   ],
   "recent_closing_sigs": [
-    "statement:کوتاه را می بینی:13417d12",
-    "statement:های جدید می کند:eea3cf8d",
-    "statement:کوتاه را می بینی:13417d12",
-    "question:میچل برایت تازه بود؟:6960ef7e",
-    "statement:بقیه اش با خودت:16a25939",
     "statement:کوتاه را می بینی:13417d12",
     "question:این برگشتن آماده ای؟:6fa1d769",
     "statement:بقیه اش با خودت:560ab282",
@@ -793,15 +788,15 @@
     "statement:می ماند مقایسه کنیم،:e47b80d0",
     "question:چه انتخابی می کردی؟:6ba8f0e7",
     "statement:بقیه اش با خودت:b307d94c",
-    "statement:کوتاه را می بینی:13417d12"
+    "statement:کوتاه را می بینی:13417d12",
+    "statement:یک شبه قهرمان نشد:fbc5e179",
+    "statement:بقیه اش با خودت:b0d5d905",
+    "statement:با آن مخالفت کرد:95a46f09",
+    "statement:را درست بازی نکند،:ae2eda7a",
+    "statement:کرد، نه با عجله:5e3db574"
   ],
   "recent_emoji_sets": [],
   "recent_templates": [
-    "poll_prompt",
-    "quote_paraphrase",
-    "question_first",
-    "ranking",
-    "tarot_card",
     "poll_prompt",
     "letter",
     "myth_vs_truth",
@@ -811,7 +806,12 @@
     "fact_hot_take",
     "story_first",
     "quote_paraphrase",
-    "question_first"
+    "question_first",
+    "listicle",
+    "question_first",
+    "mini_story",
+    "three_lines",
+    "listicle"
   ],
   "entity_cooldowns": {
     "klein moretti": "2026-12-28",
@@ -822,16 +822,16 @@
     "leider ist lord of the mysteries derzeit bei keinem der auf moviepilot gelisteten anbieter verfügbar.": "2026-12-17",
     "کلاین مورتی": "2026-12-30",
     "لئونارد میچل": "2026-12-28",
-    "چرخ بخت (wheel of fortune)": "2026-12-17",
+    "چرخ بخت (wheel of fortune)": "2026-12-31",
     "خطا (error)": "2026-12-27",
     "امیلین وایت": "2026-12-28",
     "ستمگر (tyrant)": "2026-12-18",
-    "این نکته": "2026-12-30",
+    "این نکته": "2026-12-31",
     "lord of mysteries season 2: faceless arc reveals new trailer, january 2027 release on crunchyroll": "2026-12-18",
     "دریک برگ": "2026-12-30",
-    "ملیسا مورتی": "2026-12-18",
-    "آمون": "2026-12-19",
-    "در (door)": "2026-12-19",
+    "ملیسا مورتی": "2026-12-31",
+    "آمون": "2026-12-31",
+    "در (door)": "2026-12-31",
     "لومیان لی": "2026-12-29",
     "ورطه (abyss)": "2026-12-29",
     "how many chapters of the novel will ‘lord of the mysteries’ season 1 cover?": "2026-12-30",
@@ -882,12 +882,12 @@
     "trivia-12": "2026-12-18",
     "news-06": "2026-12-18",
     "quiz-07": "2026-12-18",
-    "character-07": "2026-12-18",
+    "character-07": "2026-12-31",
     "character-06": "2026-12-23",
     "pathway-06": "2026-12-19",
     "character-10": "2026-12-28",
     "trivia-10": "2026-12-19",
-    "pathway-04": "2026-12-22",
+    "pathway-04": "2026-12-31",
     "news-09": "2026-12-20",
     "character-03": "2026-12-20",
     "trivia-05": "2026-12-20",
@@ -901,13 +901,13 @@
     "pathway-07": "2026-12-26",
     "trivia-09": "2026-12-22",
     "pathway-08": "2026-12-23",
-    "trivia-03": "2026-12-23",
+    "trivia-03": "2026-12-31",
     "pathway-12": "2026-12-24",
     "trivia-02": "2026-12-24",
     "news-08": "2026-12-25",
     "wiki-04": "2026-12-25",
-    "character-09": "2026-12-30",
-    "pathway-01": "2026-12-25",
+    "character-09": "2026-12-31",
+    "pathway-01": "2026-12-31",
     "trivia-08": "2026-12-25",
     "news-02": "2026-12-26",
     "quiz-02": "2026-12-26",
@@ -926,11 +926,6 @@
     "quiz-04": "2026-12-30"
   },
   "proposed_angles": [
-    {
-      "type": "quiz",
-      "text": "کوییز سریع از جزئیات فراموش‌شده‌ی جلدهای اول؛ آیا شما هم این نشانه حیاتی را گم کردید؟",
-      "proposed_at": "2026-12-17T06:06:52+00:00"
-    },
     {
       "type": "trivia",
       "text": "رازهای پشت پرده‌ی انتخاب نام‌ها و عناوین در میان فرشتگان و ایزدانِ دودمان تاریکی",
@@ -1225,6 +1220,11 @@
       "type": "lore_character",
       "text": "چرا آیزاک در فصل‌های اول بیش از آنچه فکر می‌کنیم روی سرنوشت تاروت تأثیر گذاشت؟",
       "proposed_at": "2026-12-30T06:49:33+00:00"
+    },
+    {
+      "type": "lore_pathway",
+      "text": "بررسی خطرناک‌ترین عوارض جانبی مصرف معجون مسیر بینش‌ور (Seer) در رتبه هشتم",
+      "proposed_at": "2026-12-31T06:49:01+00:00"
     }
   ],
   "published_history": [
@@ -2014,46 +2014,6 @@
     }
   ],
   "editor_log": {
-    "2026-12-17": {
-      "applied": true,
-      "skipped": "",
-      "provider": "gemini:gemini-3.5-flash-lite",
-      "drops": [
-        {
-          "id": "2026-12-17-trivia-sequences-c70a",
-          "reason": "تکرار کلی‌گویی پایه‌ای سکانس‌ها که به دفعات در پست‌های قبلی بررسی شده و متن ضعیفی دارد."
-        }
-      ],
-      "dropped": [
-        {
-          "id": "2026-12-17-trivia-sequences-c70a",
-          "reason": "تکرار کلی‌گویی پایه‌ای سکانس‌ها که به دفعات در پست‌های قبلی بررسی شده و متن ضعیفی دارد."
-        }
-      ],
-      "order": [
-        "2026-12-17-news-887edb80",
-        "2026-12-17-trivia-gray_fog-4538",
-        "2026-12-17-top5-leonard-0652",
-        "2026-12-17-if_liked-wheel_of_fortune-64f2",
-        "2026-12-17-quiz-amon_pathway-fbad"
-      ],
-      "flags": [
-        {
-          "id": "2026-12-17-news-887edb80",
-          "flags": [
-            "robotic"
-          ],
-          "reason": "بخش مربوط به رده‌بندی سلیقه‌ای دردسرهای انتظار مصنوعی به نظر می‌رسد و نیاز به بازنویسی روون‌تر دارد."
-        }
-      ],
-      "notes": [
-        "پست مربوط به سکانس‌ها به دلیل اطلاعات تکراری حذف شد.",
-        "چیدمان طوری تنظیم شد که اخبار، تریویا، تاپ‌پنج، اگر دوست داشتی و کوئیز به نوبت و با تنوع بالا قرار گیرند."
-      ],
-      "before": 6,
-      "after": 5,
-      "pre_filter_drops": {}
-    },
     "2026-12-18": {
       "applied": true,
       "skipped": "",
@@ -2491,6 +2451,43 @@
       "before": 5,
       "after": 5,
       "pre_filter_drops": {}
+    },
+    "2026-12-31": {
+      "applied": true,
+      "skipped": "",
+      "provider": "gemini:gemini-3.5-flash-lite",
+      "drops": [],
+      "dropped": [],
+      "order": [
+        "2026-12-31-lore_character-melissa-f068",
+        "2026-12-31-versus-amon-4993",
+        "2026-12-31-lore_pathway-wheel_of_fortune-fa4d",
+        "2026-12-31-trivia-lose_control-ec11",
+        "2026-12-31-if_liked-door-26b1"
+      ],
+      "flags": [
+        {
+          "id": "2026-12-31-trivia-lose_control-ec11",
+          "flags": [
+            "weak_hook"
+          ],
+          "reason": "عنوان و خط اول تکرار محض هستند و جذابیت لازم را ندارند."
+        },
+        {
+          "id": "2026-12-31-if_liked-door-26b1",
+          "flags": [
+            "robotic"
+          ],
+          "reason": "ساختار فهرست‌وار کمی کلیشه‌ای و خشک شروع شده است."
+        }
+      ],
+      "notes": [
+        "ترتیب انتشار به گونه‌ای تنظیم شده که مطالب شخصیت‌محور و داستانی با مباحث تخصصی‌تر مسیرها به تناوب پخش شوند تا ریزش مخاطب به حداقل برسد.",
+        "پست مربوط به تریویا نیاز به ویرایش در خطوط اول دارد تا قلاب جذاب‌تری بسازد."
+      ],
+      "before": 5,
+      "after": 5,
+      "pre_filter_drops": {}
     }
   },
   "variety_log": {
@@ -2916,11 +2913,41 @@
         "medium": 2
       },
       "adjacency_conflicts": 0
+    },
+    "2026-12-31": {
+      "score": 100.0,
+      "total": 5,
+      "types": {
+        "lore_character": 1,
+        "versus": 1,
+        "lore_pathway": 1,
+        "trivia": 1,
+        "if_liked": 1
+      },
+      "type_distribution": {
+        "lore_character": 20.0,
+        "versus": 20.0,
+        "lore_pathway": 20.0,
+        "trivia": 20.0,
+        "if_liked": 20.0
+      },
+      "repeated_entities": {},
+      "repeated_entities_week": {
+        "این نکته": 2
+      },
+      "wiki_share": 0.0,
+      "wiki_ratio_limit": 20.0,
+      "lengths": {
+        "long": 1,
+        "medium": 3,
+        "short": 1
+      },
+      "adjacency_conflicts": 0
     }
   },
   "content_plan": {
-    "date": "2026-12-30",
-    "theme": "هوای مه‌گرفته‌ی تینگن و چای داغ",
+    "date": "2026-12-31",
+    "theme": "شروع سال جدید با مه و رازهای قدیمی",
     "focus_kinds": [
       "news",
       "discussion",
@@ -2938,14 +2965,13 @@
       "lore_character": 1
     },
     "slot_notes": {
-      "morning": "شروع آرام روز با یک خبر کوتاه و حال‌وهوای سبک مه",
-      "evening": "بحث و تبادل نظر صمیمانه پیرامون باشگاه تاروت و چالش‌های مسیر",
-      "night": "لور عمیق و خلوت شبانه با یک شخصیت و مسیر تازه"
+      "morning": "شروع آرام با یک خبر کوتاه و لحن خودمانی درباره‌ی دنیای داستان",
+      "evening": "بحث و تبادل نظر پیرامون یکی از جنبه‌های تاروت یا اتفاقات مه‌آلود",
+      "night": "بررسی عمیق‌تر لور راه و شخصیت جدید با رعایت پرهیز از تکرار موارد ۷ روز گذشته"
     },
-    "reasoning": "با توجه به پرهیز از موارد تکراری هفته‌ی گذشته، مسیرها و شخصیت‌های جدیدتری انتخاب شده‌اند تا فضا تازه بماند.",
+    "reasoning": "امروز با توجه به ترکیب پایه‌ای و اجتناب از تکرار موارد اخیر، روی تنوع محتوا تمرکز می‌کنیم تا فضای کانال شبیه دفتر خاطرات یک طرفدار پرشور بماند.",
     "avoid": [
       "lore_pathway:mother",
-      "lore_pathway:red_priest",
       "lore_character:leonard",
       "lore_character:audrey",
       "lore_pathway:hanged_man",
@@ -2960,42 +2986,37 @@
       "lore_character:dunn",
       "lore_pathway:visionary",
       "lore_pathway:hermit",
-      "lore_pathway:fool",
-      "lore_character:derrick",
       "lore_character:klein",
       "lore_pathway:death",
       "lore_character:amon",
       "lore_pathway:white_tower",
       "lore_character:lumian",
-      "lore_pathway:chained",
       "lore_pathway:darkness",
       "lore_character:benson",
       "lore_character:fors",
       "lore_pathway:moon",
-      "lore_pathway:twilight_giant",
-      "lore_pathway:demoness",
       "lore_pathway:wheel_of_fortune",
-      "lore_pathway:door",
-      "lore_pathway:abyss"
+      "lore_pathway:abyss",
+      "lore_pathway:error"
     ],
     "target": 6,
-    "created_at": "2026-12-30T06:48:24+00:00",
+    "created_at": "2026-12-31T06:48:34+00:00",
     "variety": {
       "score": 100.0,
       "total": 5,
       "types": {
-        "news": 1,
         "lore_character": 1,
+        "versus": 1,
+        "lore_pathway": 1,
         "trivia": 1,
-        "top5": 1,
-        "quiz": 1
+        "if_liked": 1
       },
       "type_distribution": {
-        "news": 20.0,
         "lore_character": 20.0,
+        "versus": 20.0,
+        "lore_pathway": 20.0,
         "trivia": 20.0,
-        "top5": 20.0,
-        "quiz": 20.0
+        "if_liked": 20.0
       },
       "repeated_entities": {},
       "repeated_entities_week": {
@@ -3004,13 +3025,15 @@
       "wiki_share": 0.0,
       "wiki_ratio_limit": 20.0,
       "lengths": {
-        "short": 3,
-        "medium": 2
+        "long": 1,
+        "medium": 3,
+        "short": 1
       },
       "adjacency_conflicts": 0
     },
     "image_sources": {
-      "none": 5
+      "needs_image": 3,
+      "none": 2
     }
   },
   "feedback": {
@@ -3068,7 +3091,10 @@
     "55": "2026-12-27-news-4891ff76",
     "56": "2026-12-27-lore_pathway-hermit-b27a",
     "57": "2026-12-29-if_liked-abyss-2022",
-    "58": "2026-12-29-top5-lumian-33b9"
+    "58": "2026-12-29-top5-lumian-33b9",
+    "59": "2026-12-31-lore_character-melissa-f068",
+    "60": "2026-12-31-lore_pathway-wheel_of_fortune-fa4d",
+    "61": "2026-12-31-if_liked-door-26b1"
   },
   "approvals": {},
   "channel_username": "LordOfMysteriesHub",
@@ -3453,6 +3479,20 @@
       },
       "qc": {
         "gemini": 2
+      },
+      "editor": {
+        "gemini": 1
+      }
+    },
+    "2026-12-31": {
+      "planning": {
+        "gemini": 2
+      },
+      "writing": {
+        "gemini": 1
+      },
+      "qc": {
+        "gemini": 1
       },
       "editor": {
         "gemini": 1
